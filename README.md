@@ -49,7 +49,27 @@ Verified against [wowtbc.gg/warcraftforever/bis-list/feral-tank-druid/](https://
 
 ---
 
-## 4. Ideal 5-Man Group Comp (Zero Loot Competition)
+## 4. All Endgame Dungeons Ranked: Gear Priority, Reals & ETA
+
+| Rank | Dungeon | Rough ETA (5-Man) | Reals / Run | Reals / Hr | Key Feral Tank Drops |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **#1** | **Stratholme Live** | 25–30 min | 8–10 Reals (8 bosses) | ~16–24 / hr | **Mask of the Unforgiven** (BiS Head), **Songbird Blouse** (Chest), Wyrmtongue Shoulders |
+| **#1** | **Stratholme UD** | 20–25 min | 6–8 Reals (6 bosses) | ~14–24 / hr | **Idol of Brutality** (BiS Relic), **Magistrate's Cuffs** (Wrist), **Will of the Martyr** (Neck), Key to the City |
+| **#2** | **Scholomance** | 30–35 min | 13–15 Reals (13 bosses) | ~22–30 / hr | **Cadaverous Walkers** (Feet), Cadaverous Gloves/Legs, Bone Ring Helm *(#1 fastest Reals/hr)* |
+| **#3** | **BRD (Quick Loop)** | 15–20 min | 4–5 Reals | ~12–18 / hr | **Warstrife Leggings** (Legs), Naglering, Horde **Conqueror's Medallion** |
+| **#3b** | BRD (Full Clear) | 45–60 min | 10–12 Reals (10 bosses) | ~10–16 / hr | Run once if Horde for **Thrall's Resolve** (BiS Ring) |
+| **#4** | **LBRS** | 25–35 min | 8–10 Reals (8 bosses) | ~14–24 / hr | **Heart of Wyrmthalak** (BiS Trinket), **Cloudrunner Girdle** (Waist), Seal gems |
+| **#5** | **Blackmaw Hold** | 25–35 min | Up to 7 Reals (7 bosses) | ~12–17 / hr | **Ouroboros Ring** (BiS Ring), **Tuskblade Halberd** (0-gate Weapon), Veilpiercer Girdle |
+| **#6** | **Dire Maul West** | 25–35 min | 5–7 Reals | ~9–15 / hr | Flamescarred Shoulders, Quickdraw Gloves, Bracers of the Eclipse *(Skip once covered)* |
+| **#7** | **Dire Maul East** | 5 min (Key) / 20–25 min | 1 (Key) / 5–7 (Full) | ~12–20 / hr | **Crescent Key** (5-min Pusillin), Boots of Ferocity |
+| **#8** | **DM North Tribute** | 15–20 min | 1–3 Reals | ~3–12 / hr | **Unyielding Maul** (BiS Weapon), Redoubt Cloak *(Gear-only, never for Reals)* |
+| **#9** | **UBRS (10-Man)** | 30–45 min (+form) | 4–8 Reals | ~6–14 / hr | Onyxia/BWL Attunements + bonus Blackmist Armguards *(1–2 runs max)* |
+| **#10** | **Shaper's Terrace** | 35–50 min | Varies (10 bosses) | Low/Crystal-gated | Spiderchitin Wrap (Chest backup), Hammer of Thundering Hooves |
+| **Skip** | **Alcaz Prison (48–53)** | 20–30 min | 0 Reals | 0 / hr | Below lvl 55 Real cutoff |
+
+---
+
+## 5. Ideal 5-Man Group Comp (Zero Loot Competition)
 
 * **Tank (You):** Feral Druid
 * **Healer:** **Holy / Disc Priest** *(Mind Soothe for DM Tribute; zero Leather/2H/Tank overlap)*
