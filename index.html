@@ -114,8 +114,9 @@
     .gear-table tbody td{padding:3px 0; background:transparent;}
     .gear-table tbody td:first-child{float:right; padding:0;}
     .gear-table tbody td:nth-child(2){font-size:.78rem; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); font-weight:700;}
-    .gear-table tbody td:nth-child(5):before{content:"Delta: "; font-weight:700; color:var(--muted); font-size:.82rem;}
-    .gear-table tbody td:nth-child(6):before{content:"Backup: "; font-weight:700; color:var(--muted); font-size:.82rem;}
+    .gear-table tbody td:nth-child(5):before{content:"Min Lvl: "; font-weight:700; color:var(--muted); font-size:.82rem;}
+    .gear-table tbody td:nth-child(6):before{content:"Delta: "; font-weight:700; color:var(--muted); font-size:.82rem;}
+    .gear-table tbody td:nth-child(7):before{content:"Backup: "; font-weight:700; color:var(--muted); font-size:.82rem;}
     th, td{font-size:.88rem;}
   }
 
@@ -143,6 +144,58 @@
   #wow-tt .tt-equip{color:#1eff00; margin-top:4px;}
   #wow-tt .tt-src{color:#9fd0ff; font-size:12px; margin-top:6px; padding-top:6px; box-shadow:inset 0 1px 0 rgba(255,255,255,.12);}
   #wow-tt .tt-hint{color:#94a3b8; font-size:11px; margin-top:4px;}
+
+  kbd{background:#e2e8f0; color:var(--navy); padding:1px 5px; border-radius:4px; font-size:.82em; font-family:inherit; font-weight:700;}
+  .filter-bar{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px;}
+  .flt-btn{border:none; background:#eef2f7; color:var(--navy); padding:5px 11px; border-radius:999px; font-size:.8rem; font-weight:700; cursor:pointer; transition:all .14s;}
+  .flt-btn:hover{background:#dce5f2;}
+  .flt-btn.active{background:var(--navy); color:#fff;}
+  .hidden-flt{display:none !important;}
+
+  th.sortable{cursor:pointer; user-select:none; white-space:nowrap; transition:background .12s;}
+  #gear-table{font-size:.88rem;}
+  #gear-table th, #gear-table td{padding:9px 8px;}
+  #gear-table th.sortable{white-space:normal; line-height:1.25;}
+  th.sortable:hover{background:#e8eef6; color:var(--navy);}
+  th.sortable.sorted-asc, th.sortable.sorted-desc{background:#e3ecf7; color:var(--navy);}
+  .sort-ind{display:inline-block; margin-left:4px; font-size:.72rem; opacity:.55;}
+  th.sortable.sorted-asc .sort-ind, th.sortable.sorted-desc .sort-ind{opacity:1; color:var(--info);}
+
+  tbody tr:nth-child(even) td{background:#fafcff;}
+  tbody tr:hover td{background:#f0f6fd;}
+
+  .pill-ico{width:15px; height:15px; border-radius:3px; object-fit:cover; flex:none;}
+  .slot-pill,.zone-pill,.lvl-pill,.d-pill,.key-pill{display:inline-flex; align-items:center; gap:5px; padding:2px 8px; border-radius:999px; font-size:.78rem; font-weight:700; white-space:nowrap;}
+  .slot-pill{background:#eef2f8; color:var(--navy);}
+  .zone-pill{margin-top:2px;}
+  .z-strat-live{background:#ffedd5; color:#9a3412;}
+  .z-strat-ud{background:#e2e8f0; color:#334155;}
+  .z-scholo{background:#ede9fe; color:#6d28d9;}
+  .z-brd{background:#fee2e2; color:#991b1b;}
+  .z-lbrs{background:#fef3c7; color:#92400e;}
+  .z-blackmaw{background:#dcfce7; color:#166534;}
+  .z-dm{background:#dbeafe; color:#1e40af;}
+  .z-reals{background:#fef9c3; color:#854d0e;}
+  .z-quest{background:#ccfbf1; color:#115e59;}
+  .z-shaper{background:#d1fae5; color:#065f46;}
+  .z-pvp{background:#ffe4e6; color:#9f1239;}
+
+  .lvl-now{background:#dcfce7; color:#166534;}
+  .lvl-soon{background:#fef3c7; color:#92400e;}
+  .lvl-60{background:#f3e8ff; color:#6b21a8;}
+
+  .d-0{background:#e4f5ec; color:#16804a;}
+  .d-mid{background:#e7f0fb; color:#1f64b5;}
+  .d-low{background:#fdf3e3; color:#9e5a00;}
+
+  .role-card{border-left:4px solid var(--info);}
+  .cls-druid{border-left-color:#ff7d0a; background:linear-gradient(135deg,#fff8f1,#f8fafc);}
+  .cls-priest{border-left-color:#64748b; background:linear-gradient(135deg,#f8fafc,#f1f5f9);}
+  .cls-mage{border-left-color:#0ea5e9; background:linear-gradient(135deg,#f0f9ff,#f8fafc);}
+  .cls-warlock{border-left-color:#7c3aed; background:linear-gradient(135deg,#f5f3ff,#f8fafc);}
+  .cls-head{display:flex; align-items:center; gap:8px; margin-bottom:5px;}
+  .cls-ico{width:24px; height:24px; border-radius:5px; box-shadow:0 1px 3px rgba(0,0,0,.2);}
+  .avoid-item{display:flex; align-items:flex-start; gap:10px;}
 </style>
 </head>
 <body>
@@ -231,7 +284,7 @@
       </div>
       <details style="background:var(--soft); border-radius:10px; padding:10px 14px;">
         <summary style="cursor:pointer; font-weight:700; color:var(--navy); font-size:.92rem;">Import My Equipped Gear (1-Line In-Game /run Macro)</summary>
-        <p style="font-size:.86rem; color:var(--muted); margin:8px 0;">Paste this macro in WoW Forever chat, press Enter, then copy the chat box text (`Ctrl+C`) and paste it below:</p>
+        <p style="font-size:.86rem; color:var(--muted); margin:8px 0;">Paste this macro in WoW Forever chat, press Enter, then copy the chat box text (<kbd>Ctrl+C</kbd>) and paste it below:</p>
         <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
           <code id="wow-macro" style="flex:1; min-width:220px; background:#fff; padding:7px 10px; border-radius:7px; font-size:.78rem; box-shadow:var(--shadow-sm); overflow-x:auto; white-space:nowrap;">/run local t={};for i=1,18 do local l=GetInventoryItemLink("player",i)if l then t[#t+1]=l:match("item:(%d+)")end end;local e=DEFAULT_CHAT_FRAME.editBox;e:SetText(table.concat(t,","));ChatEdit_ActivateChat(e)</code>
           <button class="reals-btn" id="copy-macro-btn" type="button">Copy Macro</button>
@@ -249,151 +302,181 @@
       <div class="callout callout-warn">
         <strong>Why skip the top "Pre-Raid" tab on wowtbc.gg:</strong> It uses 6x <strong>Feralheart (T0.5)</strong> (~227g NPC fees + ~300–500g AH mats + 12–20 hrs + 45-min timed Strat) and expensive BoEs (<strong><a class="wow-item q-rare" href="https://www.wowhead.com/classic/search?q=Dinosaur+Hide+Belt" data-item="Dinosaur Hide Belt" target="_blank" rel="noopener"><img class="wow-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_belt_09.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_belt_09.jpg'"><span>Dinosaur Hide Belt</span></a></strong>, <strong><a class="wow-item q-rare" href="https://www.wowhead.com/classic/item=19058" data-item="Golden Mantle of the Dawn" target="_blank" rel="noopener"><img class="wow-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_shoulder_26.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_shoulder_26.jpg'"><span>Golden Mantle of the Dawn</span></a></strong>) or LW-BoP <strong>Warden's Leather</strong>. This list hits 0.0 to -1.5 delta at <strong>0g</strong>.
       </div>
+      
+      <div class="filter-bar" id="gear-filters" role="group" aria-label="Filter gear table">
+        <button class="flt-btn active" type="button" data-flt="all">All (16)</button>
+        <button class="flt-btn" type="button" data-flt="now">Equippable Now</button>
+        <button class="flt-btn" type="button" data-flt="todo">Unchecked Only</button>
+        <button class="flt-btn" type="button" data-flt="strat">Stratholme</button>
+        <button class="flt-btn" type="button" data-flt="brd">BRD</button>
+        <button class="flt-btn" type="button" data-flt="scholo">Scholomance</button>
+        <button class="flt-btn" type="button" data-flt="lbrs">LBRS</button>
+        <button class="flt-btn" type="button" data-flt="blackmaw">Blackmaw</button>
+        <button class="flt-btn" type="button" data-flt="dm">Dire Maul</button>
+        <button class="flt-btn" type="button" data-flt="vendor">Reals / Quests</button>
+      </div>
       <div class="table-wrap">
-        <table class="gear-table">
+        <table class="gear-table" id="gear-table">
           <thead>
             <tr>
-              <th>Done</th>
-              <th>Slot</th>
-              <th>Optimal 0g Target</th>
-              <th>Source</th>
-              <th>Delta vs Realistic #1</th>
-              <th>0g Backup / Zero-RNG PvP Fallback</th>
+              <th class="sortable" data-type="chk">Done<span class="sort-ind">⇅</span></th>
+              <th class="sortable" data-type="num">Slot<span class="sort-ind">⇅</span></th>
+              <th class="sortable" data-type="text">Optimal 0g Target<span class="sort-ind">⇅</span></th>
+              <th class="sortable" data-type="text">Source / Zone<span class="sort-ind">⇅</span></th>
+              <th class="sortable" data-type="num">Min Lvl<span class="sort-ind">⇅</span></th>
+              <th class="sortable" data-type="num">Delta<span class="sort-ind">⇅</span></th>
+              <th class="sortable" data-type="text">0g Backup / PvP Fallback<span class="sort-ind">⇅</span></th>
             </tr>
           </thead>
           <tbody id="gear-tbody">
-            <tr data-slot="head">
+            <tr data-slot="head" data-tags="strat" data-minlvl="52">
               <td><input class="chk gear-chk" type="checkbox" aria-label="Head acquired"></td>
-              <td>Head</td>
+              <td data-sort="1"><span class="slot-pill"><img class="pill-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_helmet_04.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_helmet_04.jpg'">Head</span></td>
               <td><span class="item-name"><a class="wow-item q-rare" href="https://www.wowhead.com/classic/item=13404" data-item="Mask of the Unforgiven" target="_blank" rel="noopener"><img class="wow-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_misc_bandana_01.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_misc_bandana_01.jpg'"><span>Mask of the Unforgiven</span></a></span> <span class="badge b-bis">BiS</span></td>
-              <td>The Unforgiven — <strong>Stratholme Live</strong></td>
-              <td><code>0.0</code></td>
+              <td><span class="zone-pill z-strat-live"><img class="pill-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/spell_holy_greaterheal.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/spell_holy_greaterheal.jpg'">Strat Live</span><div style="margin-top:3px;font-size:.86rem;">The Unforgiven — <strong>Stratholme Live</strong></div></td>
+              <td data-sort="52"><span class="lvl-pill lvl-60" data-minlvl="52">Lvl 52</span></td>
+              <td data-sort="0.0"><span class="d-pill d-0"><code>0.0</code></span></td>
               <td><a class="wow-item q-rare" href="https://www.wowhead.com/classic/item=14539" data-item="Bone Ring Helm" target="_blank" rel="noopener"><img class="wow-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_helmet_14.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_helmet_14.jpg'"><span>Bone Ring Helm</span></a> (Rattlegore, Scholo, <code>0.0</code>); <a class="wow-item q-rare" href="https://www.wowhead.com/classic/search?q=Premier+Dragonhide+Helm" data-item="Premier Dragonhide Helm" target="_blank" rel="noopener"><img class="wow-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_helmet_09.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_helmet_09.jpg'"><span>Premier Dragonhide Helm</span></a> (Honor/Marks, no rank)</td>
             </tr>
-            <tr data-slot="neck">
+            <tr data-slot="neck" data-tags="strat vendor" data-minlvl="54">
               <td><input class="chk gear-chk" type="checkbox" aria-label="Neck acquired"></td>
-              <td>Neck</td>
+              <td data-sort="2"><span class="slot-pill"><img class="pill-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_jewelry_necklace_07.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_jewelry_necklace_07.jpg'">Neck</span></td>
               <td><span class="item-name"><a class="wow-item q-rare" href="https://www.wowhead.com/classic/search?q=Horn+of+Ve%27han" data-item="Horn of Ve&#x27;han" target="_blank" rel="noopener"><img class="wow-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_misc_horn_03.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_misc_horn_03.jpg'"><span>Horn of Ve&#x27;han</span></a></span> <span class="badge b-bis">BiS</span> / <span class="item-name"><a class="wow-item q-rare" href="https://www.wowhead.com/classic/item=17044" data-item="Will of the Martyr" target="_blank" rel="noopener"><img class="wow-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_jewelry_talisman_07.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_jewelry_talisman_07.jpg'"><span>Will of the Martyr</span></a></span></td>
-              <td>Hyjal <em>Work Well Done</em> (if quested) / <strong>Strat UD</strong> <em>Aurius' Reckoning</em></td>
-              <td><code>0.0</code> / <code>-0.5</code></td>
+              <td><span class="zone-pill z-quest"><img class="pill-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_misc_note_01.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_misc_note_01.jpg'">Hyjal / Strat UD</span><div style="margin-top:3px;font-size:.86rem;">Hyjal <em>Work Well Done</em> (if quested) / <strong>Strat UD</strong> <em>Aurius' Reckoning</em></div></td>
+              <td data-sort="54"><span class="lvl-pill lvl-60" data-minlvl="54">Lvl 54</span></td>
+              <td data-sort="0.0"><span class="d-pill d-0"><code>0.0</code> / <code>-0.5</code></span></td>
               <td><span class="faction-tag" data-f="horde"><span class="badge b-horde">Horde</span> <a class="wow-item q-rare" href="https://www.wowhead.com/classic/item=12059" data-item="Conqueror&#x27;s Medallion" target="_blank" rel="noopener"><img class="wow-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_jewelry_amulet_03.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_jewelry_amulet_03.jpg'"><span>Conqueror&#x27;s Medallion</span></a> (BRD Angerforge, <code>-0.5</code>); </span><a class="wow-item q-rare" href="https://www.wowhead.com/classic/search?q=Artifact+Seeker%27s+Pendant" data-item="Artifact Seeker&#x27;s Pendant" target="_blank" rel="noopener"><img class="wow-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/trade_archaeology_pendantoftheaqir.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/trade_archaeology_pendantoftheaqir.jpg'"><span>Artifact Seeker&#x27;s Pendant</span></a> (Library books, <code>0.0</code>)</td>
             </tr>
-            <tr data-slot="shoulder">
+            <tr data-slot="shoulder" data-tags="strat dm" data-minlvl="57">
               <td><input class="chk gear-chk" type="checkbox" aria-label="Shoulder acquired"></td>
-              <td>Shoulder</td>
+              <td data-sort="3"><span class="slot-pill"><img class="pill-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_shoulder_02.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_shoulder_02.jpg'">Shoulder</span></td>
               <td><span class="item-name"><a class="wow-item q-rare" href="https://www.wowhead.com/classic/item=13358" data-item="Wyrmtongue Shoulders" target="_blank" rel="noopener"><img class="wow-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_shoulder_24.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_shoulder_24.jpg'"><span>Wyrmtongue Shoulders</span></a></span> / <span class="item-name"><a class="wow-item q-rare" href="https://www.wowhead.com/classic/item=18374" data-item="Flamescarred Shoulders" target="_blank" rel="noopener"><img class="wow-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_shoulder_24.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_shoulder_24.jpg'"><span>Flamescarred Shoulders</span></a></span></td>
-              <td>Balnazzar (<strong>Strat Live</strong>) / Kalendris (<strong>DM West</strong>)</td>
-              <td><code>-1.0</code> to <code>-1.5</code></td>
+              <td><span class="zone-pill z-strat-live"><img class="pill-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/spell_holy_greaterheal.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/spell_holy_greaterheal.jpg'">Strat Live / DM West</span><div style="margin-top:3px;font-size:.86rem;">Balnazzar (<strong>Strat Live</strong>) / Kalendris (<strong>DM West</strong>)</div></td>
+              <td data-sort="57"><span class="lvl-pill lvl-60" data-minlvl="57">Lvl 57</span></td>
+              <td data-sort="-1.0"><span class="d-pill d-low"><code>-1.0</code> to <code>-1.5</code></span></td>
               <td><a class="wow-item q-rare" href="https://www.wowhead.com/classic/item=14503" data-item="Death&#x27;s Clutch" target="_blank" rel="noopener"><img class="wow-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_shoulder_25.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_shoulder_25.jpg'"><span>Death&#x27;s Clutch</span></a> (Ras, Scholo); <a class="wow-item q-rare" href="https://www.wowhead.com/classic/search?q=Premier+Dragonhide+Spaulders" data-item="Premier Dragonhide Spaulders" target="_blank" rel="noopener"><img class="wow-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_shoulder_07.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_shoulder_07.jpg'"><span>Premier Dragonhide Spaulders</span></a> (Honor/Marks, no rank)</td>
             </tr>
-            <tr data-slot="back">
+            <tr data-slot="back" data-tags="vendor" data-minlvl="60">
               <td><input class="chk gear-chk" type="checkbox" aria-label="Back acquired"></td>
-              <td>Back</td>
+              <td data-sort="4"><span class="slot-pill"><img class="pill-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_misc_cape_02.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_misc_cape_02.jpg'">Back</span></td>
               <td><span class="item-name"><a class="wow-item q-rare" href="https://www.wowhead.com/classic/search?q=Stalwart+Cloak" data-item="Stalwart Cloak" target="_blank" rel="noopener"><img class="wow-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_misc_cape_16.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_misc_cape_16.jpg'"><span>Stalwart Cloak</span></a></span> <span class="badge b-bis">BiS</span> <span class="badge b-reals">75 Reals</span></td>
-              <td>Pix Xizzix (Booty Bay)</td>
-              <td><code>0.0</code></td>
+              <td><span class="zone-pill z-reals"><img class="pill-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_misc_coin_09.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_misc_coin_09.jpg'">Booty Bay (75 Reals)</span><div style="margin-top:3px;font-size:.86rem;">Pix Xizzix (Booty Bay)</div></td>
+              <td data-sort="60"><span class="lvl-pill lvl-60" data-minlvl="60">Lvl 60</span></td>
+              <td data-sort="0.0"><span class="d-pill d-0"><code>0.0</code></span></td>
               <td><a class="wow-item q-rare" href="https://www.wowhead.com/classic/item=13397" data-item="Stoneskin Gargoyle Cape" target="_blank" rel="noopener"><img class="wow-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_misc_cape_19.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_misc_cape_19.jpg'"><span>Stoneskin Gargoyle Cape</span></a> (Strat UD) or <a class="wow-item q-rare" href="https://www.wowhead.com/classic/item=18495" data-item="Redoubt Cloak" target="_blank" rel="noopener"><img class="wow-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_misc_cape_21.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_misc_cape_21.jpg'"><span>Redoubt Cloak</span></a> (DM Tribute) while saving Reals</td>
             </tr>
-            <tr data-slot="chest">
+            <tr data-slot="chest" data-tags="strat" data-minlvl="53">
               <td><input class="chk gear-chk" type="checkbox" aria-label="Chest acquired"></td>
-              <td>Chest</td>
+              <td data-sort="5"><span class="slot-pill"><img class="pill-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_chest_leather_07.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_chest_leather_07.jpg'">Chest</span></td>
               <td><span class="item-name"><a class="wow-item q-rare" href="https://www.wowhead.com/classic/item=13378" data-item="Songbird Blouse" target="_blank" rel="noopener"><img class="wow-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_chest_cloth_38.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_chest_cloth_38.jpg'"><span>Songbird Blouse</span></a></span></td>
-              <td>Hearthsinger Forresten — <strong>Stratholme Live</strong></td>
-              <td><code>0.0</code></td>
+              <td><span class="zone-pill z-strat-live"><img class="pill-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/spell_holy_greaterheal.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/spell_holy_greaterheal.jpg'">Strat Live</span><div style="margin-top:3px;font-size:.86rem;">Hearthsinger Forresten — <strong>Stratholme Live</strong></div></td>
+              <td data-sort="53"><span class="lvl-pill lvl-60" data-minlvl="53">Lvl 53</span></td>
+              <td data-sort="0.0"><span class="d-pill d-0"><code>0.0</code></span></td>
               <td><a class="wow-item q-rare" href="https://www.wowhead.com/classic/search?q=Spiderchitin+Wrap" data-item="Spiderchitin Wrap" target="_blank" rel="noopener"><img class="wow-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_chest_plate07.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_chest_plate07.jpg'"><span>Spiderchitin Wrap</span></a> (Shaper's Terrace, <code>-0.5</code>) or <a class="wow-item q-rare" href="https://www.wowhead.com/classic/item=12793" data-item="Mixologist&#x27;s Tunic" target="_blank" rel="noopener"><img class="wow-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_chest_leather_01.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_chest_leather_01.jpg'"><span>Mixologist&#x27;s Tunic</span></a> (BRD)</td>
             </tr>
-            <tr data-slot="wrist">
+            <tr data-slot="wrist" data-tags="strat" data-minlvl="54">
               <td><input class="chk gear-chk" type="checkbox" aria-label="Wrist acquired"></td>
-              <td>Wrist</td>
+              <td data-sort="6"><span class="slot-pill"><img class="pill-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_bracer_04.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_bracer_04.jpg'">Wrist</span></td>
               <td><span class="item-name"><a class="wow-item q-rare" href="https://www.wowhead.com/classic/item=18726" data-item="Magistrate&#x27;s Cuffs" target="_blank" rel="noopener"><img class="wow-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_bracer_11.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_bracer_11.jpg'"><span>Magistrate&#x27;s Cuffs</span></a></span></td>
-              <td>Magistrate Barthilas — <strong>Stratholme UD</strong></td>
-              <td><code>0.0</code></td>
+              <td><span class="zone-pill z-strat-ud"><img class="pill-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_misc_bone_10.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_misc_bone_10.jpg'">Strat UD</span><div style="margin-top:3px;font-size:.86rem;">Magistrate Barthilas — <strong>Stratholme UD</strong></div></td>
+              <td data-sort="54"><span class="lvl-pill lvl-60" data-minlvl="54">Lvl 54</span></td>
+              <td data-sort="0.0"><span class="d-pill d-0"><code>0.0</code></span></td>
               <td><a class="wow-item q-rare" href="https://www.wowhead.com/classic/item=18375" data-item="Bracers of the Eclipse" target="_blank" rel="noopener"><img class="wow-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_bracer_07.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_bracer_07.jpg'"><span>Bracers of the Eclipse</span></a> (DM West, <code>-0.5</code>); bonus roll <a class="wow-item q-rare" href="https://www.wowhead.com/classic/item=12966" data-item="Blackmist Armguards" target="_blank" rel="noopener"><img class="wow-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_bracer_07.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_bracer_07.jpg'"><span>Blackmist Armguards</span></a> on UBRS attunement</td>
             </tr>
-            <tr data-slot="hands">
+            <tr data-slot="hands" data-tags="dm scholo" data-minlvl="56">
               <td><input class="chk gear-chk" type="checkbox" aria-label="Hands acquired"></td>
-              <td>Hands</td>
+              <td data-sort="7"><span class="slot-pill"><img class="pill-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_gauntlets_05.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_gauntlets_05.jpg'">Hands</span></td>
               <td><span class="item-name"><a class="wow-item q-rare" href="https://www.wowhead.com/classic/item=18377" data-item="Quickdraw Gloves" target="_blank" rel="noopener"><img class="wow-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_gauntlets_21.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_gauntlets_21.jpg'"><span>Quickdraw Gloves</span></a></span> / <span class="item-name"><a class="wow-item q-rare" href="https://www.wowhead.com/classic/item=14640" data-item="Cadaverous Gloves" target="_blank" rel="noopener"><img class="wow-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_gauntlets_15.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_gauntlets_15.jpg'"><span>Cadaverous Gloves</span></a></span></td>
-              <td>Immol'thar (<strong>DM West</strong>) / Trash (<strong>Scholomance</strong>)</td>
-              <td><code>-0.5</code> / <code>-1.0</code></td>
+              <td><span class="zone-pill z-dm"><img class="pill-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_misc_orb_01.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_misc_orb_01.jpg'">DM West / Scholo</span><div style="margin-top:3px;font-size:.86rem;">Immol'thar (<strong>DM West</strong>) / Trash (<strong>Scholomance</strong>)</div></td>
+              <td data-sort="56"><span class="lvl-pill lvl-60" data-minlvl="56">Lvl 56</span></td>
+              <td data-sort="-0.5"><span class="d-pill d-mid"><code>-0.5</code> / <code>-1.0</code></span></td>
               <td><span class="faction-tag" data-f="horde"><span class="badge b-horde">Horde</span> <a class="wow-item q-rare" href="https://www.wowhead.com/classic/search?q=Panic+Hands" data-item="Panic Hands" target="_blank" rel="noopener"><img class="wow-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_gauntlets_19.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_gauntlets_19.jpg'"><span>Panic Hands</span></a> (<em>Deadliest Catch</em>, Azshara solo, <code>-1.0</code>)<br></span><span class="faction-tag" data-f="ally"><span class="badge b-ally">Alliance</span> <a class="wow-item q-rare" href="https://www.wowhead.com/classic/search?q=Premier+Dragonhide+Grips" data-item="Premier Dragonhide Grips" target="_blank" rel="noopener"><img class="wow-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_gauntlets_25.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_gauntlets_25.jpg'"><span>Premier Dragonhide Grips</span></a> (Honor/Marks, no rank)</span></td>
             </tr>
-            <tr data-slot="waist">
+            <tr data-slot="waist" data-tags="lbrs" data-minlvl="55">
               <td><input class="chk gear-chk" type="checkbox" aria-label="Waist acquired"></td>
-              <td>Waist</td>
+              <td data-sort="8"><span class="slot-pill"><img class="pill-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_belt_04.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_belt_04.jpg'">Waist</span></td>
               <td><span class="item-name"><a class="wow-item q-rare" href="https://www.wowhead.com/classic/item=13252" data-item="Cloudrunner Girdle" target="_blank" rel="noopener"><img class="wow-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_belt_10.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_belt_10.jpg'"><span>Cloudrunner Girdle</span></a></span></td>
-              <td>Quartermaster Zigris — <strong>LBRS</strong></td>
-              <td><code>0.0</code></td>
+              <td><span class="zone-pill z-lbrs"><img class="pill-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_misc_head_dragon_01.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_misc_head_dragon_01.jpg'">LBRS</span><div style="margin-top:3px;font-size:.86rem;">Quartermaster Zigris — <strong>LBRS</strong></div></td>
+              <td data-sort="55"><span class="lvl-pill lvl-60" data-minlvl="55">Lvl 55</span></td>
+              <td data-sort="0.0"><span class="d-pill d-0"><code>0.0</code></span></td>
               <td><a class="wow-item q-rare" href="https://www.wowhead.com/classic/item=11686" data-item="Girdle of Beastial Fury" target="_blank" rel="noopener"><img class="wow-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_belt_12.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_belt_12.jpg'"><span>Girdle of Beastial Fury</span></a> (BRD) / <a class="wow-item q-rare" href="https://www.wowhead.com/classic/item=11866" data-item="Nagmara&#x27;s Whipping Belt" target="_blank" rel="noopener"><img class="wow-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_belt_11.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_belt_11.jpg'"><span>Nagmara&#x27;s Whipping Belt</span></a> (BRD quest) / <a class="wow-item q-rare" href="https://www.wowhead.com/classic/search?q=Veilpiercer+Girdle" data-item="Veilpiercer Girdle" target="_blank" rel="noopener"><img class="wow-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_belt_26.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_belt_26.jpg'"><span>Veilpiercer Girdle</span></a> (Blackmaw Hold)</td>
             </tr>
-            <tr data-slot="legs">
+            <tr data-slot="legs" data-tags="brd" data-minlvl="53">
               <td><input class="chk gear-chk" type="checkbox" aria-label="Legs acquired"></td>
-              <td>Legs</td>
+              <td data-sort="9"><span class="slot-pill"><img class="pill-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_pants_06.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_pants_06.jpg'">Legs</span></td>
               <td><span class="item-name"><a class="wow-item q-rare" href="https://www.wowhead.com/classic/item=11821" data-item="Warstrife Leggings" target="_blank" rel="noopener"><img class="wow-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_pants_09.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_pants_09.jpg'"><span>Warstrife Leggings</span></a></span></td>
-              <td>General Angerforge — <strong>BRD</strong></td>
-              <td><code>0.0</code></td>
+              <td><span class="zone-pill z-brd"><img class="pill-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/spell_fire_lavaspawn.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/spell_fire_lavaspawn.jpg'">BRD</span><div style="margin-top:3px;font-size:.86rem;">General Angerforge — <strong>BRD</strong></div></td>
+              <td data-sort="53"><span class="lvl-pill lvl-60" data-minlvl="53">Lvl 53</span></td>
+              <td data-sort="0.0"><span class="d-pill d-0"><code>0.0</code></span></td>
               <td><a class="wow-item q-rare" href="https://www.wowhead.com/classic/item=14638" data-item="Cadaverous Leggings" target="_blank" rel="noopener"><img class="wow-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_pants_07.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_pants_07.jpg'"><span>Cadaverous Leggings</span></a> (Scholo trash, <code>-0.5</code>) or <a class="wow-item q-rare" href="https://www.wowhead.com/classic/search?q=Leggings+of+Freedom+and+Sorrow" data-item="Leggings of Freedom and Sorrow" target="_blank" rel="noopener"><img class="wow-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_pants_11.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_pants_11.jpg'"><span>Leggings of Freedom and Sorrow</span></a> (ST quest)</td>
             </tr>
-            <tr data-slot="feet">
+            <tr data-slot="feet" data-tags="scholo" data-minlvl="56">
               <td><input class="chk gear-chk" type="checkbox" aria-label="Feet acquired"></td>
-              <td>Feet</td>
+              <td data-sort="10"><span class="slot-pill"><img class="pill-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_boots_04.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_boots_04.jpg'">Feet</span></td>
               <td><span class="item-name"><a class="wow-item q-rare" href="https://www.wowhead.com/classic/item=14641" data-item="Cadaverous Walkers" target="_blank" rel="noopener"><img class="wow-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_boots_05.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_boots_05.jpg'"><span>Cadaverous Walkers</span></a></span></td>
-              <td>Trash drop — <strong>Scholomance</strong></td>
-              <td><code>0.0</code></td>
+              <td><span class="zone-pill z-scholo"><img class="pill-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_misc_book_09.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_misc_book_09.jpg'">Scholomance</span><div style="margin-top:3px;font-size:.86rem;">Trash drop — <strong>Scholomance</strong></div></td>
+              <td data-sort="56"><span class="lvl-pill lvl-60" data-minlvl="56">Lvl 56</span></td>
+              <td data-sort="0.0"><span class="d-pill d-0"><code>0.0</code></span></td>
               <td><a class="wow-item q-rare" href="https://www.wowhead.com/classic/item=18043" data-item="Coal Miner Boots" target="_blank" rel="noopener"><img class="wow-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_boots_08.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_boots_08.jpg'"><span>Coal Miner Boots</span></a> (BRD) or <a class="wow-item q-rare" href="https://www.wowhead.com/classic/item=22472" data-item="Boots of Ferocity" target="_blank" rel="noopener"><img class="wow-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_boots_08.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_boots_08.jpg'"><span>Boots of Ferocity</span></a> (DM East, <code>-0.5</code>)</td>
             </tr>
-            <tr data-slot="finger1">
+            <tr data-slot="finger1" data-tags="brd vendor" data-minlvl="48">
               <td><input class="chk gear-chk" type="checkbox" aria-label="Finger 1 acquired"></td>
-              <td>Finger 1</td>
+              <td data-sort="11"><span class="slot-pill"><img class="pill-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_jewelry_ring_03.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_jewelry_ring_03.jpg'">Finger 1</span></td>
               <td>
                 <span class="faction-tag" data-f="horde"><span class="item-name"><a class="wow-item q-rare" href="https://www.wowhead.com/classic/item=12544" data-item="Thrall&#x27;s Resolve" target="_blank" rel="noopener"><img class="wow-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_jewelry_ring_05.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_jewelry_ring_05.jpg'"><span>Thrall&#x27;s Resolve</span></a></span> <span class="badge b-horde">Horde</span> <span class="badge b-bis">BiS</span> / </span>
                 <span class="item-name"><a class="wow-item q-rare" href="https://www.wowhead.com/classic/item=15855" data-item="Ring of Protection" target="_blank" rel="noopener"><img class="wow-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_jewelry_ring_26.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_jewelry_ring_26.jpg'"><span>Ring of Protection</span></a></span> <span class="badge b-bis">BiS</span>
               </td>
-              <td>
+              <td><span class="zone-pill z-quest"><img class="pill-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_misc_note_01.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_misc_note_01.jpg'">BRD Horde / EPL</span><div style="margin-top:3px;font-size:.86rem;">
                 <span class="faction-tag" data-f="horde"><em>The Princess Saved?</em> (<strong>BRD</strong>) / </span>
                 <em>Hidden Treasures</em> (<strong>EPL Darrowshire</strong>)
-              </td>
-              <td><code>0.0</code></td>
+              </div></td>
+              <td data-sort="48"><span class="lvl-pill lvl-60" data-minlvl="48">Lvl 48</span></td>
+              <td data-sort="0.0"><span class="d-pill d-0"><code>0.0</code></span></td>
               <td><a class="wow-item q-rare" href="https://www.wowhead.com/classic/item=11669" data-item="Naglering" target="_blank" rel="noopener"><img class="wow-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_jewelry_ring_05.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_jewelry_ring_05.jpg'"><span>Naglering</span></a> (Argelmach, BRD) or <a class="wow-item q-rare" href="https://www.wowhead.com/classic/item=13373" data-item="Band of Flesh" target="_blank" rel="noopener"><img class="wow-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_misc_bone_04.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_misc_bone_04.jpg'"><span>Band of Flesh</span></a> (Ramstein, Strat UD) early</td>
             </tr>
-            <tr data-slot="finger2">
+            <tr data-slot="finger2" data-tags="blackmaw vendor" data-minlvl="47">
               <td><input class="chk gear-chk" type="checkbox" aria-label="Finger 2 acquired"></td>
-              <td>Finger 2</td>
+              <td data-sort="12"><span class="slot-pill"><img class="pill-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_jewelry_ring_03.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_jewelry_ring_03.jpg'">Finger 2</span></td>
               <td><span class="item-name"><a class="wow-item q-rare" href="https://www.wowhead.com/classic/search?q=Ouroboros+Ring" data-item="Ouroboros Ring" target="_blank" rel="noopener"><img class="wow-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_jewelry_ring_40.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_jewelry_ring_40.jpg'"><span>Ouroboros Ring</span></a></span> <span class="badge b-bis">BiS</span></td>
-              <td><em>Blackmaw Reclamation</em> — <strong>Blackmaw Hold</strong></td>
-              <td><code>0.0</code></td>
+              <td><span class="zone-pill z-blackmaw"><img class="pill-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_misc_pelt_bear_03.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_misc_pelt_bear_03.jpg'">Blackmaw Hold</span><div style="margin-top:3px;font-size:.86rem;"><em>Blackmaw Reclamation</em> — <strong>Blackmaw Hold</strong></div></td>
+              <td data-sort="47"><span class="lvl-pill lvl-60" data-minlvl="47">Lvl 47</span></td>
+              <td data-sort="0.0"><span class="d-pill d-0"><code>0.0</code></span></td>
               <td><span class="faction-tag" data-f="horde"><span class="badge b-horde">Horde</span> Can run <a class="wow-item q-rare" href="https://www.wowhead.com/classic/item=12544" data-item="Thrall&#x27;s Resolve" target="_blank" rel="noopener"><img class="wow-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_jewelry_ring_05.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_jewelry_ring_05.jpg'"><span>Thrall&#x27;s Resolve</span></a> + <a class="wow-item q-rare" href="https://www.wowhead.com/classic/item=15855" data-item="Ring of Protection" target="_blank" rel="noopener"><img class="wow-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_jewelry_ring_26.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_jewelry_ring_26.jpg'"><span>Ring of Protection</span></a> instead<br></span><span class="faction-tag" data-f="ally"><span class="badge b-ally">Alliance</span> <a class="wow-item q-rare" href="https://www.wowhead.com/classic/item=13373" data-item="Band of Flesh" target="_blank" rel="noopener"><img class="wow-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_misc_bone_04.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_misc_bone_04.jpg'"><span>Band of Flesh</span></a> (Strat UD) / <a class="wow-item q-rare" href="https://www.wowhead.com/classic/item=11669" data-item="Naglering" target="_blank" rel="noopener"><img class="wow-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_jewelry_ring_05.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_jewelry_ring_05.jpg'"><span>Naglering</span></a> (BRD)</span></td>
             </tr>
-            <tr data-slot="trinket1">
+            <tr data-slot="trinket1" data-tags="vendor" data-minlvl="60">
               <td><input class="chk gear-chk" type="checkbox" aria-label="Trinket 1 acquired"></td>
-              <td>Trinket 1</td>
+              <td data-sort="13"><span class="slot-pill"><img class="pill-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_misc_pocketwatch_01.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_misc_pocketwatch_01.jpg'">Trinket 1</span></td>
               <td><span class="item-name"><a class="wow-item q-rare" href="https://www.wowhead.com/classic/search?q=Adaptive+Combat+Assistant" data-item="Adaptive Combat Assistant" target="_blank" rel="noopener"><img class="wow-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_engineering_90_lightningbox.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_engineering_90_lightningbox.jpg'"><span>Adaptive Combat Assistant</span></a></span> <span class="badge b-bis">BiS</span> <span class="badge b-reals">125 Reals</span></td>
-              <td>Pix Xizzix (Booty Bay)</td>
-              <td><code>0.0</code></td>
+              <td><span class="zone-pill z-reals"><img class="pill-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_misc_coin_09.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_misc_coin_09.jpg'">Booty Bay (125 Reals)</span><div style="margin-top:3px;font-size:.86rem;">Pix Xizzix (Booty Bay)</div></td>
+              <td data-sort="60"><span class="lvl-pill lvl-60" data-minlvl="60">Lvl 60</span></td>
+              <td data-sort="0.0"><span class="d-pill d-0"><code>0.0</code></span></td>
               <td><a class="wow-item q-rare" href="https://www.wowhead.com/classic/search?q=Behemoth+Bones" data-item="Behemoth Bones" target="_blank" rel="noopener"><img class="wow-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_misc_bone_01.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_misc_bone_01.jpg'"><span>Behemoth Bones</span></a> (Blackmaw Hold) or <a class="wow-item q-rare" href="https://www.wowhead.com/classic/item=18537" data-item="Counterattack Lodestone" target="_blank" rel="noopener"><img class="wow-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_stone_02.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_stone_02.jpg'"><span>Counterattack Lodestone</span></a> (DM Tribute)</td>
             </tr>
-            <tr data-slot="trinket2">
+            <tr data-slot="trinket2" data-tags="lbrs" data-minlvl="56">
               <td><input class="chk gear-chk" type="checkbox" aria-label="Trinket 2 acquired"></td>
-              <td>Trinket 2</td>
+              <td data-sort="14"><span class="slot-pill"><img class="pill-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_misc_pocketwatch_01.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_misc_pocketwatch_01.jpg'">Trinket 2</span></td>
               <td><span class="item-name"><a class="wow-item q-rare" href="https://www.wowhead.com/classic/item=22321" data-item="Heart of Wyrmthalak" target="_blank" rel="noopener"><img class="wow-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_misc_gem_bloodstone_01.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_misc_gem_bloodstone_01.jpg'"><span>Heart of Wyrmthalak</span></a></span> <span class="badge b-bis">BiS</span></td>
-              <td>Overlord Wyrmthalak — <strong>LBRS</strong></td>
-              <td><code>0.0</code></td>
+              <td><span class="zone-pill z-lbrs"><img class="pill-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_misc_head_dragon_01.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_misc_head_dragon_01.jpg'">LBRS</span><div style="margin-top:3px;font-size:.86rem;">Overlord Wyrmthalak — <strong>LBRS</strong></div></td>
+              <td data-sort="56"><span class="lvl-pill lvl-60" data-minlvl="56">Lvl 56</span></td>
+              <td data-sort="0.0"><span class="d-pill d-0"><code>0.0</code></span></td>
               <td><span class="faction-tag" data-f="ally"><span class="badge b-ally">Alliance</span> <a class="wow-item q-rare" href="https://www.wowhead.com/classic/item=20071" data-item="Talisman of Arathor" target="_blank" rel="noopener"><img class="wow-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_jewelry_talisman_05.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_jewelry_talisman_05.jpg'"><span>Talisman of Arathor</span></a> / <a class="wow-item q-rare" href="https://www.wowhead.com/classic/search?q=Enriched+Seal" data-item="Enriched Seal" target="_blank" rel="noopener"><img class="wow-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_misc_rune_06.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_misc_rune_06.jpg'"><span>Enriched Seal</span></a><br></span><span class="faction-tag" data-f="horde"><span class="badge b-horde">Horde</span> <a class="wow-item q-uncommon" href="https://www.wowhead.com/classic/item=19120" data-item="Rune of the Guard Captain" target="_blank" rel="noopener"><img class="wow-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_misc_rune_07.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_misc_rune_07.jpg'"><span>Rune of the Guard Captain</span></a> / <a class="wow-item q-rare" href="https://www.wowhead.com/classic/search?q=Behemoth+Bones" data-item="Behemoth Bones" target="_blank" rel="noopener"><img class="wow-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_misc_bone_01.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_misc_bone_01.jpg'"><span>Behemoth Bones</span></a></span></td>
             </tr>
-            <tr data-slot="weapon">
+            <tr data-slot="weapon" data-tags="dm blackmaw" data-minlvl="55">
               <td><input class="chk gear-chk" type="checkbox" aria-label="Weapon acquired"></td>
-              <td>Weapon</td>
+              <td data-sort="15"><span class="slot-pill"><img class="pill-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_mace_01.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_mace_01.jpg'">Weapon</span></td>
               <td><span class="item-name"><a class="wow-item q-rare" href="https://www.wowhead.com/classic/item=18531" data-item="Unyielding Maul" target="_blank" rel="noopener"><img class="wow-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_hammer_22.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_hammer_22.jpg'"><span>Unyielding Maul</span></a></span> <span class="badge b-bis">BiS</span> or <span class="item-name"><a class="wow-item q-rare" href="https://www.wowhead.com/classic/search?q=Tuskblade+Halberd" data-item="Tuskblade Halberd" target="_blank" rel="noopener"><img class="wow-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_spear_08.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_spear_08.jpg'"><span>Tuskblade Halberd</span></a></span></td>
-              <td>Gordok Tribute (<strong>DM North</strong>) / Bonesnout (<strong>Blackmaw Hold</strong>)</td>
-              <td><code>0.0</code> / <code>-1.0</code></td>
+              <td><span class="zone-pill z-dm"><img class="pill-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_misc_orb_01.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_misc_orb_01.jpg'">DM North / Blackmaw</span><div style="margin-top:3px;font-size:.86rem;">Gordok Tribute (<strong>DM North</strong>) / Bonesnout (<strong>Blackmaw Hold</strong>)</div></td>
+              <td data-sort="55"><span class="lvl-pill lvl-60" data-minlvl="55">Lvl 55</span></td>
+              <td data-sort="0.0"><span class="d-pill d-0"><code>0.0</code> / <code>-1.0</code></span></td>
               <td><a class="wow-item q-rare" href="https://www.wowhead.com/classic/item=19106" data-item="Ice Barbed Spear" target="_blank" rel="noopener"><img class="wow-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_spear_04.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_spear_04.jpg'"><span>Ice Barbed Spear</span></a> (1 AV win quest) while farming</td>
             </tr>
-            <tr data-slot="relic">
+            <tr data-slot="relic" data-tags="strat" data-minlvl="60">
               <td><input class="chk gear-chk" type="checkbox" aria-label="Relic acquired"></td>
-              <td>Relic</td>
+              <td data-sort="16"><span class="slot-pill"><img class="pill-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_relics_idolofhealth.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_relics_idolofhealth.jpg'">Relic</span></td>
               <td><span class="item-name"><a class="wow-item q-rare" href="https://www.wowhead.com/classic/item=23198" data-item="Idol of Brutality" target="_blank" rel="noopener"><img class="wow-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_relics_idolofferocity.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_relics_idolofferocity.jpg'"><span>Idol of Brutality</span></a></span> <span class="badge b-bis">BiS</span></td>
-              <td>Magistrate Barthilas — <strong>Stratholme UD</strong></td>
-              <td><code>0.0</code></td>
+              <td><span class="zone-pill z-strat-ud"><img class="pill-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_misc_bone_10.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_misc_bone_10.jpg'">Strat UD</span><div style="margin-top:3px;font-size:.86rem;">Magistrate Barthilas — <strong>Stratholme UD</strong></div></td>
+              <td data-sort="60"><span class="lvl-pill lvl-60" data-minlvl="60">Lvl 60</span></td>
+              <td data-sort="0.0"><span class="d-pill d-0"><code>0.0</code></span></td>
               <td><em>Only Pre-BiS Idol</em></td>
             </tr>
           </tbody>
@@ -462,50 +545,50 @@
     <div class="card">
       <h2>Dungeon Entry Keys &amp; DM Tribute Unlock Checklist</h2>
       <div class="table-wrap">
-        <table>
+        <table id="keys-table">
           <thead>
             <tr>
-              <th>Done</th>
-              <th>Dungeon / Key</th>
-              <th>Need It Yourself?</th>
-              <th>Exact Unlock</th>
+              <th class="sortable" data-type="chk">Done<span class="sort-ind">⇅</span></th>
+              <th class="sortable" data-type="text">Dungeon / Key<span class="sort-ind">⇅</span></th>
+              <th class="sortable" data-type="text">Need It Yourself?<span class="sort-ind">⇅</span></th>
+              <th class="sortable" data-type="text">Exact Unlock<span class="sort-ind">⇅</span></th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <td><input class="chk step-chk" type="checkbox" data-step="key-strat"></td>
-              <td><strong>Stratholme Live / UD</strong><br><em>Key to the City</em></td>
-              <td>Automatic (First Run)</td>
+              <td><span class="zone-pill z-strat-ud"><img class="pill-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_misc_key_03.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_misc_key_03.jpg'">Stratholme Live / UD</span><div style="margin-top:3px;font-size:.84rem;"><em>Key to the City</em></div></td>
+              <td><span class="d-pill d-0">Automatic (First Run)</span></td>
               <td>Live gate needs no key. Kill <strong>Magistrate Barthilas</strong> on first Live -&gt; UD run for 100% Key to the City drop.</td>
             </tr>
             <tr>
               <td><input class="chk step-chk" type="checkbox" data-step="key-brd"></td>
-              <td><strong>Blackrock Depths</strong><br><em>Shadowforge Key</em></td>
-              <td>Yes (15 min)</td>
+              <td><span class="zone-pill z-brd"><img class="pill-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_misc_key_03.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_misc_key_03.jpg'">Blackrock Depths</span><div style="margin-top:3px;font-size:.84rem;"><em>Shadowforge Key</em></div></td>
+              <td><span class="d-pill d-mid">Yes (15 min)</span></td>
               <td>Die in Blackrock Mountain -&gt; ghost-talk to <strong>Franclorn Forgewright</strong> on chain (<em>Dark Iron Legacy</em>) -&gt; kill Fineous Darkvire -&gt; click statue inside BRD.</td>
             </tr>
             <tr>
               <td><input class="chk step-chk" type="checkbox" data-step="key-dm"></td>
-              <td><strong>Dire Maul North / West</strong><br><em>Crescent Key</em></td>
-              <td>Fast (5 min)</td>
+              <td><span class="zone-pill z-dm"><img class="pill-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_misc_key_03.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_misc_key_03.jpg'">Dire Maul North / West</span><div style="margin-top:3px;font-size:.84rem;"><em>Crescent Key</em></div></td>
+              <td><span class="d-pill d-0">Fast (5 min)</span></td>
               <td>Enter DM East (no key) -&gt; chase imp <strong>Pusillin</strong> on the left and kill him -&gt; everyone loots Crescent Key.</td>
             </tr>
             <tr>
               <td><input class="chk step-chk" type="checkbox" data-step="key-tribute"></td>
-              <td><strong>DM North Tribute</strong><br><em>Inner Door + Bypass Mats</em></td>
-              <td>Yes (Team Check)</td>
+              <td><span class="zone-pill z-dm"><img class="pill-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_misc_orb_01.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_misc_orb_01.jpg'">DM North Tribute</span><div style="margin-top:3px;font-size:.84rem;"><em>Inner Door + Mats</em></div></td>
+              <td><span class="d-pill d-low">Yes (Team Check)</span></td>
               <td>Mol'dar drops the key, so sparing him requires <strong>1x Engi (Seaforium Charge)</strong>, <strong>BS (Truesilver Skeleton Key)</strong>, or <strong>Tribute Rogue (300 Lockpicking)</strong> + <strong>1x Frost Oil + 1x Thorium Widget</strong> + <strong>4x Runecloth Bolts + 8x Rugged Leather + 2x Rune Thread</strong> + Priest <em>Mind Soothe</em>.</td>
             </tr>
             <tr>
               <td><input class="chk step-chk" type="checkbox" data-step="key-scholo"></td>
-              <td><strong>Scholomance</strong><br><em>Skeleton Key</em></td>
-              <td><strong>Skip</strong> (Let teammate open)</td>
+              <td><span class="zone-pill z-scholo"><img class="pill-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_misc_key_03.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_misc_key_03.jpg'">Scholomance</span><div style="margin-top:3px;font-size:.84rem;"><em>Skeleton Key</em></div></td>
+              <td><span class="d-pill d-mid">Skip (Teammate opens)</span></td>
               <td>Long WPL chain + Thorium/gold. Only 1 person in the 5-man (or Rogue/Engineer) needs the key.</td>
             </tr>
             <tr>
               <td><input class="chk step-chk" type="checkbox" data-step="key-free"></td>
-              <td><strong>LBRS &amp; Blackmaw Hold</strong></td>
-              <td>No Key Needed</td>
+              <td><span class="zone-pill z-blackmaw"><img class="pill-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_misc_pelt_bear_03.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_misc_pelt_bear_03.jpg'">LBRS &amp; Blackmaw Hold</span></td>
+              <td><span class="d-pill d-0">No Key Needed</span></td>
               <td>Walk straight in. (LBRS bosses drop <em>Seal of Ascension</em> gems for 10-man UBRS attunement runs).</td>
             </tr>
           </tbody>
@@ -520,120 +603,120 @@
       <h2>All Endgame Dungeons Ranked: Gear Priority, Reals &amp; ETA</h2>
       <p class="lead">Baseline = <strong>1 Real per lvl 55+ boss</strong> (once/day personal loot). Major dungeon end-bosses can add +2 bonus (<strong>3 Reals</strong>). Core fast Reals loop (<strong>Scholo + Strat Live/UD + LBRS + BRD quick loop</strong>) = <strong>~39–47+ Reals in ~2 hrs</strong> (200 Reals in ~4 days).</p>
       <div class="table-wrap">
-        <table>
+        <table id="dungeon-table">
           <thead>
             <tr>
-              <th>Rank</th>
-              <th>Dungeon</th>
-              <th>Rough ETA (5-Man)</th>
-              <th>Reals / Run</th>
-              <th>Reals / Hr</th>
-              <th>Key Feral Tank Drops</th>
+              <th class="sortable" data-type="num">Rank<span class="sort-ind">⇅</span></th>
+              <th class="sortable" data-type="text">Dungeon<span class="sort-ind">⇅</span></th>
+              <th class="sortable" data-type="num">Rough ETA<span class="sort-ind">⇅</span></th>
+              <th class="sortable" data-type="num">Reals / Run<span class="sort-ind">⇅</span></th>
+              <th class="sortable" data-type="num">Reals / Hr<span class="sort-ind">⇅</span></th>
+              <th class="sortable" data-type="text">Key Feral Tank Drops<span class="sort-ind">⇅</span></th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td><strong>#1</strong></td>
-              <td><strong>Stratholme Live</strong></td>
-              <td>25–30 min</td>
-              <td>8–10 Reals <span class="badge b-reals">8 bosses</span></td>
-              <td>~16–24 / hr</td>
+              <td data-sort="1"><span class="d-pill d-0">#1</span></td>
+              <td><span class="zone-pill z-strat-live"><img class="pill-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/spell_holy_greaterheal.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/spell_holy_greaterheal.jpg'">Stratholme Live</span></td>
+              <td data-sort="25">25–30 min</td>
+              <td data-sort="9">8–10 Reals <span class="badge b-reals">8 bosses</span></td>
+              <td data-sort="20"><span class="d-pill d-0">~16–24 / hr</span></td>
               <td><strong><a class="wow-item q-rare" href="https://www.wowhead.com/classic/item=13404" data-item="Mask of the Unforgiven" target="_blank" rel="noopener"><img class="wow-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_misc_bandana_01.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_misc_bandana_01.jpg'"><span>Mask of the Unforgiven</span></a></strong> (BiS Head), <strong><a class="wow-item q-rare" href="https://www.wowhead.com/classic/item=13378" data-item="Songbird Blouse" target="_blank" rel="noopener"><img class="wow-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_chest_cloth_38.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_chest_cloth_38.jpg'"><span>Songbird Blouse</span></a></strong> (Chest), <a class="wow-item q-rare" href="https://www.wowhead.com/classic/item=13358" data-item="Wyrmtongue Shoulders" target="_blank" rel="noopener"><img class="wow-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_shoulder_24.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_shoulder_24.jpg'"><span>Wyrmtongue Shoulders</span></a>, Medallion of Faith</td>
             </tr>
             <tr>
-              <td><strong>#1</strong></td>
-              <td><strong>Stratholme UD</strong></td>
-              <td>20–25 min</td>
-              <td>6–8 Reals <span class="badge b-reals">6 bosses</span></td>
-              <td>~14–24 / hr</td>
+              <td data-sort="1.1"><span class="d-pill d-0">#1</span></td>
+              <td><span class="zone-pill z-strat-ud"><img class="pill-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_misc_bone_10.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_misc_bone_10.jpg'">Stratholme UD</span></td>
+              <td data-sort="20">20–25 min</td>
+              <td data-sort="7">6–8 Reals <span class="badge b-reals">6 bosses</span></td>
+              <td data-sort="19"><span class="d-pill d-0">~14–24 / hr</span></td>
               <td><strong><a class="wow-item q-rare" href="https://www.wowhead.com/classic/item=23198" data-item="Idol of Brutality" target="_blank" rel="noopener"><img class="wow-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_relics_idolofferocity.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_relics_idolofferocity.jpg'"><span>Idol of Brutality</span></a></strong> (BiS Relic), <strong><a class="wow-item q-rare" href="https://www.wowhead.com/classic/item=18726" data-item="Magistrate&#x27;s Cuffs" target="_blank" rel="noopener"><img class="wow-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_bracer_11.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_bracer_11.jpg'"><span>Magistrate&#x27;s Cuffs</span></a></strong> (Wrist), <strong><a class="wow-item q-rare" href="https://www.wowhead.com/classic/item=17044" data-item="Will of the Martyr" target="_blank" rel="noopener"><img class="wow-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_jewelry_talisman_07.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_jewelry_talisman_07.jpg'"><span>Will of the Martyr</span></a></strong> (Neck), <a class="wow-item q-rare" href="https://www.wowhead.com/classic/item=13373" data-item="Band of Flesh" target="_blank" rel="noopener"><img class="wow-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_misc_bone_04.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_misc_bone_04.jpg'"><span>Band of Flesh</span></a>, Key to the City</td>
             </tr>
             <tr>
-              <td><strong>#2</strong></td>
-              <td><strong>Scholomance</strong></td>
-              <td>30–35 min</td>
-              <td>13–15 Reals <span class="badge b-reals">13 bosses</span></td>
-              <td>~22–30 / hr</td>
+              <td data-sort="2"><span class="d-pill d-0">#2</span></td>
+              <td><span class="zone-pill z-scholo"><img class="pill-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_misc_book_09.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_misc_book_09.jpg'">Scholomance</span></td>
+              <td data-sort="30">30–35 min</td>
+              <td data-sort="14">13–15 Reals <span class="badge b-reals">13 bosses</span></td>
+              <td data-sort="26"><span class="d-pill d-0">~22–30 / hr</span></td>
               <td><strong><a class="wow-item q-rare" href="https://www.wowhead.com/classic/item=14641" data-item="Cadaverous Walkers" target="_blank" rel="noopener"><img class="wow-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_boots_05.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_boots_05.jpg'"><span>Cadaverous Walkers</span></a></strong> (Feet), <a class="wow-item q-rare" href="https://www.wowhead.com/classic/item=14640" data-item="Cadaverous Gloves" target="_blank" rel="noopener"><img class="wow-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_gauntlets_15.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_gauntlets_15.jpg'"><span>Cadaverous Gloves</span></a> / <a class="wow-item q-rare" href="https://www.wowhead.com/classic/item=14638" data-item="Cadaverous Leggings" target="_blank" rel="noopener"><img class="wow-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_pants_07.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_pants_07.jpg'"><span>Cadaverous Leggings</span></a>, <a class="wow-item q-rare" href="https://www.wowhead.com/classic/item=14539" data-item="Bone Ring Helm" target="_blank" rel="noopener"><img class="wow-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_helmet_14.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_helmet_14.jpg'"><span>Bone Ring Helm</span></a>, <a class="wow-item q-rare" href="https://www.wowhead.com/classic/item=14503" data-item="Death&#x27;s Clutch" target="_blank" rel="noopener"><img class="wow-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_shoulder_25.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_shoulder_25.jpg'"><span>Death&#x27;s Clutch</span></a> <em>(#1 fastest Reals/hr)</em></td>
             </tr>
             <tr>
-              <td><strong>#3</strong></td>
-              <td><strong>BRD (Quick Loop)</strong></td>
-              <td>15–20 min</td>
-              <td>4–5 Reals</td>
-              <td>~12–18 / hr</td>
+              <td data-sort="3"><span class="d-pill d-mid">#3</span></td>
+              <td><span class="zone-pill z-brd"><img class="pill-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/spell_fire_lavaspawn.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/spell_fire_lavaspawn.jpg'">BRD (Quick Loop)</span></td>
+              <td data-sort="15">15–20 min</td>
+              <td data-sort="4.5">4–5 Reals</td>
+              <td data-sort="15"><span class="d-pill d-mid">~12–18 / hr</span></td>
               <td><strong><a class="wow-item q-rare" href="https://www.wowhead.com/classic/item=11821" data-item="Warstrife Leggings" target="_blank" rel="noopener"><img class="wow-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_pants_09.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_pants_09.jpg'"><span>Warstrife Leggings</span></a></strong> (Legs), <a class="wow-item q-rare" href="https://www.wowhead.com/classic/item=11669" data-item="Naglering" target="_blank" rel="noopener"><img class="wow-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_jewelry_ring_05.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_jewelry_ring_05.jpg'"><span>Naglering</span></a>, <span class="badge b-horde">Horde</span> <strong><a class="wow-item q-rare" href="https://www.wowhead.com/classic/item=12059" data-item="Conqueror&#x27;s Medallion" target="_blank" rel="noopener"><img class="wow-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_jewelry_amulet_03.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_jewelry_amulet_03.jpg'"><span>Conqueror&#x27;s Medallion</span></a></strong></td>
             </tr>
             <tr>
-              <td><strong>#3b</strong></td>
-              <td>BRD (Full Clear)</td>
-              <td>45–60 min</td>
-              <td>10–12 Reals <span class="badge b-reals">10 bosses</span></td>
-              <td>~10–16 / hr</td>
+              <td data-sort="3.5"><span class="d-pill d-mid">#3b</span></td>
+              <td><span class="zone-pill z-brd"><img class="pill-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/spell_fire_lavaspawn.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/spell_fire_lavaspawn.jpg'">BRD (Full Clear)</span></td>
+              <td data-sort="45">45–60 min</td>
+              <td data-sort="11">10–12 Reals <span class="badge b-reals">10 bosses</span></td>
+              <td data-sort="13"><span class="d-pill d-low">~10–16 / hr</span></td>
               <td>Run once if <span class="badge b-horde">Horde</span> for <strong><a class="wow-item q-rare" href="https://www.wowhead.com/classic/item=12544" data-item="Thrall&#x27;s Resolve" target="_blank" rel="noopener"><img class="wow-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_jewelry_ring_05.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_jewelry_ring_05.jpg'"><span>Thrall&#x27;s Resolve</span></a></strong> (BiS Ring); slower Reals/hr than Strat/Scholo</td>
             </tr>
             <tr>
-              <td><strong>#4</strong></td>
-              <td><strong>LBRS</strong></td>
-              <td>25–35 min</td>
-              <td>8–10 Reals <span class="badge b-reals">8 bosses</span></td>
-              <td>~14–24 / hr</td>
+              <td data-sort="4"><span class="d-pill d-mid">#4</span></td>
+              <td><span class="zone-pill z-lbrs"><img class="pill-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_misc_head_dragon_01.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_misc_head_dragon_01.jpg'">LBRS</span></td>
+              <td data-sort="25">25–35 min</td>
+              <td data-sort="9">8–10 Reals <span class="badge b-reals">8 bosses</span></td>
+              <td data-sort="19"><span class="d-pill d-0">~14–24 / hr</span></td>
               <td><strong><a class="wow-item q-rare" href="https://www.wowhead.com/classic/item=22321" data-item="Heart of Wyrmthalak" target="_blank" rel="noopener"><img class="wow-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_misc_gem_bloodstone_01.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_misc_gem_bloodstone_01.jpg'"><span>Heart of Wyrmthalak</span></a></strong> (BiS Trinket), <strong><a class="wow-item q-rare" href="https://www.wowhead.com/classic/item=13252" data-item="Cloudrunner Girdle" target="_blank" rel="noopener"><img class="wow-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_belt_10.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_belt_10.jpg'"><span>Cloudrunner Girdle</span></a></strong> (Waist), Seal of Ascension gems</td>
             </tr>
             <tr>
-              <td><strong>#5</strong></td>
-              <td><strong>Blackmaw Hold</strong></td>
-              <td>25–35 min</td>
-              <td>Up to 7 Reals <span class="badge b-reals">7 bosses</span></td>
-              <td>~12–17 / hr</td>
+              <td data-sort="5"><span class="d-pill d-mid">#5</span></td>
+              <td><span class="zone-pill z-blackmaw"><img class="pill-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_misc_pelt_bear_03.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_misc_pelt_bear_03.jpg'">Blackmaw Hold</span></td>
+              <td data-sort="25">25–35 min</td>
+              <td data-sort="7">Up to 7 Reals <span class="badge b-reals">7 bosses</span></td>
+              <td data-sort="14.5"><span class="d-pill d-mid">~12–17 / hr</span></td>
               <td><strong><a class="wow-item q-rare" href="https://www.wowhead.com/classic/search?q=Ouroboros+Ring" data-item="Ouroboros Ring" target="_blank" rel="noopener"><img class="wow-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_jewelry_ring_40.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_jewelry_ring_40.jpg'"><span>Ouroboros Ring</span></a></strong> (BiS Ring), <strong><a class="wow-item q-rare" href="https://www.wowhead.com/classic/search?q=Tuskblade+Halberd" data-item="Tuskblade Halberd" target="_blank" rel="noopener"><img class="wow-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_spear_08.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_spear_08.jpg'"><span>Tuskblade Halberd</span></a></strong> (0-gate Weapon), <a class="wow-item q-rare" href="https://www.wowhead.com/classic/search?q=Veilpiercer+Girdle" data-item="Veilpiercer Girdle" target="_blank" rel="noopener"><img class="wow-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_belt_26.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_belt_26.jpg'"><span>Veilpiercer Girdle</span></a>, <a class="wow-item q-rare" href="https://www.wowhead.com/classic/search?q=Behemoth+Bones" data-item="Behemoth Bones" target="_blank" rel="noopener"><img class="wow-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_misc_bone_01.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_misc_bone_01.jpg'"><span>Behemoth Bones</span></a></td>
             </tr>
             <tr>
-              <td><strong>#6</strong></td>
-              <td><strong>Dire Maul West</strong></td>
-              <td>25–35 min</td>
-              <td>5–7 Reals</td>
-              <td>~9–15 / hr</td>
+              <td data-sort="6"><span class="d-pill d-low">#6</span></td>
+              <td><span class="zone-pill z-dm"><img class="pill-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_misc_orb_01.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_misc_orb_01.jpg'">Dire Maul West</span></td>
+              <td data-sort="25">25–35 min</td>
+              <td data-sort="6">5–7 Reals</td>
+              <td data-sort="12"><span class="d-pill d-low">~9–15 / hr</span></td>
               <td><a class="wow-item q-rare" href="https://www.wowhead.com/classic/item=18374" data-item="Flamescarred Shoulders" target="_blank" rel="noopener"><img class="wow-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_shoulder_24.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_shoulder_24.jpg'"><span>Flamescarred Shoulders</span></a>, <a class="wow-item q-rare" href="https://www.wowhead.com/classic/item=18377" data-item="Quickdraw Gloves" target="_blank" rel="noopener"><img class="wow-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_gauntlets_21.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_gauntlets_21.jpg'"><span>Quickdraw Gloves</span></a>, <a class="wow-item q-rare" href="https://www.wowhead.com/classic/item=18375" data-item="Bracers of the Eclipse" target="_blank" rel="noopener"><img class="wow-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_bracer_07.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_bracer_07.jpg'"><span>Bracers of the Eclipse</span></a> <em>(Skip once Shoulders/Hands covered)</em></td>
             </tr>
             <tr>
-              <td><strong>#7</strong></td>
-              <td><strong>Dire Maul East</strong></td>
-              <td>5 min (Key) / 20–25 min</td>
-              <td>1 (Key) / 5–7 (Full)</td>
-              <td>~12–20 / hr</td>
+              <td data-sort="7"><span class="d-pill d-low">#7</span></td>
+              <td><span class="zone-pill z-dm"><img class="pill-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_misc_key_03.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_misc_key_03.jpg'">Dire Maul East</span></td>
+              <td data-sort="5">5 min (Key) / 20–25 min</td>
+              <td data-sort="5">1 (Key) / 5–7 (Full)</td>
+              <td data-sort="16"><span class="d-pill d-mid">~12–20 / hr</span></td>
               <td><strong>Crescent Key</strong> (5-min Pusillin chase), <a class="wow-item q-rare" href="https://www.wowhead.com/classic/item=22472" data-item="Boots of Ferocity" target="_blank" rel="noopener"><img class="wow-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_boots_08.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_boots_08.jpg'"><span>Boots of Ferocity</span></a> (Isalien)</td>
             </tr>
             <tr>
-              <td><strong>#8</strong></td>
-              <td><strong>DM North Tribute</strong></td>
-              <td>15–20 min</td>
-              <td>1–3 Reals</td>
-              <td>~3–12 / hr</td>
+              <td data-sort="8"><span class="d-pill d-low">#8</span></td>
+              <td><span class="zone-pill z-dm"><img class="pill-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_misc_orb_01.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_misc_orb_01.jpg'">DM North Tribute</span></td>
+              <td data-sort="15">15–20 min</td>
+              <td data-sort="2">1–3 Reals</td>
+              <td data-sort="7.5"><span class="d-pill d-low">~3–12 / hr</span></td>
               <td><strong><a class="wow-item q-rare" href="https://www.wowhead.com/classic/item=18531" data-item="Unyielding Maul" target="_blank" rel="noopener"><img class="wow-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_hammer_22.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_hammer_22.jpg'"><span>Unyielding Maul</span></a></strong> (BiS Weapon), <a class="wow-item q-rare" href="https://www.wowhead.com/classic/item=18495" data-item="Redoubt Cloak" target="_blank" rel="noopener"><img class="wow-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_misc_cape_21.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_misc_cape_21.jpg'"><span>Redoubt Cloak</span></a>, <a class="wow-item q-rare" href="https://www.wowhead.com/classic/item=18537" data-item="Counterattack Lodestone" target="_blank" rel="noopener"><img class="wow-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_stone_02.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_stone_02.jpg'"><span>Counterattack Lodestone</span></a> <em>(Gear-only, never farm for Reals)</em></td>
             </tr>
             <tr>
-              <td><strong>#9</strong></td>
-              <td><strong>UBRS (10-Man)</strong></td>
-              <td>30–45 min (+form)</td>
-              <td>4–8 Reals</td>
-              <td>~6–14 / hr</td>
+              <td data-sort="9"><span class="d-pill d-low">#9</span></td>
+              <td><span class="zone-pill z-lbrs"><img class="pill-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_misc_head_dragon_01.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_misc_head_dragon_01.jpg'">UBRS (10-Man)</span></td>
+              <td data-sort="35">30–45 min (+form)</td>
+              <td data-sort="6">4–8 Reals</td>
+              <td data-sort="10"><span class="d-pill d-low">~6–14 / hr</span></td>
               <td>Onyxia &amp; BWL Attunements + bonus roll <a class="wow-item q-rare" href="https://www.wowhead.com/classic/item=12966" data-item="Blackmist Armguards" target="_blank" rel="noopener"><img class="wow-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_bracer_07.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_bracer_07.jpg'"><span>Blackmist Armguards</span></a> / <a class="wow-item q-rare" href="https://www.wowhead.com/classic/item=12587" data-item="Eye of Rend" target="_blank" rel="noopener"><img class="wow-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_helmet_46.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_helmet_46.jpg'"><span>Eye of Rend</span></a> <em>(1–2 runs max)</em></td>
             </tr>
             <tr>
-              <td><strong>#10</strong></td>
-              <td><strong>Shaper's Terrace</strong></td>
-              <td>35–50 min</td>
-              <td>Varies (10 bosses)</td>
-              <td>Low/Crystal-gated</td>
+              <td data-sort="10"><span class="d-pill d-low">#10</span></td>
+              <td><span class="zone-pill z-shaper"><img class="pill-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_misc_monsterscales_05.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_misc_monsterscales_05.jpg'">Shaper's Terrace</span></td>
+              <td data-sort="35">35–50 min</td>
+              <td data-sort="3">Varies (10 bosses)</td>
+              <td data-sort="4"><span class="d-pill d-low">Low / Crystal-gated</span></td>
               <td><a class="wow-item q-rare" href="https://www.wowhead.com/classic/search?q=Spiderchitin+Wrap" data-item="Spiderchitin Wrap" target="_blank" rel="noopener"><img class="wow-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_chest_plate07.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_chest_plate07.jpg'"><span>Spiderchitin Wrap</span></a> (Chest backup), <a class="wow-item q-rare" href="https://www.wowhead.com/classic/search?q=Hammer+of+Thundering+Hooves" data-item="Hammer of Thundering Hooves" target="_blank" rel="noopener"><img class="wow-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_mace_02.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_mace_02.jpg'"><span>Hammer of Thundering Hooves</span></a> <em>(Skip unless missing Chest)</em></td>
             </tr>
             <tr>
-              <td><strong>Skip</strong></td>
-              <td><strong>Alcaz Prison (48–53)</strong></td>
-              <td>20–30 min</td>
-              <td>0 Reals</td>
-              <td>0 / hr</td>
+              <td data-sort="99"><span class="badge b-gate">Skip</span></td>
+              <td><span class="zone-pill z-strat-ud"><img class="pill-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_misc_key_03.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_misc_key_03.jpg'">Alcaz Prison (48–53)</span></td>
+              <td data-sort="20">20–30 min</td>
+              <td data-sort="0">0 Reals</td>
+              <td data-sort="0"><span class="badge b-gate">0 / hr</span></td>
               <td>Below lvl 55 Real cutoff; skip at 60</td>
             </tr>
           </tbody>
@@ -740,38 +823,33 @@
       <h2>Ideal 5-Man Comp: Caster Cleave</h2>
       <p class="lead">You are the Tank—you build the group. Caster Cleave gives 0% armor/weapon/idol/tank-trinket overlap and the fastest AoE clear speed.</p>
       <div class="comp-grid">
-        <div class="role-card">
-          <div class="role-tag">Tank (You)</div>
-          <div class="role-title">Feral Druid</div>
+        <div class="role-card cls-druid">
+          <div class="cls-head"><img class="cls-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_misc_pelt_bear_03.webp" alt=""><div><div class="role-tag" style="color:#c2410c;">Tank (You)</div><div class="role-title" style="color:#c2410c;">Feral Druid</div></div></div>
           <div class="role-desc">100% uncontested on Leather, Idols, 2H Tank Maces, and Tank Rings/Trinkets.</div>
         </div>
-        <div class="role-card">
-          <div class="role-tag">Healer (Best)</div>
-          <div class="role-title">Holy / Disc Priest</div>
+        <div class="role-card cls-priest">
+          <div class="cls-head"><img class="cls-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/spell_holy_greaterheal.webp" alt=""><div><div class="role-tag" style="color:#334155;">Healer (Best)</div><div class="role-title">Holy / Disc Priest</div></div></div>
           <div class="role-desc">Pure Cloth + Healing. Brings <strong>Mind Soothe</strong> so your group skips DM North Tribute guards cleanly.</div>
         </div>
-        <div class="role-card">
-          <div class="role-tag">DPS 1</div>
-          <div class="role-title">Mage</div>
+        <div class="role-card cls-mage">
+          <div class="cls-head"><img class="cls-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_wand_01.webp" alt=""><div><div class="role-tag" style="color:#0369a1;">DPS 1</div><div class="role-title" style="color:#0369a1;">Mage</div></div></div>
           <div class="role-desc">Pure Cloth. Arcane Intellect, Sheep, free Water (zero downtime), and huge AoE.</div>
         </div>
-        <div class="role-card">
-          <div class="role-tag">DPS 2</div>
-          <div class="role-title">Warlock</div>
+        <div class="role-card cls-warlock">
+          <div class="cls-head"><img class="cls-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_misc_gem_bloodstone_01.webp" alt=""><div><div class="role-tag" style="color:#6d28d9;">DPS 2</div><div class="role-title" style="color:#6d28d9;">Warlock</div></div></div>
           <div class="role-desc">Pure Cloth. Imp Stamina (huge Bear EHP), Healthstones, Soulstone, Banish, and AoE.</div>
         </div>
-        <div class="role-card">
-          <div class="role-tag">DPS 3</div>
-          <div class="role-title">Shadow Priest / 2nd Mage / Lock</div>
+        <div class="role-card cls-priest">
+          <div class="cls-head"><img class="cls-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/spell_shadow_lifedrain.webp" alt=""><div><div class="role-tag" style="color:#475569;">DPS 3</div><div class="role-title">Shadow Priest / 2nd Mage / Lock</div></div></div>
           <div class="role-desc">Zero overlap. Make sure 1 member has Engi/BS—or swap DPS 3 for a <strong>Rogue ONLY on DM North Tribute</strong> (Rogues can't equip <em><a class="wow-item q-rare" href="https://www.wowhead.com/classic/item=18531" data-item="Unyielding Maul" target="_blank" rel="noopener"><img class="wow-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_hammer_22.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_hammer_22.jpg'"><span>Unyielding Maul</span></a></em>).</div>
         </div>
       </div>
 
       <h3>Who NOT to Invite on Farm Runs</h3>
       <div class="avoid-list">
-        <div class="avoid-item"><strong>Rogues &amp; Other Druids:</strong> Compete directly on <em><a class="wow-item q-rare" href="https://www.wowhead.com/classic/item=13404" data-item="Mask of the Unforgiven" target="_blank" rel="noopener"><img class="wow-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_misc_bandana_01.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_misc_bandana_01.jpg'"><span>Mask of the Unforgiven</span></a></em>, <em><a class="wow-item q-rare" href="https://www.wowhead.com/classic/item=13378" data-item="Songbird Blouse" target="_blank" rel="noopener"><img class="wow-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_chest_cloth_38.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_chest_cloth_38.jpg'"><span>Songbird Blouse</span></a></em>, <em><a class="wow-item q-rare" href="https://www.wowhead.com/classic/item=13252" data-item="Cloudrunner Girdle" target="_blank" rel="noopener"><img class="wow-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_belt_10.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_belt_10.jpg'"><span>Cloudrunner Girdle</span></a></em>, <em><a class="wow-item q-rare" href="https://www.wowhead.com/classic/item=14641" data-item="Cadaverous Walkers" target="_blank" rel="noopener"><img class="wow-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_boots_05.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_boots_05.jpg'"><span>Cadaverous Walkers</span></a></em>, and <em><a class="wow-item q-rare" href="https://www.wowhead.com/classic/item=23198" data-item="Idol of Brutality" target="_blank" rel="noopener"><img class="wow-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_relics_idolofferocity.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_relics_idolofferocity.jpg'"><span>Idol of Brutality</span></a></em>. (Rogue exception: DM North Tribute only).</div>
-        <div class="avoid-item"><strong>Hunters:</strong> Often roll Need on <em><a class="wow-item q-rare" href="https://www.wowhead.com/classic/item=13404" data-item="Mask of the Unforgiven" target="_blank" rel="noopener"><img class="wow-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_misc_bandana_01.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_misc_bandana_01.jpg'"><span>Mask of the Unforgiven</span></a></em> (+2% Hit / +1% Crit), <em><a class="wow-item q-rare" href="https://www.wowhead.com/classic/item=13252" data-item="Cloudrunner Girdle" target="_blank" rel="noopener"><img class="wow-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_belt_10.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_belt_10.jpg'"><span>Cloudrunner Girdle</span></a></em>, <em><a class="wow-item q-rare" href="https://www.wowhead.com/classic/search?q=Tuskblade+Halberd" data-item="Tuskblade Halberd" target="_blank" rel="noopener"><img class="wow-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_spear_08.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_spear_08.jpg'"><span>Tuskblade Halberd</span></a></em>, and <em><a class="wow-item q-rare" href="https://www.wowhead.com/classic/item=22321" data-item="Heart of Wyrmthalak" target="_blank" rel="noopener"><img class="wow-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_misc_gem_bloodstone_01.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_misc_gem_bloodstone_01.jpg'"><span>Heart of Wyrmthalak</span></a></em>.</div>
-        <div class="avoid-item"><strong>Fury Warriors &amp; Ret/Prot Paladins:</strong> Frequently roll on <em><a class="wow-item q-rare" href="https://www.wowhead.com/classic/item=13404" data-item="Mask of the Unforgiven" target="_blank" rel="noopener"><img class="wow-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_misc_bandana_01.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_misc_bandana_01.jpg'"><span>Mask of the Unforgiven</span></a></em>, <em><a class="wow-item q-rare" href="https://www.wowhead.com/classic/item=22321" data-item="Heart of Wyrmthalak" target="_blank" rel="noopener"><img class="wow-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_misc_gem_bloodstone_01.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_misc_gem_bloodstone_01.jpg'"><span>Heart of Wyrmthalak</span></a></em>, <em><a class="wow-item q-rare" href="https://www.wowhead.com/classic/item=11669" data-item="Naglering" target="_blank" rel="noopener"><img class="wow-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_jewelry_ring_05.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_jewelry_ring_05.jpg'"><span>Naglering</span></a></em>, and Tank OS <em><a class="wow-item q-rare" href="https://www.wowhead.com/classic/item=18531" data-item="Unyielding Maul" target="_blank" rel="noopener"><img class="wow-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_hammer_22.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_hammer_22.jpg'"><span>Unyielding Maul</span></a></em>.</div>
+        <div class="avoid-item"><img class="cls-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_gauntlets_15.webp" alt=""><div><strong>Rogues &amp; Other Druids:</strong> Compete directly on <em><a class="wow-item q-rare" href="https://www.wowhead.com/classic/item=13404" data-item="Mask of the Unforgiven" target="_blank" rel="noopener"><img class="wow-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_misc_bandana_01.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_misc_bandana_01.jpg'"><span>Mask of the Unforgiven</span></a></em>, <em><a class="wow-item q-rare" href="https://www.wowhead.com/classic/item=13378" data-item="Songbird Blouse" target="_blank" rel="noopener"><img class="wow-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_chest_cloth_38.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_chest_cloth_38.jpg'"><span>Songbird Blouse</span></a></em>, <em><a class="wow-item q-rare" href="https://www.wowhead.com/classic/item=13252" data-item="Cloudrunner Girdle" target="_blank" rel="noopener"><img class="wow-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_belt_10.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_belt_10.jpg'"><span>Cloudrunner Girdle</span></a></em>, <em><a class="wow-item q-rare" href="https://www.wowhead.com/classic/item=14641" data-item="Cadaverous Walkers" target="_blank" rel="noopener"><img class="wow-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_boots_05.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_boots_05.jpg'"><span>Cadaverous Walkers</span></a></em>, and <em><a class="wow-item q-rare" href="https://www.wowhead.com/classic/item=23198" data-item="Idol of Brutality" target="_blank" rel="noopener"><img class="wow-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_relics_idolofferocity.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_relics_idolofferocity.jpg'"><span>Idol of Brutality</span></a></em>. (Rogue exception: DM North Tribute only).</div></div>
+        <div class="avoid-item"><img class="cls-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_weapon_bow_07.webp" alt=""><div><strong>Hunters:</strong> Often roll Need on <em><a class="wow-item q-rare" href="https://www.wowhead.com/classic/item=13404" data-item="Mask of the Unforgiven" target="_blank" rel="noopener"><img class="wow-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_misc_bandana_01.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_misc_bandana_01.jpg'"><span>Mask of the Unforgiven</span></a></em> (+2% Hit / +1% Crit), <em><a class="wow-item q-rare" href="https://www.wowhead.com/classic/item=13252" data-item="Cloudrunner Girdle" target="_blank" rel="noopener"><img class="wow-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_belt_10.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_belt_10.jpg'"><span>Cloudrunner Girdle</span></a></em>, <em><a class="wow-item q-rare" href="https://www.wowhead.com/classic/search?q=Tuskblade+Halberd" data-item="Tuskblade Halberd" target="_blank" rel="noopener"><img class="wow-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_spear_08.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_spear_08.jpg'"><span>Tuskblade Halberd</span></a></em>, and <em><a class="wow-item q-rare" href="https://www.wowhead.com/classic/item=22321" data-item="Heart of Wyrmthalak" target="_blank" rel="noopener"><img class="wow-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_misc_gem_bloodstone_01.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_misc_gem_bloodstone_01.jpg'"><span>Heart of Wyrmthalak</span></a></em>.</div></div>
+        <div class="avoid-item"><img class="cls-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_sword_04.webp" alt=""><div><strong>Fury Warriors &amp; Ret/Prot Paladins:</strong> Frequently roll on <em><a class="wow-item q-rare" href="https://www.wowhead.com/classic/item=13404" data-item="Mask of the Unforgiven" target="_blank" rel="noopener"><img class="wow-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_misc_bandana_01.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_misc_bandana_01.jpg'"><span>Mask of the Unforgiven</span></a></em>, <em><a class="wow-item q-rare" href="https://www.wowhead.com/classic/item=22321" data-item="Heart of Wyrmthalak" target="_blank" rel="noopener"><img class="wow-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_misc_gem_bloodstone_01.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_misc_gem_bloodstone_01.jpg'"><span>Heart of Wyrmthalak</span></a></em>, <em><a class="wow-item q-rare" href="https://www.wowhead.com/classic/item=11669" data-item="Naglering" target="_blank" rel="noopener"><img class="wow-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_jewelry_ring_05.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_jewelry_ring_05.jpg'"><span>Naglering</span></a></em>, and Tank OS <em><a class="wow-item q-rare" href="https://www.wowhead.com/classic/item=18531" data-item="Unyielding Maul" target="_blank" rel="noopener"><img class="wow-ico" src="https://sunderarmor.com/WOWFOREVER/icons-cdn/inv_hammer_22.webp" alt="" onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/small/inv_hammer_22.jpg'"><span>Unyielding Maul</span></a></em>.</div></div>
       </div>
     </div>
   </section>
@@ -971,6 +1049,7 @@
       tr.classList.toggle('done-row', chk.checked);
       updateGearCount();
       updateRecommendation();
+      applyGearFilter(curFilter);
       save();
     });
   });
@@ -978,7 +1057,7 @@
   const lvlSel = document.getElementById('lvl-select');
   if(lvlSel){
     lvlSel.value = String(state.level || '53');
-    lvlSel.addEventListener('change', () => { state.level = lvlSel.value; updateRecommendation(); save(); });
+    lvlSel.addEventListener('change', () => { state.level = lvlSel.value; updateRecommendation(); updateLevelPills(); applyGearFilter(curFilter); save(); });
   }
 
   const copyBtn = document.getElementById('copy-macro-btn');
@@ -1028,7 +1107,7 @@
           }
         }
       });
-      updateGearCount(); updateRecommendation(); save();
+      updateGearCount(); updateRecommendation(); applyGearFilter(curFilter); save();
       statusEl.innerHTML = matched.length
         ? `Matched <strong>${matched.length}</strong> tracked item(s): ${matched.join(', ')} (checked <strong>${checkedSlots}</strong> slot(s)).`
         : 'No tracked Pre-BiS/backup items matched that paste (you can still check off slots manually).';
@@ -1060,7 +1139,8 @@
     state.gear = {}; state.steps = {}; state.reals = 0;
     document.querySelectorAll('.gear-chk,.step-chk').forEach(c => { c.checked = false; });
     document.querySelectorAll('.done-row,.checked').forEach(el => el.classList.remove('done-row','checked'));
-    updateGearCount(); updateReals(); updateRecommendation(); save();
+    curFilter = 'all';
+    updateGearCount(); updateReals(); updateRecommendation(); updateLevelPills(); applyGearFilter('all'); save();
   });
 
   applyFaction(state.faction || 'both');
@@ -1155,6 +1235,84 @@
   document.addEventListener('focusout', e => {
     if(e.target.closest('.wow-item')) hideTooltip();
   });
+
+  function updateLevelPills(){
+    const myLvl = Number(state.level || 53);
+    document.querySelectorAll('.lvl-pill[data-minlvl]').forEach(p => {
+      const m = Number(p.dataset.minlvl);
+      p.classList.remove('lvl-now','lvl-soon','lvl-60');
+      if(m <= myLvl) p.classList.add('lvl-now');
+      else if(m <= myLvl + 2) p.classList.add('lvl-soon');
+      else p.classList.add('lvl-60');
+    });
+  }
+
+  var curFilter = 'all';
+  function applyGearFilter(flt){
+    curFilter = flt;
+    const myLvl = Number(state.level || 53);
+    document.querySelectorAll('#gear-filters .flt-btn').forEach(b => b.classList.toggle('active', b.dataset.flt === flt));
+    document.querySelectorAll('#gear-tbody tr').forEach(tr => {
+      const tags = (tr.dataset.tags || '').split(' ');
+      const m = Number(tr.dataset.minlvl || 60);
+      const done = !!state.gear[tr.dataset.slot];
+      let show = true;
+      if(flt === 'now') show = m <= myLvl;
+      else if(flt === 'todo') show = !done;
+      else if(flt !== 'all') show = tags.includes(flt);
+      tr.classList.toggle('hidden-flt', !show);
+    });
+  }
+
+  document.querySelectorAll('#gear-filters .flt-btn').forEach(b => {
+    b.addEventListener('click', () => applyGearFilter(b.dataset.flt));
+  });
+
+  function initSortableTable(table){
+    if(!table) return;
+    const headers = table.querySelectorAll('thead th.sortable');
+    headers.forEach((th, colIdx) => {
+      th.addEventListener('click', () => {
+        const type = th.dataset.type || 'text';
+        const asc = !th.classList.contains('sorted-asc');
+        headers.forEach(h => {
+          h.classList.remove('sorted-asc','sorted-desc');
+          const ind = h.querySelector('.sort-ind');
+          if(ind) ind.textContent = '⇅';
+        });
+        th.classList.add(asc ? 'sorted-asc' : 'sorted-desc');
+        const ind = th.querySelector('.sort-ind');
+        if(ind) ind.textContent = asc ? '▲' : '▼';
+
+        const tbody = table.querySelector('tbody');
+        const rows = Array.from(tbody.querySelectorAll('tr'));
+        rows.sort((ra, rb) => {
+          const ca = ra.children[colIdx];
+          const cb = rb.children[colIdx];
+          if(type === 'chk'){
+            const va = ca.querySelector('input')?.checked ? 1 : 0;
+            const vb = cb.querySelector('input')?.checked ? 1 : 0;
+            return asc ? va - vb : vb - va;
+          }
+          if(type === 'num'){
+            const va = parseFloat(ca.dataset.sort ?? ca.textContent.replace(/[^0-9.-]/g, '')) || 0;
+            const vb = parseFloat(cb.dataset.sort ?? cb.textContent.replace(/[^0-9.-]/g, '')) || 0;
+            return asc ? va - vb : vb - va;
+          }
+          const va = (ca.dataset.sort ?? ca.textContent).trim().toLowerCase();
+          const vb = (cb.dataset.sort ?? cb.textContent).trim().toLowerCase();
+          return asc ? va.localeCompare(vb) : vb.localeCompare(va);
+        });
+        rows.forEach(r => tbody.appendChild(r));
+      });
+    });
+  }
+
+  initSortableTable(document.getElementById('gear-table'));
+  initSortableTable(document.getElementById('keys-table'));
+  initSortableTable(document.getElementById('dungeon-table'));
+  updateLevelPills();
+  applyGearFilter(curFilter);
 </script>
 </body>
 </html>
