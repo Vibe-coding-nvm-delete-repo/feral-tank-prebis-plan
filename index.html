@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WoW Forever — Feral Tank Druid Pre-BiS & Prequest Route</title>
+<style>
+  :root{
+    --ink:#1a2332; --muted:#5a6a7e; --bg:#f4f6f9; --card:#ffffff;
+    --soft:#f8fafc; --navy:#11263c; --navy2:#1b3b5c;
+    --good:#16804a; --goodbg:#e4f5ec;
+    --info:#1f64b5; --infobg:#e7f0fb;
+    --warn:#9e5a00; --warnbg:#fdf3e3;
+    --bad:#b32d25; --badbg:#fdecea;
+    --horde:#a92622; --hordebg:#fbeceb;
+    --ally:#1e56a0; --allybg:#e8f0fb;
+    --shadow:0 2px 10px rgba(17,38,60,.07);
+    --shadow-sm:0 1px 4px rgba(17,38,60,.06);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif; background:var(--bg); color:var(--ink); line-height:1.55; padding:24px 16px 64px; font-size:16px;}
+  .wrap{max-width:1060px; margin:0 auto;}
+
+  header{background:linear-gradient(135deg,var(--navy),var(--navy2)); color:#fff; border-radius:14px 14px 0 0; padding:28px 24px 20px; box-shadow:var(--shadow);}
+  .header-top{display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-start; gap:16px;}
+  header h1{font-size:1.5rem; font-weight:700; line-height:1.25; margin-bottom:6px;}
+  header p{opacity:.9; font-size:.96rem; max-width:720px;}
+  header a{color:#9fd0ff; text-decoration:underline;}
+
+  .faction-bar{display:flex; gap:6px; background:rgba(0,0,0,.24); padding:4px; border-radius:10px; align-self:flex-start;}
+  .f-btn{border:none; background:transparent; color:rgba(255,255,255,.85); padding:7px 13px; border-radius:7px; cursor:pointer; font-size:.86rem; font-weight:600; transition:all .15s;}
+  .f-btn.active{background:#fff; color:var(--navy);}
+
+  .nav-bar{display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; background:#0c1c2e; padding:10px 24px 14px; border-radius:0 0 14px 14px; box-shadow:var(--shadow); margin-bottom:20px;}
+  .tabs{display:flex; flex-wrap:wrap; gap:8px;}
+  .tab-btn{border:none; background:rgba(255,255,255,.11); color:#fff; padding:8px 15px; border-radius:8px; cursor:pointer; font-size:.9rem; font-weight:600; transition:background .15s;}
+  .tab-btn:hover{background:rgba(255,255,255,.22);}
+  .tab-btn.active{background:#fff; color:var(--navy);}
+
+  .progress-pill{background:rgba(255,255,255,.12); color:#fff; padding:6px 12px; border-radius:999px; font-size:.85rem; font-weight:600; display:flex; align-items:center; gap:10px;}
+  .reset-link{background:none; border:none; color:#9fd0ff; cursor:pointer; font-size:.8rem; text-decoration:underline;}
+
+  .tab{display:none;}
+  .tab.active{display:block;}
+
+  .kpis{display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:14px; margin-bottom:20px;}
+  .kpi{background:var(--card); border-radius:12px; padding:16px 18px; box-shadow:var(--shadow-sm);}
+  .kpi-label{font-size:.78rem; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); font-weight:700; margin-bottom:4px;}
+  .kpi-val{font-size:1.3rem; font-weight:700; color:var(--navy);}
+  .kpi-sub{font-size:.86rem; color:var(--muted); margin-top:3px;}
+
+  .card{background:var(--card); border-radius:12px; padding:20px 22px; box-shadow:var(--shadow-sm); margin-bottom:18px;}
+  .card h2{font-size:1.18rem; color:var(--navy); margin-bottom:8px;}
+  .card h3{font-size:1rem; color:var(--navy); margin:14px 0 6px;}
+  .lead{color:var(--muted); font-size:.95rem; margin-bottom:14px;}
+
+  .callout{border-radius:10px; padding:13px 16px; margin-bottom:16px; font-size:.93rem;}
+  .callout-warn{background:var(--warnbg); color:#5f3600;}
+  .callout-good{background:var(--goodbg); color:#0f4f2d;}
+  .callout-info{background:var(--infobg); color:#123e73;}
+
+  .table-wrap{overflow-x:auto; border-radius:10px;}
+  table{width:100%; border-collapse:collapse; font-size:.92rem;}
+  th{text-align:left; background:var(--soft); color:var(--muted); font-size:.78rem; text-transform:uppercase; letter-spacing:.04em; padding:10px 12px;}
+  td{padding:10px 12px; vertical-align:top; background:#fff;}
+  tr + tr td{box-shadow:inset 0 1px 0 #edf1f5;}
+  tr.done-row td{opacity:.58; background:#fafbfd;}
+  tr.done-row .item-name{text-decoration:line-through;}
+
+  .chk{width:18px; height:18px; cursor:pointer; accent-color:var(--good);}
+  .item-name{font-weight:700; color:var(--navy);}
+  .badge{display:inline-block; padding:2px 8px; border-radius:999px; font-size:.75rem; font-weight:700; margin-left:4px; vertical-align:middle;}
+  .b-bis{background:var(--goodbg); color:var(--good);}
+  .b-reals{background:var(--infobg); color:var(--info);}
+  .b-horde{background:var(--hordebg); color:var(--horde);}
+  .b-ally{background:var(--allybg); color:var(--ally);}
+  .b-gate{background:var(--warnbg); color:var(--warn);}
+
+  .grid-2{display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:16px;}
+  .step-list{display:flex; flex-direction:column; gap:10px;}
+  .step-box{background:var(--soft); border-radius:10px; padding:13px 15px; display:flex; gap:12px; align-items:flex-start;}
+  .step-box.checked{opacity:.62;}
+  .step-num{background:var(--navy); color:#fff; width:26px; height:26px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; font-size:.82rem; font-weight:700; flex:none; margin-top:2px;}
+  .step-body strong{color:var(--navy);}
+  .step-body ul{margin:6px 0 0 18px; font-size:.92rem;}
+  .step-body li{margin-bottom:4px;}
+
+  .reals-box{display:flex; flex-wrap:wrap; align-items:center; gap:12px; background:var(--soft); padding:14px 16px; border-radius:10px; margin-bottom:14px;}
+  .reals-btn{border:none; background:var(--navy); color:#fff; padding:6px 12px; border-radius:7px; cursor:pointer; font-weight:700; font-size:.86rem;}
+  .reals-btn:hover{background:var(--navy2);}
+  .bar-outer{flex:1; min-width:180px; height:12px; background:#dce3ec; border-radius:999px; overflow:hidden;}
+  .bar-inner{height:100%; background:var(--good); width:0%; transition:width .2s;}
+
+  .comp-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:12px; margin-bottom:16px;}
+  .role-card{background:var(--soft); border-radius:10px; padding:14px;}
+  .role-tag{font-size:.75rem; font-weight:700; text-transform:uppercase; color:var(--info); margin-bottom:4px;}
+  .role-title{font-weight:700; color:var(--navy); font-size:1rem; margin-bottom:5px;}
+  .role-desc{font-size:.87rem; color:var(--muted);}
+
+  .avoid-list{display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:12px;}
+  .avoid-item{background:var(--badbg); color:#5e1713; border-radius:10px; padding:12px 14px; font-size:.9rem;}
+
+  .hidden-faction{display:none !important;}
+
+  @media (max-width: 680px){
+    body{padding:12px 10px 48px; font-size:15px;}
+    header{padding:20px 16px 16px;}
+    .nav-bar{padding:10px 14px 14px;}
+    .card{padding:16px 14px;}
+    .gear-table, .gear-table thead, .gear-table tbody, .gear-table tr, .gear-table td{display:block; width:100%;}
+    .gear-table thead{display:none;}
+    .gear-table tbody tr{background:var(--soft); border-radius:10px; padding:12px; margin-bottom:10px; box-shadow:var(--shadow-sm);}
+    .gear-table tbody tr + tr td{box-shadow:none;}
+    .gear-table tbody td{padding:3px 0; background:transparent;}
+    .gear-table tbody td:first-child{float:right; padding:0;}
+    .gear-table tbody td:nth-child(2){font-size:.78rem; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); font-weight:700;}
+    .gear-table tbody td:nth-child(5):before{content:"Delta: "; font-weight:700; color:var(--muted); font-size:.82rem;}
+    .gear-table tbody td:nth-child(6):before{content:"Backup: "; font-weight:700; color:var(--muted); font-size:.82rem;}
+    th, td{font-size:.88rem;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="header-top">
+      <div>
+        <h1>Warcraft Forever — Feral Tank Druid Pre-BiS Route</h1>
+        <p>Fastest, 0-gold gear plan, exact prequests &amp; keys, fastest dungeon sequence, and zero-loot-theft 5-man comp based on <a href="https://wowtbc.gg/warcraftforever/bis-list/feral-tank-druid/" target="_blank" rel="noopener">wowtbc.gg</a>.</p>
+      </div>
+      <div class="faction-bar" role="group" aria-label="Faction filter">
+        <button class="f-btn active" data-faction="both">Both</button>
+        <button class="f-btn" data-faction="horde">Horde</button>
+        <button class="f-btn" data-faction="ally">Alliance</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="nav-bar">
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="gear">1. 0g Gear List</button>
+      <button class="tab-btn" data-tab="prequests">2. Prequests &amp; Keys</button>
+      <button class="tab-btn" data-tab="dungeons">3. Dungeon Order</button>
+      <button class="tab-btn" data-tab="comp">4. Zero-Theft Group Comp</button>
+    </div>
+    <div class="progress-pill">
+      <span id="gear-count">0 / 16 slots</span>
+      <button class="reset-link" id="reset-btn" type="button">Reset</button>
+    </div>
+  </div>
+
+  <!-- TAB 1: GEAR -->
+  <section id="tab-gear" class="tab active">
+    <div class="kpis">
+      <div class="kpi">
+        <div class="kpi-label">Gear Gold Cost</div>
+        <div class="kpi-val">0g</div>
+        <div class="kpi-sub">Skips ~600–700g T0.5 Feralheart + AH BoEs (~5–10g optional DM Tribute mats)</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Reals Needed</div>
+        <div class="kpi-val">200 Reals</div>
+        <div class="kpi-sub">125 Trinket first, then 75 Cloak (~3–4 days of daily runs)</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Zero-Prequest Slots</div>
+        <div class="kpi-val">11 of 16</div>
+        <div class="kpi-sub">Only Neck, Rings, and DM Tribute Door have gates</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">WoW Forever Scaling</div>
+        <div class="kpi-val">Defense = Armor</div>
+        <div class="kpi-sub">Thick Hide scales extra armor from Defense &gt; 300; Barkskin works in Bear</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Tarnished Undermine Real Tracker</h2>
+      <p class="lead">Level 55+ bosses drop 1 Real each (final bosses drop 3), once per boss per day (personal loot). Buy <strong>Adaptive Combat Assistant (125)</strong> first, then <strong>Stalwart Cloak (75)</strong> at Pix Xizzix in Booty Bay.</p>
+      <div class="reals-box">
+        <strong>Reals: <span id="reals-num">0</span> / 200</strong>
+        <button class="reals-btn" type="button" data-delta="1">+1</button>
+        <button class="reals-btn" type="button" data-delta="3">+3</button>
+        <button class="reals-btn" type="button" data-delta="10">+10</button>
+        <button class="reals-btn" type="button" data-delta="-10">-10</button>
+        <div class="bar-outer"><div class="bar-inner" id="reals-bar"></div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>All 16 Slots — Optimal 0g Pre-BiS List</h2>
+      <div class="callout callout-warn">
+        <strong>Why skip the top "Pre-Raid" tab on wowtbc.gg:</strong> It uses 6x <strong>Feralheart (T0.5)</strong> (~227g NPC fees + ~300–500g AH mats + 12–20 hrs + 45-min timed Strat) and expensive BoEs (<strong>Dinosaur Hide Belt</strong>, <strong>Golden Mantle of the Dawn</strong>) or LW-BoP <strong>Warden's Leather</strong>. This list hits 0.0 to -1.5 delta at <strong>0g</strong>.
+      </div>
+      <div class="table-wrap">
+        <table class="gear-table">
+          <thead>
+            <tr>
+              <th>Done</th>
+              <th>Slot</th>
+              <th>Optimal 0g Target</th>
+              <th>Source</th>
+              <th>Delta vs Realistic #1</th>
+              <th>0g Backup / Zero-RNG PvP Fallback</th>
+            </tr>
+          </thead>
+          <tbody id="gear-tbody">
+            <tr data-slot="head">
+              <td><input class="chk gear-chk" type="checkbox" aria-label="Head acquired"></td>
+              <td>Head</td>
+              <td><span class="item-name">Mask of the Unforgiven</span> <span class="badge b-bis">BiS</span></td>
+              <td>The Unforgiven — <strong>Stratholme Live</strong></td>
+              <td><code>0.0</code></td>
+              <td>Bone Ring Helm (Rattlegore, Scholo, <code>0.0</code>); Premier Dragonhide Helm (Honor/Marks, no rank)</td>
+            </tr>
+            <tr data-slot="neck">
+              <td><input class="chk gear-chk" type="checkbox" aria-label="Neck acquired"></td>
+              <td>Neck</td>
+              <td><span class="item-name">Horn of Ve'han</span> <span class="badge b-bis">BiS</span> / <span class="item-name">Will of the Martyr</span></td>
+              <td>Hyjal <em>Work Well Done</em> (if quested) / <strong>Strat UD</strong> <em>Aurius' Reckoning</em></td>
+              <td><code>0.0</code> / <code>-0.5</code></td>
+              <td><span class="faction-tag" data-f="horde"><span class="badge b-horde">Horde</span> Conqueror's Medallion (BRD Angerforge, <code>-0.5</code>); </span>Artifact Seeker's Pendant (Library books, <code>0.0</code>)</td>
+            </tr>
+            <tr data-slot="shoulder">
+              <td><input class="chk gear-chk" type="checkbox" aria-label="Shoulder acquired"></td>
+              <td>Shoulder</td>
+              <td><span class="item-name">Wyrmtongue Shoulders</span> / <span class="item-name">Flamescarred Shoulders</span></td>
+              <td>Balnazzar (<strong>Strat Live</strong>) / Kalendris (<strong>DM West</strong>)</td>
+              <td><code>-1.0</code> to <code>-1.5</code></td>
+              <td>Death's Clutch (Ras, Scholo); Premier Dragonhide Spaulders (Honor/Marks, no rank)</td>
+            </tr>
+            <tr data-slot="back">
+              <td><input class="chk gear-chk" type="checkbox" aria-label="Back acquired"></td>
+              <td>Back</td>
+              <td><span class="item-name">Stalwart Cloak</span> <span class="badge b-bis">BiS</span> <span class="badge b-reals">75 Reals</span></td>
+              <td>Pix Xizzix (Booty Bay)</td>
+              <td><code>0.0</code></td>
+              <td>Stoneskin Gargoyle Cape (Strat UD) or Redoubt Cloak (DM Tribute) while saving Reals</td>
+            </tr>
+            <tr data-slot="chest">
+              <td><input class="chk gear-chk" type="checkbox" aria-label="Chest acquired"></td>
+              <td>Chest</td>
+              <td><span class="item-name">Songbird Blouse</span></td>
+              <td>Hearthsinger Forresten — <strong>Stratholme Live</strong></td>
+              <td><code>0.0</code></td>
+              <td>Spiderchitin Wrap (Shaper's Terrace, <code>-0.5</code>) or Mixologist's Tunic (BRD)</td>
+            </tr>
+            <tr data-slot="wrist">
+              <td><input class="chk gear-chk" type="checkbox" aria-label="Wrist acquired"></td>
+              <td>Wrist</td>
+              <td><span class="item-name">Magistrate's Cuffs</span></td>
+              <td>Magistrate Barthilas — <strong>Stratholme UD</strong></td>
+              <td><code>0.0</code></td>
+              <td>Bracers of the Eclipse (DM West, <code>-0.5</code>); bonus roll Blackmist Armguards on UBRS attunement</td>
+            </tr>
+            <tr data-slot="hands">
+              <td><input class="chk gear-chk" type="checkbox" aria-label="Hands acquired"></td>
+              <td>Hands</td>
+              <td><span class="item-name">Quickdraw Gloves</span> / <span class="item-name">Cadaverous Gloves</span></td>
+              <td>Immol'thar (<strong>DM West</strong>) / Trash (<strong>Scholomance</strong>)</td>
+              <td><code>-0.5</code> / <code>-1.0</code></td>
+              <td><span class="faction-tag" data-f="horde"><span class="badge b-horde">Horde</span> Panic Hands (<em>Deadliest Catch</em>, Azshara solo, <code>-1.0</code>)<br></span><span class="faction-tag" data-f="ally"><span class="badge b-ally">Alliance</span> Premier Dragonhide Grips (Honor/Marks, no rank)</span></td>
+            </tr>
+            <tr data-slot="waist">
+              <td><input class="chk gear-chk" type="checkbox" aria-label="Waist acquired"></td>
+              <td>Waist</td>
+              <td><span class="item-name">Cloudrunner Girdle</span></td>
+              <td>Quartermaster Zigris — <strong>LBRS</strong></td>
+              <td><code>0.0</code></td>
+              <td>Girdle of Beastial Fury (BRD) / Nagmara's Whipping Belt (BRD quest) / Veilpiercer Girdle (Blackmaw Hold)</td>
+            </tr>
+            <tr data-slot="legs">
+              <td><input class="chk gear-chk" type="checkbox" aria-label="Legs acquired"></td>
+              <td>Legs</td>
+              <td><span class="item-name">Warstrife Leggings</span></td>
+              <td>General Angerforge — <strong>BRD</strong></td>
+              <td><code>0.0</code></td>
+              <td>Cadaverous Leggings (Scholo trash, <code>-0.5</code>) or Leggings of Freedom and Sorrow (ST quest)</td>
+            </tr>
+            <tr data-slot="feet">
+              <td><input class="chk gear-chk" type="checkbox" aria-label="Feet acquired"></td>
+              <td>Feet</td>
+              <td><span class="item-name">Cadaverous Walkers</span></td>
+              <td>Trash drop — <strong>Scholomance</strong></td>
+              <td><code>0.0</code></td>
+              <td>Coal Miner Boots (BRD) or Boots of Ferocity (DM East, <code>-0.5</code>)</td>
+            </tr>
+            <tr data-slot="finger1">
+              <td><input class="chk gear-chk" type="checkbox" aria-label="Finger 1 acquired"></td>
+              <td>Finger 1</td>
+              <td>
+                <span class="faction-tag" data-f="horde"><span class="item-name">Thrall's Resolve</span> <span class="badge b-horde">Horde</span> <span class="badge b-bis">BiS</span> / </span>
+                <span class="item-name">Ring of Protection</span> <span class="badge b-bis">BiS</span>
+              </td>
+              <td>
+                <span class="faction-tag" data-f="horde"><em>The Princess Saved?</em> (<strong>BRD</strong>) / </span>
+                <em>Hidden Treasures</em> (<strong>EPL Darrowshire</strong>)
+              </td>
+              <td><code>0.0</code></td>
+              <td>Naglering (Argelmach, BRD) or Band of Flesh (Ramstein, Strat UD) early</td>
+            </tr>
+            <tr data-slot="finger2">
+              <td><input class="chk gear-chk" type="checkbox" aria-label="Finger 2 acquired"></td>
+              <td>Finger 2</td>
+              <td><span class="item-name">Ouroboros Ring</span> <span class="badge b-bis">BiS</span></td>
+              <td><em>Blackmaw Reclamation</em> — <strong>Blackmaw Hold</strong></td>
+              <td><code>0.0</code></td>
+              <td><span class="faction-tag" data-f="horde"><span class="badge b-horde">Horde</span> Can run Thrall's Resolve + Ring of Protection instead<br></span><span class="faction-tag" data-f="ally"><span class="badge b-ally">Alliance</span> Band of Flesh (Strat UD) / Naglering (BRD)</span></td>
+            </tr>
+            <tr data-slot="trinket1">
+              <td><input class="chk gear-chk" type="checkbox" aria-label="Trinket 1 acquired"></td>
+              <td>Trinket 1</td>
+              <td><span class="item-name">Adaptive Combat Assistant</span> <span class="badge b-bis">BiS</span> <span class="badge b-reals">125 Reals</span></td>
+              <td>Pix Xizzix (Booty Bay)</td>
+              <td><code>0.0</code></td>
+              <td>Behemoth Bones (Blackmaw Hold) or Counterattack Lodestone (DM Tribute)</td>
+            </tr>
+            <tr data-slot="trinket2">
+              <td><input class="chk gear-chk" type="checkbox" aria-label="Trinket 2 acquired"></td>
+              <td>Trinket 2</td>
+              <td><span class="item-name">Heart of Wyrmthalak</span> <span class="badge b-bis">BiS</span></td>
+              <td>Overlord Wyrmthalak — <strong>LBRS</strong></td>
+              <td><code>0.0</code></td>
+              <td><span class="faction-tag" data-f="ally"><span class="badge b-ally">Alliance</span> Talisman of Arathor / Enriched Seal<br></span><span class="faction-tag" data-f="horde"><span class="badge b-horde">Horde</span> Rune of the Guard Captain / Behemoth Bones</span></td>
+            </tr>
+            <tr data-slot="weapon">
+              <td><input class="chk gear-chk" type="checkbox" aria-label="Weapon acquired"></td>
+              <td>Weapon</td>
+              <td><span class="item-name">Unyielding Maul</span> <span class="badge b-bis">BiS</span> or <span class="item-name">Tuskblade Halberd</span></td>
+              <td>Gordok Tribute (<strong>DM North</strong>) / Bonesnout (<strong>Blackmaw Hold</strong>)</td>
+              <td><code>0.0</code> / <code>-1.0</code></td>
+              <td>Ice Barbed Spear (1 AV win quest) while farming</td>
+            </tr>
+            <tr data-slot="relic">
+              <td><input class="chk gear-chk" type="checkbox" aria-label="Relic acquired"></td>
+              <td>Relic</td>
+              <td><span class="item-name">Idol of Brutality</span> <span class="badge b-bis">BiS</span></td>
+              <td>Magistrate Barthilas — <strong>Stratholme UD</strong></td>
+              <td><code>0.0</code></td>
+              <td><em>Only Pre-BiS Idol</em></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>Budget Enchant Rule (Save Your Gold)</h3>
+      <p class="lead" style="margin-bottom:0">Skip wowtbc.gg's expensive <strong>4x Wild Leather Armor Kits</strong> (88 Fel Leather), <strong>Enchant Necklace - Strength</strong> (Sulfuric Acid + Bauxite), and early <strong>+25 Agility</strong>. Use cheap <strong>Heavy Armor Kits</strong>, <strong>+7 Stamina</strong> on wrists, and <strong>+70 Armor</strong> (8 Illusion Dust) on cloak—save +25 Agility for <strong>Unyielding Maul</strong> or raid weapons.</p>
+    </div>
+  </section>
+
+  <!-- TAB 2: PREQUESTS & KEYS -->
+  <section id="tab-prequests" class="tab">
+    <div class="card">
+      <h2>Item Prequests (Only 5 Pieces Have Any Chain)</h2>
+      <p class="lead">Everything else is a straight boss/trash drop or Real purchase.</p>
+      <div class="step-list">
+        <div class="step-box" data-step="pq-blackmaw">
+          <input class="chk step-chk" type="checkbox" aria-label="Blackmaw Reclamation prequest">
+          <div class="step-body">
+            <strong>Ouroboros Ring — <em>Blackmaw Reclamation</em> (15 min, Azshara)</strong> <span class="badge b-gate">Needs Neutral Timbermaw</span>
+            <ul>
+              <li>If Unfriendly/Hostile with <strong>Timbermaw Hold</strong>, kill Deadwood/Winterfall Furbolgs in Felwood/Winterspring until <strong>Neutral</strong>.</li>
+              <li>Talk to <strong>Ekkal</strong> <code>(42.0, 38.9)</code> in Azshara (short intro -&gt; <em>Report to Rageroar</em>).</li>
+              <li>Pick up <strong>Blackmaw Reclamation</strong> from <strong>Gatekeeper Rageroar</strong> at Ursolan <code>(42.4, 20.2)</code> -&gt; kill <strong>Varrox Bleakhoof</strong> inside Blackmaw Hold once.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="step-box" data-step="pq-darrow">
+          <input class="chk step-chk" type="checkbox" aria-label="Hidden Treasures Darrowshire chain">
+          <div class="step-body">
+            <strong>Ring of Protection — <em>Hidden Treasures</em> (10 Steps, EPL/WPL)</strong> <span class="badge b-gate">Step 10 = 5-man Event</span>
+            <ul>
+              <li><strong>Solo Steps 1–9:</strong> <em>Little Pamela</em> -&gt; <em>Pamela's Doll</em> -&gt; <em>Auntie Marlene</em> -&gt; <em>A Strange Historian</em> -&gt; <em>The Annals of Darrowshire</em> (Andorhal) -&gt; <em>Brother Carlin</em> -&gt; <em>Heroes</em> &amp; <em>Villains of Darrowshire</em> (Hearthglen, Gahrron's, EPL) -&gt; <em>Marauders of Darrowshire</em> -&gt; <em>Return to Chromie</em>.</li>
+              <li><strong>Group Step 10:</strong> Bring your 5-man to Darrowshire Square for <strong>[60R] The Battle of Darrowshire</strong> (10-min defense event).</li>
+              <li><strong>Step 11:</strong> Take Joseph's Key from Pamela -&gt; open Joseph's Chest behind her house.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="step-box faction-block" data-f="horde" data-step="pq-thrall">
+          <input class="chk step-chk" type="checkbox" aria-label="Thralls Resolve Horde chain">
+          <div class="step-body">
+            <strong>Thrall's Resolve — <em>The Princess Saved?</em> (BRD, 6 Steps)</strong> <span class="badge b-horde">Horde Shortcut</span>
+            <ul>
+              <li>Lets Horde get <strong>2x <code>0.0</code> BiS Rings</strong> (Thrall's Resolve + Ouroboros Ring) and <strong>skip Darrowshire completely</strong>.</li>
+              <li>Chain: <em>Commander Gor'shak</em> (BRD jail / Kargath) -&gt; <em>What Is Going On?</em> (x2) -&gt; <em>The Eastern Kingdoms</em> -&gt; <em>The Royal Rescue</em> (Thrall in Orgrimmar) -&gt; kill Emperor Thaurissan <strong>without killing Princess Moira</strong>.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="step-box" data-step="pq-neck">
+          <input class="chk step-chk" type="checkbox" aria-label="Neck prequest">
+          <div class="step-body">
+            <strong>Neck — Pick One Based on How You Leveled</strong>
+            <ul>
+              <li><strong>Horn of Ve'han (Hyjal, 14 steps):</strong> <em>The Dying God</em> ... -&gt; <em>The Staff of the Mountain</em> -&gt; <em>Ve'han's Fall</em> -&gt; <em>Work Well Done</em>. Only do this if you already leveled in Mount Hyjal.</li>
+              <li><strong>Will of the Martyr (Strat, 2 dungeon steps):</strong> Grab <em>The Medallion of Faith</em> from Aurius (Strat UD chapel) -&gt; loot Malor's Strongbox (Strat Live) -&gt; <em>Aurius' Reckoning</em> (kill Baron Rivendare).</li>
+              <li class="faction-block" data-f="horde"><strong>Conqueror's Medallion (Horde BRD, 3 steps):</strong> Start with <em>Grark Lorkrub</em> in Kargath -&gt; <em>Precarious Predicament</em> -&gt; <em>Operation: Death to Angerforge</em>.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Dungeon Entry Keys &amp; DM Tribute Unlock Checklist</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Done</th>
+              <th>Dungeon / Key</th>
+              <th>Need It Yourself?</th>
+              <th>Exact Unlock</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><input class="chk step-chk" type="checkbox" data-step="key-strat"></td>
+              <td><strong>Stratholme Live / UD</strong><br><em>Key to the City</em></td>
+              <td>Automatic (First Run)</td>
+              <td>Live gate needs no key. Kill <strong>Magistrate Barthilas</strong> on first Live -&gt; UD run for 100% Key to the City drop.</td>
+            </tr>
+            <tr>
+              <td><input class="chk step-chk" type="checkbox" data-step="key-brd"></td>
+              <td><strong>Blackrock Depths</strong><br><em>Shadowforge Key</em></td>
+              <td>Yes (15 min)</td>
+              <td>Die in Blackrock Mountain -&gt; ghost-talk to <strong>Franclorn Forgewright</strong> on chain (<em>Dark Iron Legacy</em>) -&gt; kill Fineous Darkvire -&gt; click statue inside BRD.</td>
+            </tr>
+            <tr>
+              <td><input class="chk step-chk" type="checkbox" data-step="key-dm"></td>
+              <td><strong>Dire Maul North / West</strong><br><em>Crescent Key</em></td>
+              <td>Fast (5 min)</td>
+              <td>Enter DM East (no key) -&gt; chase imp <strong>Pusillin</strong> on the left and kill him -&gt; everyone loots Crescent Key.</td>
+            </tr>
+            <tr>
+              <td><input class="chk step-chk" type="checkbox" data-step="key-tribute"></td>
+              <td><strong>DM North Tribute</strong><br><em>Inner Door + Bypass Mats</em></td>
+              <td>Yes (Team Check)</td>
+              <td>Mol'dar drops the key, so sparing him requires <strong>1x Engi (Seaforium Charge)</strong>, <strong>BS (Truesilver Skeleton Key)</strong>, or <strong>Tribute Rogue (300 Lockpicking)</strong> + <strong>1x Frost Oil + 1x Thorium Widget</strong> + <strong>4x Runecloth Bolts + 8x Rugged Leather + 2x Rune Thread</strong> + Priest <em>Mind Soothe</em>.</td>
+            </tr>
+            <tr>
+              <td><input class="chk step-chk" type="checkbox" data-step="key-scholo"></td>
+              <td><strong>Scholomance</strong><br><em>Skeleton Key</em></td>
+              <td><strong>Skip</strong> (Let teammate open)</td>
+              <td>Long WPL chain + Thorium/gold. Only 1 person in the 5-man (or Rogue/Engineer) needs the key.</td>
+            </tr>
+            <tr>
+              <td><input class="chk step-chk" type="checkbox" data-step="key-free"></td>
+              <td><strong>LBRS &amp; Blackmaw Hold</strong></td>
+              <td>No Key Needed</td>
+              <td>Walk straight in. (LBRS bosses drop <em>Seal of Ascension</em> gems for 10-man UBRS attunement runs).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: DUNGEON ORDER -->
+  <section id="tab-dungeons" class="tab">
+    <div class="card">
+      <h2>Fastest Chronological Playthrough</h2>
+      <div class="step-list">
+        <div class="step-box" data-step="run-0">
+          <input class="chk step-chk" type="checkbox">
+          <div class="step-num">0</div>
+          <div class="step-body">
+            <strong>Solo Prep (45–90 min, 0g)</strong>
+            <ul>
+              <li>Get <strong>Neutral Timbermaw Hold</strong> + Azshara Ekkal chain for <em>Blackmaw Reclamation</em>.</li>
+              <li class="faction-block" data-f="horde">Horde: Complete <em>Deadliest Catch</em> (Azshara) for starter <strong>Panic Hands</strong> &amp; grab <em>Grark Lorkrub</em> in Kargath.</li>
+              <li>Finish Hyjal <em>Work Well Done</em> only if already partway through Hyjal; otherwise skip.</li>
+              <li>Optional: 1 Alterac Valley win for <strong>Ice Barbed Spear</strong> (or skip straight to dungeons).</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="step-box" data-step="run-1">
+          <input class="chk step-chk" type="checkbox">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <strong>Stratholme Live -&gt; Undead (Highest Pre-BiS Density)</strong>
+            <ul>
+              <li><strong>Live:</strong> Rush <em>The Unforgiven</em> (<strong>Mask of the Unforgiven</strong>), <em>Hearthsinger Forresten</em> (<strong>Songbird Blouse</strong>), <em>Balnazzar</em> (<strong>Wyrmtongue Shoulders</strong> + 3 Reals), and Malor's Strongbox (<em>Medallion of Faith</em>).</li>
+              <li><strong>UD:</strong> <em>Magistrate Barthilas</em> (<strong>Idol of Brutality</strong> + <strong>Magistrate's Cuffs</strong> + Key to the City), <em>Stonespine</em> (temp cloak), <em>Ramstein</em> (temp ring), <em>Baron Rivendare</em> (+3 Reals + <strong>Will of the Martyr</strong>).</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="step-box" data-step="run-2">
+          <input class="chk step-chk" type="checkbox">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <strong>Blackrock Depths (20-Min Angerforge + Argelmach Loop)</strong>
+            <ul>
+              <li>Run 1: Grab <em>Dark Iron Legacy</em> ghost quest -&gt; unlock <strong>Shadowforge Key</strong>.</li>
+              <li>Speed loop: <em>General Angerforge</em> (<strong>Warstrife Leggings</strong> + Horde <strong>Conqueror's Medallion</strong>) -&gt; <em>Golem Lord Argelmach</em> (<strong>Naglering</strong>).</li>
+              <li class="faction-block" data-f="horde">Horde: Do 1 Emperor run keeping Princess Moira alive for <strong>Thrall's Resolve</strong> (<code>0.0</code> BiS Ring).</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="step-box" data-step="run-3">
+          <input class="chk step-chk" type="checkbox">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <strong>Lower Blackrock Spire (Zigris + Wyrmthalak)</strong>
+            <ul>
+              <li>Kill <em>Quartermaster Zigris</em> (<strong>Cloudrunner Girdle</strong>) and <em>Overlord Wyrmthalak</em> (<strong>Heart of Wyrmthalak</strong> + 3 Reals). Collect <em>Seal of Ascension</em> gems along the way.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="step-box" data-step="run-4">
+          <input class="chk step-chk" type="checkbox">
+          <div class="step-num">4</div>
+          <div class="step-body">
+            <strong>Scholomance (Trash + Bosses for Feet &amp; Reals)</strong>
+            <ul>
+              <li>Let a keyed teammate open the door. Trash drops <strong>Cadaverous Walkers</strong> (Feet) + <strong>Cadaverous Gloves/Leggings</strong> (3-pc bonus); bosses give heavy daily Reals + backup <em>Bone Ring Helm</em> / <em>Death's Clutch</em>.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="step-box" data-step="run-5">
+          <input class="chk step-chk" type="checkbox">
+          <div class="step-num">5</div>
+          <div class="step-body">
+            <strong>Blackmaw Hold (1-Run Clear) + Optional Battle of Darrowshire</strong>
+            <ul>
+              <li>Kill <em>Varrox Bleakhoof</em> once -&gt; turn in <em>Blackmaw Reclamation</em> for <strong>Ouroboros Ring</strong>. Grab <strong>Tuskblade Halberd</strong> (<em>Bonesnout</em>, zero-gate weapon) and <em>Veilpiercer Girdle</em> if they drop.</li>
+              <li>If getting <strong>Ring of Protection</strong>, take your 5-man to Darrowshire Square (10 min) for <em>Battle of Darrowshire</em> -&gt; <em>Hidden Treasures</em>.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="step-box" data-step="run-6">
+          <input class="chk step-chk" type="checkbox">
+          <div class="step-num">6</div>
+          <div class="step-body">
+            <strong>Dire Maul North Tribute + Optional DM West + 1–2 UBRS Attunements</strong>
+            <ul>
+              <li>Do 5-min DM East <em>Pusillin</em> first if nobody has <strong>Crescent Key</strong>.</li>
+              <li><strong>DM North Tribute:</strong> Bring Engi/BS Caster or Tribute-only Rogue + Trap/Ogre Suit mats + Priest Mind Soothe -&gt; loot <strong>Unyielding Maul</strong> (and skip DM West unless you still need Shoulders/Hands).</li>
+              <li><strong>UBRS (1–2 runs max):</strong> Knock out Onyxia &amp; BWL attunements and bonus-roll <em>Blackmist Armguards</em>.</li>
+              <li><strong>Booty Bay (200 Reals):</strong> Buy <strong>Adaptive Combat Assistant (125)</strong> then <strong>Stalwart Cloak (75)</strong>.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: GROUP COMP -->
+  <section id="tab-comp" class="tab">
+    <div class="card">
+      <h2>Ideal 5-Man Comp: Caster Cleave</h2>
+      <p class="lead">You are the Tank—you build the group. Caster Cleave gives 0% armor/weapon/idol/tank-trinket overlap and the fastest AoE clear speed.</p>
+      <div class="comp-grid">
+        <div class="role-card">
+          <div class="role-tag">Tank (You)</div>
+          <div class="role-title">Feral Druid</div>
+          <div class="role-desc">100% uncontested on Leather, Idols, 2H Tank Maces, and Tank Rings/Trinkets.</div>
+        </div>
+        <div class="role-card">
+          <div class="role-tag">Healer (Best)</div>
+          <div class="role-title">Holy / Disc Priest</div>
+          <div class="role-desc">Pure Cloth + Healing. Brings <strong>Mind Soothe</strong> so your group skips DM North Tribute guards cleanly.</div>
+        </div>
+        <div class="role-card">
+          <div class="role-tag">DPS 1</div>
+          <div class="role-title">Mage</div>
+          <div class="role-desc">Pure Cloth. Arcane Intellect, Sheep, free Water (zero downtime), and huge AoE.</div>
+        </div>
+        <div class="role-card">
+          <div class="role-tag">DPS 2</div>
+          <div class="role-title">Warlock</div>
+          <div class="role-desc">Pure Cloth. Imp Stamina (huge Bear EHP), Healthstones, Soulstone, Banish, and AoE.</div>
+        </div>
+        <div class="role-card">
+          <div class="role-tag">DPS 3</div>
+          <div class="role-title">Shadow Priest / 2nd Mage / Lock</div>
+          <div class="role-desc">Zero overlap. Make sure 1 member has Engi/BS—or swap DPS 3 for a <strong>Rogue ONLY on DM North Tribute</strong> (Rogues can't equip <em>Unyielding Maul</em>).</div>
+        </div>
+      </div>
+
+      <h3>Who NOT to Invite on Farm Runs</h3>
+      <div class="avoid-list">
+        <div class="avoid-item"><strong>Rogues &amp; Other Druids:</strong> Compete directly on <em>Mask of the Unforgiven</em>, <em>Songbird Blouse</em>, <em>Cloudrunner</em>, <em>Cadaverous</em>, and <em>Idol of Brutality</em>. (Rogue exception: DM North Tribute only).</div>
+        <div class="avoid-item"><strong>Hunters:</strong> Often roll Need on <em>Mask of the Unforgiven</em> (+2% Hit / +1% Crit), <em>Cloudrunner Girdle</em>, <em>Tuskblade Halberd</em>, and <em>Heart of Wyrmthalak</em>.</div>
+        <div class="avoid-item"><strong>Fury Warriors &amp; Ret/Prot Paladins:</strong> Frequently roll on <em>Mask of the Unforgiven</em>, <em>Heart of Wyrmthalak</em>, <em>Naglering</em>, and Tank OS <em>Unyielding Maul</em>.</div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+  const STORE_KEY = 'wf_feral_prebis_v1';
+  const state = JSON.parse(localStorage.getItem(STORE_KEY) || '{"gear":{},"steps":{},"reals":0,"tab":"gear","faction":"both"}');
+
+  function save(){ localStorage.setItem(STORE_KEY, JSON.stringify(state)); }
+
+  function applyFaction(f){
+    state.faction = f;
+    document.querySelectorAll('.f-btn').forEach(b => b.classList.toggle('active', b.dataset.faction === f));
+    document.querySelectorAll('[data-f]').forEach(el => {
+      const target = el.dataset.f;
+      const show = f === 'both' || target === f;
+      el.classList.toggle('hidden-faction', !show);
+    });
+    save();
+  }
+
+  function applyTab(t){
+    state.tab = t;
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === t));
+    document.querySelectorAll('.tab').forEach(s => s.classList.toggle('active', s.id === 'tab-' + t));
+    save();
+  }
+
+  function updateGearCount(){
+    const total = document.querySelectorAll('#gear-tbody tr').length;
+    const done = Object.values(state.gear).filter(Boolean).length;
+    document.getElementById('gear-count').textContent = done + ' / ' + total + ' slots';
+  }
+
+  function updateReals(){
+    const r = Math.max(0, Math.min(200, Number(state.reals) || 0));
+    state.reals = r;
+    document.getElementById('reals-num').textContent = r;
+    document.getElementById('reals-bar').style.width = Math.round((r / 200) * 100) + '%';
+    save();
+  }
+
+  document.querySelectorAll('.f-btn').forEach(b => b.addEventListener('click', () => applyFaction(b.dataset.faction)));
+  document.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => applyTab(b.dataset.tab)));
+
+  document.querySelectorAll('#gear-tbody tr').forEach(tr => {
+    const slot = tr.dataset.slot;
+    const chk = tr.querySelector('.gear-chk');
+    chk.checked = !!state.gear[slot];
+    tr.classList.toggle('done-row', chk.checked);
+    chk.addEventListener('change', () => {
+      state.gear[slot] = chk.checked;
+      tr.classList.toggle('done-row', chk.checked);
+      updateGearCount();
+      save();
+    });
+  });
+
+  document.querySelectorAll('.step-chk').forEach(chk => {
+    const box = chk.closest('[data-step]') || chk;
+    const key = box.dataset.step || chk.dataset.step;
+    chk.checked = !!state.steps[key];
+    if(box.classList.contains('step-box')) box.classList.toggle('checked', chk.checked);
+    chk.addEventListener('change', () => {
+      state.steps[key] = chk.checked;
+      if(box.classList.contains('step-box')) box.classList.toggle('checked', chk.checked);
+      save();
+    });
+  });
+
+  document.querySelectorAll('.reals-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.reals = (Number(state.reals) || 0) + Number(btn.dataset.delta);
+      updateReals();
+    });
+  });
+
+  document.getElementById('reset-btn').addEventListener('click', () => {
+    state.gear = {}; state.steps = {}; state.reals = 0;
+    document.querySelectorAll('.gear-chk,.step-chk').forEach(c => { c.checked = false; });
+    document.querySelectorAll('.done-row,.checked').forEach(el => el.classList.remove('done-row','checked'));
+    updateGearCount(); updateReals(); save();
+  });
+
+  applyFaction(state.faction || 'both');
+  applyTab(state.tab || 'gear');
+  updateGearCount();
+  updateReals();
+</script>
+</body>
+</html>
