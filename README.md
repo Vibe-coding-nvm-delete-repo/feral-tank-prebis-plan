@@ -77,3 +77,23 @@ Verified against [wowtbc.gg/warcraftforever/bis-list/feral-tank-druid/](https://
 * **DPS 2:** **Warlock** *(Imp Stamina, Soulstone, Healthstones, Banish, AoE)*
 * **DPS 3:** **Shadow Priest / 2nd Mage / 2nd Warlock** *(or Ele Shaman on Horde)* — *(Swap DPS #3 for a Tribute-only Rogue if nobody has Engi/BS for DM North Inner Door, since Rogues cannot equip `Unyielding Maul`)*
 * **Avoid Inviting:** Rogues, other Druids, Hunters, and Fury Warriors on farm runs.
+
+---
+
+## 6. Level 53 -> 60 Two-Birds-One-Stone Roadmap (XP + Pre-BiS Together)
+
+* **Levels 53–54 (Right Now):**
+  * **At 53 Today — Alcaz Prison (48–53) & Early BRD (Arena / Fineous / Bar, lvl 52–55):** Farm **Coal Miner Boots** (min 52), **Mixologist's Tunic** (min 50), **Girdle of Beastial Fury** (min 50), **Shadowforge Key**, plus Alcaz bridge drops (*Cloak of the Tidemistress* min 47, *Defias Enforcer's Shoulderpads* min 48, *Fingerbreaker Stamp* min 48).
+  * **At 54–55 — BRD Manufactory (Angerforge 55–57, Argelmach 57):** Move deeper in BRD for **Warstrife Leggings** (min 53) and **Naglering** (min 54). Horde grabs **Conqueror's Medallion** (req 52) + starts *Commander Gor'shak*; Alliance must finish Burning Steppes (*Dragonkin Menace* -> *The True Masters*) before BRD *Marshal Windsor*.
+  * **Solo/AV Quests at 53:** 1 AV win for **Ice Barbed Spear** (req 51+); Horde **Panic Hands** (Azshara, req 50) & **Rune of the Guard Captain** (Hinterlands, req 46); Alliance **Highborne Research Tablet** (req 47); get Neutral Timbermaw Hold + *Blackmaw Reclamation*.
+* **Levels 55–56 (Reals + Raid Attunements + Hyjal + Blackmaw + Strat Live):**
+  * **Level 55 First Stop:** Pick up *Show Me the Money!* (Booty Bay) **before your first 55+ dungeon** so all 55+ bosses drop **Tarnished Undermine Reals** + XP.
+  * **Raid Attunements at 55:** Pick up *Attunement to the Core* (MC, outside BRD, lvl 55), *Blackhand's Command* (BWL, outside LBRS/UBRS, lvl 55+), and Horde *Warlord's Command* (Onyxia, Kargath, lvl 55).
+  * **Mount Hyjal (55–60):** Level here to finish *Work Well Done* (**Horn of Ve'han**, req 54) while earning XP.
+  * **Blackmaw Hold (55–56+):** **Ouroboros Ring** (req 47), **Tuskblade Halberd** (min 55), **Veilpiercer Girdle** (min 56), **Behemoth Bones** (min 56).
+  * **Stratholme Live (Start at 56+) & DM East (55–56):** **Mask of the Unforgiven** (min 52) + **Songbird Blouse** (min 53) + Reals + XP; grab **Crescent Key** (*Pusillin*).
+* **Levels 57–60:**
+  * Tank **LBRS**, **Strat UD** (stash min-60 **Idol of Brutality**), **Scholomance**, **DM North Tribute** (min 57 **Unyielding Maul**), Horde BRD Emperor (**Thrall's Resolve**) + **MC Core Fragment**, and 1–2 **UBRS** runs (Onyxia + BWL Orb).
+  * **Ding 60:** Equip stashed **Idol of Brutality** + spend 200 Reals on **Adaptive Combat Assistant (125)** and **Stalwart Cloak (75)**.
+* **Readiness Checks:** Train Bear ranks at 54/56/58/60 (Barkskin is single-rank at 44); keep Defense above `Level × 5` (**> 300 at 60**) for *Thick Hide* armor scaling; carry cheap Defense Elixirs/Stoneshield potions for 53–57 orange bosses; use *Tarnished - Undermine Real Reminder* at 55+.
+
