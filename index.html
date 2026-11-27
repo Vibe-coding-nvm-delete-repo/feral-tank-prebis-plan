@@ -177,6 +177,24 @@
 
   <!-- TAB 1: GEAR -->
   <section id="tab-gear" class="tab active">
+    <div class="card" id="next-card" style="background:linear-gradient(135deg,#eef6ff,#f4fbf7); margin-bottom:16px;">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:8px;">
+        <h2 style="margin:0;">What Should I Run Right Now?</h2>
+        <label style="font-size:.86rem; font-weight:700; color:var(--navy); display:flex; align-items:center; gap:6px;">
+          My Level:
+          <select id="lvl-select" style="padding:5px 9px; border-radius:7px; border:none; background:#fff; color:var(--navy); font-weight:700; box-shadow:var(--shadow-sm); cursor:pointer;">
+            <option value="53">53</option>
+            <option value="54">54</option>
+            <option value="55">55</option>
+            <option value="56">56</option>
+            <option value="57">57–59</option>
+            <option value="60">60</option>
+          </select>
+        </label>
+      </div>
+      <div id="next-rec" style="font-size:.94rem; color:var(--ink);"></div>
+    </div>
+
     <div class="kpis">
       <div class="kpi">
         <div class="kpi-label">Gear Gold Cost</div>
@@ -211,6 +229,19 @@
         <button class="reals-btn" type="button" data-delta="-10">-10</button>
         <div class="bar-outer"><div class="bar-inner" id="reals-bar"></div></div>
       </div>
+      <details style="background:var(--soft); border-radius:10px; padding:10px 14px;">
+        <summary style="cursor:pointer; font-weight:700; color:var(--navy); font-size:.92rem;">Import My Equipped Gear (1-Line In-Game /run Macro)</summary>
+        <p style="font-size:.86rem; color:var(--muted); margin:8px 0;">Paste this macro in WoW Forever chat, press Enter, then copy the chat box text (`Ctrl+C`) and paste it below:</p>
+        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+          <code id="wow-macro" style="flex:1; min-width:220px; background:#fff; padding:7px 10px; border-radius:7px; font-size:.78rem; box-shadow:var(--shadow-sm); overflow-x:auto; white-space:nowrap;">/run local t={};for i=1,18 do local l=GetInventoryItemLink("player",i)if l then t[#t+1]=l:match("item:(%d+)")end end;local e=DEFAULT_CHAT_FRAME.editBox;e:SetText(table.concat(t,","));ChatEdit_ActivateChat(e)</code>
+          <button class="reals-btn" id="copy-macro-btn" type="button">Copy Macro</button>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <input id="import-input" type="text" placeholder="Paste item IDs (e.g. 11821,18043,19106) or item names..." style="flex:1; min-width:220px; padding:7px 10px; border-radius:7px; border:none; box-shadow:var(--shadow-sm); font-size:.88rem;">
+          <button class="reals-btn" id="import-btn" type="button" style="background:var(--good);">Import Gear</button>
+        </div>
+        <div id="import-status" style="font-size:.85rem; margin-top:6px; color:var(--navy);"></div>
+      </details>
     </div>
 
     <div class="card">
@@ -840,9 +871,59 @@
 <div id="wow-tt" role="tooltip" aria-hidden="true"></div>
 <script>
   const STORE_KEY = 'wf_feral_prebis_v1';
-  const state = JSON.parse(localStorage.getItem(STORE_KEY) || '{"gear":{},"steps":{},"reals":0,"tab":"gear","faction":"both"}');
+  const state = JSON.parse(localStorage.getItem(STORE_KEY) || '{"gear":{},"steps":{},"reals":0,"tab":"gear","faction":"both","level":"53"}');
 
   function save(){ localStorage.setItem(STORE_KEY, JSON.stringify(state)); }
+
+  const SLOT_DUNGEONS = [
+    {slot:'head', label:'Stratholme Live', items:'Mask of the Unforgiven', minLvl:56},
+    {slot:'chest', label:'Stratholme Live', items:'Songbird Blouse', minLvl:56},
+    {slot:'relic', label:'Stratholme UD', items:'Idol of Brutality', minLvl:57},
+    {slot:'wrist', label:'Stratholme UD', items:"Magistrate's Cuffs", minLvl:57},
+    {slot:'neck', label:'Mount Hyjal (55+) / Strat UD', items:"Horn of Ve'han / Will of the Martyr", minLvl:55},
+    {slot:'feet', label:'Scholomance', items:'Cadaverous Walkers', minLvl:57},
+    {slot:'legs', label:'BRD (Angerforge, 54+)', items:'Warstrife Leggings', minLvl:54},
+    {slot:'waist', label:'LBRS (Zigris)', items:'Cloudrunner Girdle', minLvl:57},
+    {slot:'trinket2', label:'LBRS (Wyrmthalak)', items:'Heart of Wyrmthalak', minLvl:57},
+    {slot:'weapon', label:'DM North Tribute (57+) or Blackmaw (55+)', items:'Unyielding Maul / Tuskblade Halberd', minLvl:55},
+    {slot:'finger2', label:'Blackmaw Hold (1-Run)', items:'Ouroboros Ring', minLvl:55},
+    {slot:'finger1', label:'Darrowshire (58+) or Horde BRD', items:"Ring of Protection / Thrall's Resolve", minLvl:57},
+    {slot:'shoulder', label:'Strat Live / DM West', items:'Wyrmtongue / Flamescarred Shoulders', minLvl:56},
+    {slot:'hands', label:'Scholo Trash / DM West / Horde Azshara', items:'Cadaverous Gloves / Quickdraw Gloves / Panic Hands', minLvl:56},
+    {slot:'trinket1', label:'Booty Bay (125 Reals)', items:'Adaptive Combat Assistant', minLvl:60},
+    {slot:'back', label:'Booty Bay (75 Reals)', items:'Stalwart Cloak', minLvl:60}
+  ];
+
+  function updateRecommendation(){
+    const lvl = Number(state.level || 53);
+    const f = state.faction || 'both';
+    const r = Number(state.reals || 0);
+    const el = document.getElementById('next-rec');
+    if(!el) return;
+    if(lvl <= 53){
+      const extra = f === 'horde' ? ' + Azshara Panic Hands' : (f === 'ally' ? ' + Burning Steppes Onyxia prereq + Azshara Highborne Tablet' : ' + Azshara intro for Blackmaw Reclamation');
+      el.innerHTML = '<strong>Level 53 Today:</strong> Run <strong>Alcaz Prison (48–53)</strong> + <strong>BRD Entrance/Arena/Bar/Fineous</strong> (Shadowforge Key, Coal Miner Boots, Mixologist\'s Tunic) + <strong>1 Alterac Valley win</strong> (Ice Barbed Spear — fly to Alterac Mountains cave first!)' + extra + '. <em>Skip Argelmach (57), Strat, and Scholo until 55–57.</em>';
+      return;
+    }
+    if(lvl === 54){
+      el.innerHTML = '<strong>Level 54 Push:</strong> Farm <strong>BRD Manufactory</strong> (General Angerforge for <strong>Warstrife Leggings</strong> + Golem Lord Argelmach for <strong>Naglering</strong>) and finish AV <strong>Ice Barbed Spear</strong> if not done yet. At 55, head to Booty Bay for <em>Show Me the Money!</em>.';
+      return;
+    }
+    const missing = SLOT_DUNGEONS.filter(x => !state.gear[x.slot] && x.minLvl <= lvl);
+    if(lvl === 55){
+      el.innerHTML = '<strong>Level 55 Unlock:</strong> Grab <em>Show Me the Money!</em> in Booty Bay + MC/BWL/Onyxia attunements, then run <strong>Blackmaw Hold</strong> (<strong>Ouroboros Ring</strong> + <strong>Tuskblade Halberd</strong> + Reals) and quest in <strong>Mount Hyjal</strong> (<strong>Horn of Ve\'han</strong>). Ready at 55: ' + (missing.length ? missing.slice(0,3).map(m => m.label).join(', ') : 'All 55 targets checked!') + '.';
+      return;
+    }
+    if(!missing.length){
+      el.innerHTML = '<strong>All unlocked Pre-BiS targets checked!</strong> Spend your <strong>' + r + ' / 200 Reals</strong> in Booty Bay on <strong>Adaptive Combat Assistant (125)</strong> + <strong>Stalwart Cloak (75)</strong> and finish Onyxia/BWL/MC attunements.';
+      return;
+    }
+    const grouped = {};
+    missing.forEach(m => { grouped[m.label] = (grouped[m.label] || []); grouped[m.label].push(m.items); });
+    const ranked = Object.entries(grouped).sort((a,b) => b[1].length - a[1].length).slice(0,3);
+    const realsNote = r < 200 ? ` · Reals: <strong>${r}/200</strong> (prioritize Scholo/Strat for ~22–30 Reals/hr)` : ' · <strong>200/200 Reals Ready!</strong>';
+    el.innerHTML = `<strong>Top Next Dungeons (Lvl ${lvl === 57 ? '57–59' : lvl}):</strong> ` + ranked.map(([d, its]) => `<strong>${d}</strong> (${its.join(', ')})`).join(' -> ') + realsNote;
+  }
 
   function applyFaction(f){
     state.faction = f;
@@ -852,6 +933,7 @@
       const show = f === 'both' || target === f;
       el.classList.toggle('hidden-faction', !show);
     });
+    updateRecommendation();
     save();
   }
 
@@ -888,9 +970,70 @@
       state.gear[slot] = chk.checked;
       tr.classList.toggle('done-row', chk.checked);
       updateGearCount();
+      updateRecommendation();
       save();
     });
   });
+
+  const lvlSel = document.getElementById('lvl-select');
+  if(lvlSel){
+    lvlSel.value = String(state.level || '53');
+    lvlSel.addEventListener('change', () => { state.level = lvlSel.value; updateRecommendation(); save(); });
+  }
+
+  const copyBtn = document.getElementById('copy-macro-btn');
+  if(copyBtn){
+    copyBtn.addEventListener('click', () => {
+      const txt = document.getElementById('wow-macro').textContent;
+      if(navigator.clipboard) navigator.clipboard.writeText(txt).catch(()=>{});
+      copyBtn.textContent = 'Copied!';
+      setTimeout(() => { copyBtn.textContent = 'Copy Macro'; }, 1500);
+    });
+  }
+
+  const importBtn = document.getElementById('import-btn');
+  if(importBtn){
+    importBtn.addEventListener('click', () => {
+      const raw = (document.getElementById('import-input').value || '').trim();
+      const statusEl = document.getElementById('import-status');
+      if(!raw){ statusEl.textContent = 'Paste item IDs or item names first.'; return; }
+      const tokens = raw.split(/[,\n]+/).map(s => s.trim().toLowerCase()).filter(Boolean);
+      const idToItem = {};
+      const nameToItem = {};
+      for(const [nm, d] of Object.entries(ITEMS_DB)){
+        idToItem[String(d.id)] = nm;
+        nameToItem[nm.toLowerCase()] = nm;
+      }
+      const matched = [];
+      for(const tok of tokens){
+        if(idToItem[tok]) matched.push(idToItem[tok]);
+        else if(nameToItem[tok]) matched.push(nameToItem[tok]);
+      }
+      let checkedSlots = 0;
+      const slotMap = {
+        head:'head', neck:'neck', shoulder:'shoulder', back:'back', chest:'chest',
+        wrist:'wrist', hands:'hands', waist:'waist', legs:'legs', feet:'feet',
+        'two-hand':'weapon', relic:'relic'
+      };
+      matched.forEach(nm => {
+        const d = ITEMS_DB[nm];
+        let targetSlot = slotMap[d.slot];
+        if(d.slot === 'finger') targetSlot = state.gear['finger1'] ? 'finger2' : 'finger1';
+        if(d.slot === 'trinket') targetSlot = (nm === 'Heart of Wyrmthalak' || state.gear['trinket1']) ? 'trinket2' : 'trinket1';
+        if(targetSlot){
+          const tr = document.querySelector(`#gear-tbody tr[data-slot="${targetSlot}"]`);
+          if(tr){
+            const chk = tr.querySelector('.gear-chk');
+            if(!chk.checked){ chk.checked = true; state.gear[targetSlot] = true; tr.classList.add('done-row'); checkedSlots++; }
+          }
+        }
+      });
+      updateGearCount(); updateRecommendation(); save();
+      statusEl.innerHTML = matched.length
+        ? `Matched <strong>${matched.length}</strong> tracked item(s): ${matched.join(', ')} (checked <strong>${checkedSlots}</strong> slot(s)).`
+        : 'No tracked Pre-BiS/backup items matched that paste (you can still check off slots manually).';
+    });
+  }
 
   document.querySelectorAll('.step-chk').forEach(chk => {
     const box = chk.closest('[data-step]') || chk;
@@ -905,9 +1048,11 @@
   });
 
   document.querySelectorAll('.reals-btn').forEach(btn => {
+    if(!btn.dataset.delta) return;
     btn.addEventListener('click', () => {
       state.reals = (Number(state.reals) || 0) + Number(btn.dataset.delta);
       updateReals();
+      updateRecommendation();
     });
   });
 
@@ -915,13 +1060,14 @@
     state.gear = {}; state.steps = {}; state.reals = 0;
     document.querySelectorAll('.gear-chk,.step-chk').forEach(c => { c.checked = false; });
     document.querySelectorAll('.done-row,.checked').forEach(el => el.classList.remove('done-row','checked'));
-    updateGearCount(); updateReals(); save();
+    updateGearCount(); updateReals(); updateRecommendation(); save();
   });
 
   applyFaction(state.faction || 'both');
   applyTab(state.tab || 'gear');
   updateGearCount();
   updateReals();
+  updateRecommendation();
 
   const ITEMS_DB = {"Leggings of Freedom and Sorrow": {"id": 270115, "name": "Leggings of Freedom and Sorrow", "rarity": "rare", "bind": "bop", "ilvl": 55, "slot": "legs", "type": "leather", "icon": "inv_pants_11", "source": "Jammal'an the Prophet", "source_type": "Quest", "special_stats": {"armor": 138}, "primary_stats": {"agility": 16, "stamina": 18}, "secondary_stats": {"defense": 8}, "other_stats": {"quest_level": 38, "quest_zone": "Sunken Temple"}, "wh_url": "https://www.wowhead.com/classic/search?q=Leggings+of+Freedom+and+Sorrow", "wh_direct": false}, "Defias Enforcer's Shoulderpads": {"id": 276741, "name": "Defias Enforcer's Shoulderpads", "rarity": "rare", "bind": "bop", "ilvl": 53, "slot": "shoulder", "type": "leather", "icon": "inv_shoulder_08", "source": "The Questioner", "source_type": "Alcaz Prison", "special_stats": {"armor": 115}, "primary_stats": {"stamina": 13}, "secondary_stats": {"attack_power": 28, "crit": 0.5}, "other_stats": {"min_level": 48}, "wh_url": "https://www.wowhead.com/classic/search?q=Defias+Enforcer%27s+Shoulderpads", "wh_direct": false}, "Premier Dragonhide Spaulders": {"id": 272469, "name": "Premier Dragonhide Spaulders", "rarity": "rare", "bind": "bop", "ilvl": 60, "slot": "shoulder", "type": "leather", "icon": "inv_shoulder_07", "source": "PvP", "source_type": "Honor Vendor", "special_stats": {"armor": 127}, "primary_stats": {"strength": 10, "agility": 5, "stamina": 20, "intellect": 4}, "secondary_stats": null, "other_stats": {"min_level": 55, "classes": ["Druid"]}, "wh_url": "https://www.wowhead.com/classic/search?q=Premier+Dragonhide+Spaulders", "wh_direct": false}, "Hammer of Thundering Hooves": {"id": 280018, "name": "Hammer of Thundering Hooves", "rarity": "rare", "bind": "bop", "ilvl": 63, "slot": "two-hand", "type": "mace", "icon": "inv_mace_02", "source": "Thunderhoof", "source_type": "Shaper's Terrace", "special_stats": {"weapon_damage": "142 - 214 Damage", "weapon_speed": 3.3, "weapon_dps": 53.9}, "primary_stats": {"strength": 24, "stamina": 17}, "secondary_stats": {"crit": 1}, "other_stats": {"min_level": 58}, "wh_url": "https://www.wowhead.com/classic/search?q=Hammer+of+Thundering+Hooves", "wh_direct": false}, "Artifact Seeker's Pendant": {"id": 277202, "name": "Artifact Seeker's Pendant", "rarity": "rare", "bind": "bop", "ilvl": 58, "slot": "neck", "type": null, "icon": "trade_archaeology_pendantoftheaqir", "source": "Greater Friend of the Library", "source_type": "Quest", "special_stats": null, "primary_stats": {"strength": 9, "agility": 8, "stamina": 14}, "secondary_stats": null, "other_stats": {"quest_level": 20}, "wh_url": "https://www.wowhead.com/classic/search?q=Artifact+Seeker%27s+Pendant", "wh_direct": false}, "Golden Mantle of the Dawn": {"id": 19058, "name": "Golden Mantle of the Dawn", "rarity": "rare", "bind": "boe", "ilvl": 61, "slot": "shoulder", "type": "leather", "icon": "inv_shoulder_26", "source": "Leatherworking", "source_type": "Crafted", "special_stats": {"armor": 129}, "primary_stats": {"strength": 13, "agility": 11, "stamina": 20}, "secondary_stats": null, "other_stats": {"min_level": 56}, "wh_url": "https://www.wowhead.com/classic/item=19058", "wh_direct": true}, "Cloak of the Tidemistress": {"id": 276737, "name": "Cloak of the Tidemistress", "rarity": "rare", "bind": "bop", "ilvl": 52, "slot": "back", "type": "cloth", "icon": "inv_misc_cape_05", "source": "Tidemistress Ca'zass", "source_type": "Alcaz Prison", "special_stats": {"armor": 97}, "primary_stats": {"stamina": 13}, "secondary_stats": {"hit": 0.5}, "other_stats": {"min_level": 47}, "wh_url": "https://www.wowhead.com/classic/search?q=Cloak+of+the+Tidemistress", "wh_direct": false}, "Adaptive Combat Assistant": {"id": 272437, "name": "Adaptive Combat Assistant", "rarity": "rare", "bind": "bop", "ilvl": 65, "slot": "trinket", "type": null, "icon": "inv_engineering_90_lightningbox", "source": "Pix Xizzix (STV)", "source_type": "125 Tarnished Undermine Real", "special_stats": null, "primary_stats": null, "secondary_stats": {"expertise": 11, "use_1": "Absorbs 450 damage for 15 sec. If this shield expires before 15 sec, 100 Nature damage will be dealt to all enemies in melee range."}, "other_stats": {"min_level": 60, "unique_equipped": "Undermine Trinkets (1)"}, "wh_url": "https://www.wowhead.com/classic/search?q=Adaptive+Combat+Assistant", "wh_direct": false}, "Highborne Research Tablet": {"id": 260205, "name": "Highborne Research Tablet", "rarity": "uncommon", "bind": "bop", "ilvl": 55, "slot": "trinket", "type": null, "icon": "inv_misc_stonetablet_10", "source": "Your Final Reward", "source_type": "Quest (Alliance)", "special_stats": null, "primary_stats": null, "secondary_stats": {"equip_1": "Chance on hit to deal 75 Arcane damage. Deals 2 times as much damage to Naga and Satyrs."}, "other_stats": {"quest_level": 47, "quest_zone": "Azshara"}, "wh_url": "https://www.wowhead.com/classic/search?q=Highborne+Research+Tablet", "wh_direct": false}, "Rune of the Guard Captain": {"id": 19120, "name": "Rune of the Guard Captain", "rarity": "uncommon", "bind": "bop", "ilvl": 51, "slot": "trinket", "type": null, "icon": "inv_misc_rune_07", "source": "Job Opening: Guard Captain of Revantusk Village", "source_type": "Quest (Horde)", "special_stats": null, "primary_stats": null, "secondary_stats": {"attack_power": 28, "hit": 0.7}, "other_stats": {"quest_level": 46, "quest_zone": "The Hinterlands"}, "wh_url": "https://www.wowhead.com/classic/item=19120", "wh_direct": true}, "Premier Dragonhide Grips": {"id": 272614, "name": "Premier Dragonhide Grips", "rarity": "rare", "bind": "bop", "ilvl": 60, "slot": "hands", "type": "leather", "icon": "inv_gauntlets_25", "source": "PvP", "source_type": "Honor Vendor", "special_stats": {"armor": 106}, "primary_stats": {"strength": 10, "agility": 6, "stamina": 20}, "secondary_stats": {"equip_1": "Increases your effective stealth detection level by 2."}, "other_stats": {"min_level": 55, "classes": ["Druid"]}, "wh_url": "https://www.wowhead.com/classic/search?q=Premier+Dragonhide+Grips", "wh_direct": false}, "Premier Dragonhide Helm": {"id": 272471, "name": "Premier Dragonhide Helm", "rarity": "rare", "bind": "bop", "ilvl": 60, "slot": "head", "type": "leather", "icon": "inv_helmet_09", "source": "PvP", "source_type": "Honor Vendor", "special_stats": {"armor": 167}, "primary_stats": {"strength": 14, "agility": 7, "stamina": 26}, "secondary_stats": null, "other_stats": {"min_level": 55, "classes": ["Druid"]}, "wh_url": "https://www.wowhead.com/classic/search?q=Premier+Dragonhide+Helm", "wh_direct": false}, "Stoneskin Gargoyle Cape": {"id": 13397, "name": "Stoneskin Gargoyle Cape", "rarity": "rare", "bind": "bop", "ilvl": 62, "slot": "back", "type": "cloth", "icon": "inv_misc_cape_19", "source": "Stonespine", "source_type": "Stratholme", "special_stats": {"armor": 94}, "primary_stats": {"strength": 7, "agility": 8, "stamina": 14}, "secondary_stats": null, "other_stats": {"min_level": 57}, "wh_url": "https://www.wowhead.com/classic/item=13397", "wh_direct": true}, "Girdle of Beastial Fury": {"id": 11686, "name": "Girdle of Beastial Fury", "rarity": "rare", "bind": "bop", "ilvl": 55, "slot": "waist", "type": "leather", "icon": "inv_belt_12", "source": "Eviscerator", "source_type": "Blackrock Depths", "special_stats": {"armor": 89}, "primary_stats": {"strength": 8, "stamina": 10}, "secondary_stats": {"attack_power": 30, "defense": 6}, "other_stats": {"min_level": 50}, "wh_url": "https://www.wowhead.com/classic/item=11686", "wh_direct": true}, "Nagmara's Whipping Belt": {"id": 11866, "name": "Nagmara's Whipping Belt", "rarity": "rare", "bind": "bop", "ilvl": 55, "slot": "waist", "type": "leather", "icon": "inv_belt_11", "source": "The Love Potion", "source_type": "Quest", "special_stats": {"armor": 89}, "primary_stats": {"strength": 8, "stamina": 14}, "secondary_stats": {"defense": 9}, "other_stats": {"quest_level": 50, "quest_zone": "Blackrock Depths"}, "wh_url": "https://www.wowhead.com/classic/item=11866", "wh_direct": true}, "Counterattack Lodestone": {"id": 18537, "name": "Counterattack Lodestone", "rarity": "rare", "bind": "bop", "ilvl": 63, "slot": "trinket", "type": null, "icon": "inv_stone_02", "source": "Mizzle the Crafty", "source_type": "Dire Maul", "special_stats": null, "primary_stats": null, "secondary_stats": {"equip_1": "+30 Attack Power, doubled against Mechanical units.", "use_1": "Energize the lodestone for 10 sec, heightening its magnetic pull and drawing in the weapon of the next melee attacker that strikes you, Disarming them for 8 sec."}, "other_stats": {"min_level": 58}, "wh_url": "https://www.wowhead.com/classic/item=18537", "wh_direct": true}, "Mask of the Unforgiven": {"id": 13404, "name": "Mask of the Unforgiven", "rarity": "rare", "bind": "bop", "ilvl": 57, "slot": "head", "type": "leather", "icon": "inv_misc_bandana_01", "source": "The Unforgiven", "source_type": "Stratholme", "special_stats": {"armor": 132}, "primary_stats": {"stamina": 13}, "secondary_stats": {"crit": 1, "hit": 2, "defense": 6}, "other_stats": {"min_level": 52}, "wh_url": "https://www.wowhead.com/classic/item=13404", "wh_direct": true}, "Flamescarred Shoulders": {"id": 18374, "name": "Flamescarred Shoulders", "rarity": "rare", "bind": "bop", "ilvl": 62, "slot": "shoulder", "type": "leather", "icon": "inv_shoulder_24", "source": "Magister Kalendris", "source_type": "Dire Maul: West", "special_stats": {"armor": 131}, "primary_stats": {"strength": 11, "agility": 12, "stamina": 10, "fire_resistance": 10}, "secondary_stats": null, "other_stats": {"min_level": 57}, "wh_url": "https://www.wowhead.com/classic/item=18374", "wh_direct": true}, "Bracers of the Eclipse": {"id": 18375, "name": "Bracers of the Eclipse", "rarity": "rare", "bind": "bop", "ilvl": 62, "slot": "wrist", "type": "leather", "icon": "inv_bracer_07", "source": "Prince Tortheldrin", "source_type": "Dire Maul: West", "special_stats": {"armor": 76}, "primary_stats": {"agility": 10, "stamina": 9}, "secondary_stats": {"attack_power": 24}, "other_stats": {"min_level": 57}, "wh_url": "https://www.wowhead.com/classic/item=18375", "wh_direct": true}, "Conqueror's Medallion": {"id": 12059, "name": "Conqueror's Medallion", "rarity": "rare", "bind": "bop", "ilvl": 58, "slot": "neck", "type": null, "icon": "inv_jewelry_amulet_03", "source": "Operation: Death to Angerforge", "source_type": "Quest (Horde)", "special_stats": null, "primary_stats": {"strength": 10, "agility": 5, "stamina": 11, "spirit": 6}, "secondary_stats": null, "other_stats": {"quest_level": 52, "quest_zone": "Blackrock Depths"}, "wh_url": "https://www.wowhead.com/classic/item=12059", "wh_direct": true}, "Wyrmtongue Shoulders": {"id": 13358, "name": "Wyrmtongue Shoulders", "rarity": "rare", "bind": "bop", "ilvl": 63, "slot": "shoulder", "type": "leather", "icon": "inv_shoulder_24", "source": "Balnazzar", "source_type": "Stratholme", "special_stats": {"armor": 132}, "primary_stats": {"agility": 23, "stamina": 10}, "secondary_stats": null, "other_stats": {"min_level": 58}, "wh_url": "https://www.wowhead.com/classic/item=13358", "wh_direct": true}, "Blackmist Armguards": {"id": 12966, "name": "Blackmist Armguards", "rarity": "rare", "bind": "bop", "ilvl": 63, "slot": "wrist", "type": "leather", "icon": "inv_bracer_07", "source": "The Beast", "source_type": "Blackrock Spire: Upper", "special_stats": {"armor": 77}, "primary_stats": {"strength": 5, "stamina": 13, "shadow_resistance": 7}, "secondary_stats": {"hit": 1}, "other_stats": {"min_level": 58}, "wh_url": "https://www.wowhead.com/classic/item=12966", "wh_direct": true}, "Cadaverous Leggings": {"id": 14638, "name": "Cadaverous Leggings", "rarity": "rare", "bind": "bop", "ilvl": 61, "slot": "legs", "type": "leather", "icon": "inv_pants_07", "source": "Trash drop", "source_type": "Scholomance", "special_stats": {"armor": 150}, "primary_stats": {"stamina": 18}, "secondary_stats": {"attack_power": 52, "dodge": 0.5}, "other_stats": {"min_level": 56}, "wh_url": "https://www.wowhead.com/classic/item=14638", "wh_direct": true}, "Talisman of Arathor": {"id": 20071, "name": "Talisman of Arathor", "rarity": "rare", "bind": "bop", "ilvl": 63, "slot": "trinket", "type": null, "icon": "inv_jewelry_talisman_05", "source": "The League of Arathor - Friendly", "source_type": "Reputation", "special_stats": null, "primary_stats": {"stamina": 12}, "secondary_stats": {"use_1": "Absorbs 616 physical damage. Lasts 15 sec."}, "other_stats": {"min_level": 58, "requirement": "The League of Arathor - Friendly", "unique_equipped": "Talisman of Battle (1)"}, "wh_url": "https://www.wowhead.com/classic/item=20071", "wh_direct": true}, "Heart of Wyrmthalak": {"id": 22321, "name": "Heart of Wyrmthalak", "rarity": "rare", "bind": "bop", "ilvl": 61, "slot": "trinket", "type": null, "icon": "inv_misc_gem_bloodstone_01", "source": "Overlord Wyrmthalak", "source_type": "Blackrock Spire: Lower", "special_stats": null, "primary_stats": {"fire_resistance": 13}, "secondary_stats": {"equip_1": "Melee and Ranged attacks have a chance to deal 140 Fire damage. Deals 3 times as much damage to Orcs."}, "other_stats": {"min_level": 56}, "wh_url": "https://www.wowhead.com/classic/item=22321", "wh_direct": true}, "Fingerbreaker Stamp": {"id": 276743, "name": "Fingerbreaker Stamp", "rarity": "rare", "bind": "bop", "ilvl": 53, "slot": "trinket", "type": null, "icon": "inv_misc_armorkit_02", "source": "The Questioner", "source_type": "Alcaz Prison", "special_stats": null, "primary_stats": null, "secondary_stats": {"defense": 6, "equip_1": "Increases Strength by 38 while affected by a Bleed."}, "other_stats": {"min_level": 48}, "wh_url": "https://www.wowhead.com/classic/search?q=Fingerbreaker+Stamp", "wh_direct": false}, "Mixologist's Tunic": {"id": 12793, "name": "Mixologist's Tunic", "rarity": "rare", "bind": "bop", "ilvl": 55, "slot": "chest", "type": "leather", "icon": "inv_chest_leather_01", "source": "Plugger Spazzring", "source_type": "Blackrock Depths", "special_stats": {"armor": 158}, "primary_stats": {"strength": 18, "agility": 10, "stamina": 18}, "secondary_stats": null, "other_stats": {"min_level": 50}, "wh_url": "https://www.wowhead.com/classic/item=12793", "wh_direct": true}, "Magistrate's Cuffs": {"id": 18726, "name": "Magistrate's Cuffs", "rarity": "rare", "bind": "bop", "ilvl": 59, "slot": "wrist", "type": "leather", "icon": "inv_bracer_11", "source": "Magistrate Barthilas", "source_type": "Stratholme", "special_stats": {"armor": 73}, "primary_stats": {"stamina": 15}, "secondary_stats": {"defense": 7}, "other_stats": {"min_level": 54}, "wh_url": "https://www.wowhead.com/classic/item=18726", "wh_direct": true}, "Dinosaur Hide Belt": {"id": 287040, "name": "Dinosaur Hide Belt", "rarity": "rare", "bind": "boe", "ilvl": 61, "slot": "waist", "type": "leather", "icon": "inv_belt_09", "source": "World drop", "source_type": null, "special_stats": {"armor": 197}, "primary_stats": {"agility": 12, "stamina": 18}, "secondary_stats": null, "other_stats": {"min_level": 56}, "wh_url": "https://www.wowhead.com/classic/search?q=Dinosaur+Hide+Belt", "wh_direct": false}, "Cloudrunner Girdle": {"id": 13252, "name": "Cloudrunner Girdle", "rarity": "rare", "bind": "bop", "ilvl": 60, "slot": "waist", "type": "leather", "icon": "inv_belt_10", "source": "Quartermaster Zigris", "source_type": "Blackrock Spire: Lower", "special_stats": {"armor": 215}, "primary_stats": {"strength": 13, "agility": 14}, "secondary_stats": null, "other_stats": {"min_level": 55}, "wh_url": "https://www.wowhead.com/classic/item=13252", "wh_direct": true}, "Warstrife Leggings": {"id": 11821, "name": "Warstrife Leggings", "rarity": "rare", "bind": "bop", "ilvl": 58, "slot": "legs", "type": "leather", "icon": "inv_pants_09", "source": "General Angerforge", "source_type": "Blackrock Depths", "special_stats": {"armor": 144}, "primary_stats": {"strength": 8, "agility": 7, "stamina": 22}, "secondary_stats": {"defense": 7, "dodge": 1}, "other_stats": {"min_level": 53}, "wh_url": "https://www.wowhead.com/classic/item=11821", "wh_direct": true}, "Cadaverous Walkers": {"id": 14641, "name": "Cadaverous Walkers", "rarity": "rare", "bind": "bop", "ilvl": 61, "slot": "feet", "type": "leather", "icon": "inv_boots_05", "source": "Trash drop", "source_type": "Scholomance", "special_stats": {"armor": 158}, "primary_stats": {"stamina": 20}, "secondary_stats": {"attack_power": 24}, "other_stats": {"min_level": 56}, "wh_url": "https://www.wowhead.com/classic/item=14641", "wh_direct": true}, "Ring of Protection": {"id": 15855, "name": "Ring of Protection", "rarity": "rare", "bind": "bop", "ilvl": 60, "slot": "finger", "type": null, "icon": "inv_jewelry_ring_26", "source": "Hidden Treasures", "source_type": "Quest", "special_stats": {"armor": 150}, "primary_stats": {"stamina": 9}, "secondary_stats": null, "other_stats": {"quest_level": 50, "quest_zone": "Eastern Plaguelands"}, "wh_url": "https://www.wowhead.com/classic/item=15855", "wh_direct": true}, "Will of the Martyr": {"id": 17044, "name": "Will of the Martyr", "rarity": "rare", "bind": "bop", "ilvl": 61, "slot": "neck", "type": null, "icon": "inv_jewelry_talisman_07", "source": "Aurius' Reckoning", "source_type": "Quest", "special_stats": null, "primary_stats": {"stamina": 10}, "secondary_stats": {"attack_power": 30}, "other_stats": {"quest_level": 55, "quest_zone": "Stratholme"}, "wh_url": "https://www.wowhead.com/classic/item=17044", "wh_direct": true}, "Veilpiercer Girdle": {"id": 280070, "name": "Veilpiercer Girdle", "rarity": "rare", "bind": "bop", "ilvl": 61, "slot": "waist", "type": "leather", "icon": "inv_belt_26", "source": "Elder Shaman Bloodmane", "source_type": "Blackmaw Hold", "special_stats": {"armor": 97}, "primary_stats": {"agility": 8, "stamina": 13, "spirit": 8}, "secondary_stats": {"defense": 9}, "other_stats": {"min_level": 56}, "wh_url": "https://www.wowhead.com/classic/search?q=Veilpiercer+Girdle", "wh_direct": false}, "Spiderchitin Wrap": {"id": 280016, "name": "Spiderchitin Wrap", "rarity": "rare", "bind": "bop", "ilvl": 63, "slot": "chest", "type": "leather", "icon": "inv_chest_plate07", "source": "Venomridge", "source_type": "Shaper's Terrace", "special_stats": {"armor": 176}, "primary_stats": {"strength": 18, "stamina": 24}, "secondary_stats": {"equip_1": "Increased Feral Combat +1."}, "other_stats": {"min_level": 58}, "wh_url": "https://www.wowhead.com/classic/search?q=Spiderchitin+Wrap", "wh_direct": false}, "Cadaverous Gloves": {"id": 14640, "name": "Cadaverous Gloves", "rarity": "rare", "bind": "bop", "ilvl": 61, "slot": "hands", "type": "leather", "icon": "inv_gauntlets_15", "source": "Trash drop", "source_type": "Scholomance", "special_stats": {"armor": 137}, "primary_stats": {"stamina": 9}, "secondary_stats": {"attack_power": 44}, "other_stats": {"min_level": 56}, "wh_url": "https://www.wowhead.com/classic/item=14640", "wh_direct": true}, "Boots of Ferocity": {"id": 22472, "name": "Boots of Ferocity", "rarity": "rare", "bind": "bop", "ilvl": 61, "slot": "feet", "type": "leather", "icon": "inv_boots_08", "source": "Isalien", "source_type": "Dire Maul: East", "special_stats": {"armor": 118}, "primary_stats": {"strength": 12, "agility": 9, "stamina": 13}, "secondary_stats": {"defense": 6}, "other_stats": {"min_level": 56}, "wh_url": "https://www.wowhead.com/classic/item=22472", "wh_direct": true}, "Tuskblade Halberd": {"id": 280059, "name": "Tuskblade Halberd", "rarity": "rare", "bind": "bop", "ilvl": 60, "slot": "two-hand", "type": "polearm", "icon": "inv_spear_08", "source": "Bonesnout the Unbroken", "source_type": "Blackmaw Hold", "special_stats": {"weapon_damage": "148 - 222 Damage", "weapon_speed": 3.6, "weapon_dps": 51.4}, "primary_stats": {"agility": 14, "stamina": 18}, "secondary_stats": {"expertise": 20}, "other_stats": {"min_level": 55}, "wh_url": "https://www.wowhead.com/classic/search?q=Tuskblade+Halberd", "wh_direct": false}, "Idol of Brutality": {"id": 23198, "name": "Idol of Brutality", "rarity": "rare", "bind": "bop", "ilvl": 65, "slot": "relic", "type": "idol", "icon": "inv_relics_idolofferocity", "source": "Magistrate Barthilas", "source_type": "Stratholme", "special_stats": null, "primary_stats": null, "secondary_stats": {"equip_1": "Reduces the Rage cost of Maul and Swipe by 2."}, "other_stats": {"min_level": 60}, "wh_url": "https://www.wowhead.com/classic/item=23198", "wh_direct": true}, "Quickdraw Gloves": {"id": 18377, "name": "Quickdraw Gloves", "rarity": "rare", "bind": "bop", "ilvl": 62, "slot": "hands", "type": "leather", "icon": "inv_gauntlets_21", "source": "Immol'thar", "source_type": "Dire Maul: West", "special_stats": {"armor": 109}, "primary_stats": {"strength": 7, "agility": 8, "stamina": 10, "intellect": 9}, "secondary_stats": {"defense": 7, "dodge": 0.5}, "other_stats": {"min_level": 57}, "wh_url": "https://www.wowhead.com/classic/item=18377", "wh_direct": true}, "Coal Miner Boots": {"id": 18043, "name": "Coal Miner Boots", "rarity": "rare", "bind": "bop", "ilvl": 57, "slot": "feet", "type": "leather", "icon": "inv_boots_08", "source": "Hurley Blackbreath", "source_type": "Blackrock Depths", "special_stats": {"armor": 112}, "primary_stats": {"strength": 9, "stamina": 17, "fire_resistance": 6}, "secondary_stats": {"defense": 5}, "other_stats": {"min_level": 52}, "wh_url": "https://www.wowhead.com/classic/item=18043", "wh_direct": true}, "Thrall's Resolve": {"id": 12544, "name": "Thrall's Resolve", "rarity": "rare", "bind": "bop", "ilvl": 60, "slot": "finger", "type": null, "icon": "inv_jewelry_ring_05", "source": "The Princess Saved?", "source_type": "Quest (Horde)", "special_stats": {"armor": 150}, "primary_stats": {"strength": 6, "stamina": 7}, "secondary_stats": null, "other_stats": {"quest_level": 48, "quest_zone": "Blackrock Depths"}, "wh_url": "https://www.wowhead.com/classic/item=12544", "wh_direct": true}, "Ice Barbed Spear": {"id": 19106, "name": "Ice Barbed Spear", "rarity": "rare", "bind": "bop", "ilvl": 63, "slot": "two-hand", "type": "polearm", "icon": "inv_spear_04", "source": "The Legend of Korrak / Korrak the Bloodrager / Hero of the Stormpike / Hero of the Frostwolf", "source_type": "Quest", "special_stats": {"weapon_damage": "155 - 233 Damage", "weapon_speed": 3.6, "weapon_dps": 53.9}, "primary_stats": {"strength": 13, "agility": 21, "stamina": 20}, "secondary_stats": null, "other_stats": {"quest_level": 51, "quest_zone": "Alterac Valley"}, "wh_url": "https://www.wowhead.com/classic/item=19106", "wh_direct": true}, "Songbird Blouse": {"id": 13378, "name": "Songbird Blouse", "rarity": "rare", "bind": "bop", "ilvl": 58, "slot": "chest", "type": "leather", "icon": "inv_chest_cloth_38", "source": "Hearthsinger Forresten", "source_type": "Stratholme", "special_stats": {"armor": 165}, "primary_stats": {"strength": 14, "agility": 10, "stamina": 22}, "secondary_stats": {"defense": 7}, "other_stats": {"min_level": 53}, "wh_url": "https://www.wowhead.com/classic/item=13378", "wh_direct": true}, "Unyielding Maul": {"id": 18531, "name": "Unyielding Maul", "rarity": "rare", "bind": "bop", "ilvl": 62, "slot": "two-hand", "type": "mace", "icon": "inv_hammer_22", "source": "Mizzle the Crafty", "source_type": "Dire Maul", "special_stats": {"armor": 240, "weapon_damage": "135 - 204 Damage", "weapon_speed": 3.2, "weapon_dps": 53}, "primary_stats": {"stamina": 15}, "secondary_stats": {"defense": 11}, "other_stats": {"min_level": 57}, "wh_url": "https://www.wowhead.com/classic/item=18531", "wh_direct": true}, "Bone Ring Helm": {"id": 14539, "name": "Bone Ring Helm", "rarity": "rare", "bind": "bop", "ilvl": 62, "slot": "head", "type": "leather", "icon": "inv_helmet_14", "source": "Rattlegore", "source_type": "Scholomance", "special_stats": {"armor": 141}, "primary_stats": {"strength": 6, "agility": 5, "stamina": 30, "intellect": 6}, "secondary_stats": {"defense": 4}, "other_stats": {"min_level": 57}, "wh_url": "https://www.wowhead.com/classic/item=14539", "wh_direct": true}, "Horn of Ve'han": {"id": 275736, "name": "Horn of Ve'han", "rarity": "rare", "bind": "bop", "ilvl": 61, "slot": "neck", "type": null, "icon": "inv_misc_horn_03", "source": "Work Well Done", "source_type": "Quest", "special_stats": null, "primary_stats": {"stamina": 10}, "secondary_stats": {"hit": 1.3, "defense": 5}, "other_stats": {"quest_level": 54}, "wh_url": "https://www.wowhead.com/classic/search?q=Horn+of+Ve%27han", "wh_direct": false}, "Death's Clutch": {"id": 14503, "name": "Death's Clutch", "rarity": "rare", "bind": "bop", "ilvl": 62, "slot": "shoulder", "type": "leather", "icon": "inv_shoulder_25", "source": "Ras Frostwhisper", "source_type": "Scholomance", "special_stats": {"armor": 131}, "primary_stats": {"strength": 10, "agility": 10, "stamina": 10, "intellect": 10}, "secondary_stats": {"hit": 0.6}, "other_stats": {"min_level": 57}, "wh_url": "https://www.wowhead.com/classic/item=14503", "wh_direct": true}, "Stalwart Cloak": {"id": 272415, "name": "Stalwart Cloak", "rarity": "rare", "bind": "bop", "ilvl": 65, "slot": "back", "type": "cloth", "icon": "inv_misc_cape_16", "source": "Pix Xizzix (STV)", "source_type": "75 Tarnished Undermine Real", "special_stats": {"armor": 126}, "primary_stats": {"stamina": 14}, "secondary_stats": {"hit": 1}, "other_stats": {"min_level": 60}, "wh_url": "https://www.wowhead.com/classic/search?q=Stalwart+Cloak", "wh_direct": false}, "Ouroboros Ring": {"id": 260216, "name": "Ouroboros Ring", "rarity": "rare", "bind": "bop", "ilvl": 62, "slot": "finger", "type": null, "icon": "inv_jewelry_ring_40", "source": "Blackmaw Reclamation", "source_type": "Quest", "special_stats": {"armor": 100}, "primary_stats": {"strength": 7, "stamina": 13}, "secondary_stats": null, "other_stats": {"quest_level": 47}, "wh_url": "https://www.wowhead.com/classic/search?q=Ouroboros+Ring", "wh_direct": false}, "Behemoth Bones": {"id": 280065, "name": "Behemoth Bones", "rarity": "rare", "bind": "bop", "ilvl": 61, "slot": "trinket", "type": null, "icon": "inv_misc_bone_01", "source": "Blackmaw Behemoth", "source_type": "Blackmaw Hold", "special_stats": null, "primary_stats": null, "secondary_stats": {"attack_power": 34, "use_1": "Crack open the bone, healing yourself for 505 and your nearest ally for 505."}, "other_stats": {"min_level": 56}, "wh_url": "https://www.wowhead.com/classic/search?q=Behemoth+Bones", "wh_direct": false}, "Redoubt Cloak": {"id": 18495, "name": "Redoubt Cloak", "rarity": "rare", "bind": "bop", "ilvl": 63, "slot": "back", "type": "cloth", "icon": "inv_misc_cape_21", "source": "Mizzle the Crafty", "source_type": "Dire Maul", "special_stats": {"armor": 45}, "primary_stats": {"stamina": 15}, "secondary_stats": {"defense": 7}, "other_stats": {"min_level": 58}, "wh_url": "https://www.wowhead.com/classic/item=18495", "wh_direct": true}, "Band of Flesh": {"id": 13373, "name": "Band of Flesh", "rarity": "rare", "bind": "bop", "ilvl": 60, "slot": "finger", "type": null, "icon": "inv_misc_bone_04", "source": "Ramstein the Gorger", "source_type": "Stratholme", "special_stats": {"armor": 40}, "primary_stats": {"strength": 6, "agility": 3, "stamina": 16}, "secondary_stats": null, "other_stats": {"min_level": 55}, "wh_url": "https://www.wowhead.com/classic/item=13373", "wh_direct": true}, "Enriched Seal": {"id": 271903, "name": "Enriched Seal", "rarity": "rare", "bind": "bop", "ilvl": 53, "slot": "trinket", "type": null, "icon": "inv_misc_rune_06", "source": "Theramore Expeditionary Force - Friendly", "source_type": "Reputation", "special_stats": null, "primary_stats": {"stamina": 10}, "secondary_stats": {"mp5": 10}, "other_stats": {"min_level": 48, "requirement": "Theramore Expeditionary Force - Friendly", "unique_equipped": "Seal of Battle (1)"}, "wh_url": "https://www.wowhead.com/classic/search?q=Enriched+Seal", "wh_direct": false}, "Eye of Rend": {"id": 12587, "name": "Eye of Rend", "rarity": "rare", "bind": "bop", "ilvl": 63, "slot": "head", "type": "leather", "icon": "inv_helmet_46", "source": "Warchief Rend Blackhand", "source_type": "Blackrock Spire: Upper", "special_stats": {"armor": 143}, "primary_stats": {"strength": 15, "stamina": 17}, "secondary_stats": {"crit": 1.5, "hit": 0.5}, "other_stats": {"min_level": 58}, "wh_url": "https://www.wowhead.com/classic/item=12587", "wh_direct": true}, "Panic Hands": {"id": 260211, "name": "Panic Hands", "rarity": "rare", "bind": "bop", "ilvl": 56, "slot": "hands", "type": "leather", "icon": "inv_gauntlets_19", "source": "Deadliest Catch", "source_type": "Quest", "special_stats": {"armor": 100}, "primary_stats": {"strength": 13, "agility": 13, "stamina": 13}, "secondary_stats": null, "other_stats": {"quest_level": 50}, "wh_url": "https://www.wowhead.com/classic/search?q=Panic+Hands", "wh_direct": false}, "Naglering": {"id": 11669, "name": "Naglering", "rarity": "rare", "bind": "bop", "ilvl": 59, "slot": "finger", "type": null, "icon": "inv_jewelry_ring_05", "source": "Golem Lord Argelmach", "source_type": "Blackrock Depths", "special_stats": {"armor": 60}, "primary_stats": {"stamina": 10}, "secondary_stats": {"defense": 5, "equip_1": "When struck in combat inflicts 3 Arcane damage to the attacker."}, "other_stats": {"min_level": 54}, "wh_url": "https://www.wowhead.com/classic/item=11669", "wh_direct": true}};
   const ttEl = document.getElementById('wow-tt');
