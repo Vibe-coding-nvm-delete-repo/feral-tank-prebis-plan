@@ -995,11 +995,13 @@
         <strong>Immediate Next Step:</strong> Head east from Un'Goro Crater into <strong>Tanaris (52.7, 45.9)</strong> and talk to <strong>Marvon Rivetseeker</strong> for <em>The Stone Circle</em> -&gt; <strong>Ratchet (62.5, 38.5)</strong> <em>Marvon's Chest</em> -&gt; return to Tanaris for <em>Into the Depths</em> (9,550 XP).
       </div>
 
-      <h3>In-Game Lua Check (Copy &amp; Paste Into WoW Chat)</h3>
-      <p class="lead" style="margin-bottom:8px;">Checks <em>The Stone Circle</em> + all 19 remaining route/attunement quests in one paste:</p>
+      <h3>In-Game Lua Check (2 Short Pastes — Under WoW's 255-Char Chat Limit)</h3>
+      <p class="lead" style="margin-bottom:8px;">Paste Part 1, hit Enter, then paste Part 2 and hit Enter:</p>
       <div class="reals-box" style="align-items:stretch; flex-direction:column; gap:8px;">
-        <code id="lua-route-check" style="font-size:.8rem; word-break:break-all; background:#fff; padding:10px; border-radius:8px; color:var(--navy);">/run local q={3444,3446,3447,1446,3373,3701,4342,4362,4262,4263,3801,7848,4182,4241,4322,7761,5089,5102,4982,5944} local n={"StoneCircle","IntoDepths","SecretCircle","Jammalan","Eranikus","Smoldering","Kharan","FateKingdom","Pyron","Incendius","DarkIron","MC_Core","Dragonkin","Windsor","JailBreak","BWL_Cmd","DrakkCmd","DrakkDemise","Bijou","InDreams"} for i,id in ipairs(q) do print(n[i].." ("..id.."): "..tostring(IsQuestFlaggedCompleted(id))) end</code>
-        <div><button class="reals-btn" id="copy-lua-route-btn" type="button">Copy Lua Check</button></div>
+        <code id="lua-route-check-1" style="font-size:.8rem; word-break:break-all; background:#fff; padding:10px; border-radius:8px; color:var(--navy);">/run local f=C_QuestLog and C_QuestLog.IsQuestFlaggedCompleted or IsQuestFlaggedCompleted for _,q in ipairs({3444,3446,3447,1446,3373,3701,4342,4362,4262,4263}) do print(q,f(q)) end</code>
+        <div><button class="reals-btn" id="copy-lua-1-btn" type="button">Copy Part 1 (ST + IF/BRD)</button></div>
+        <code id="lua-route-check-2" style="font-size:.8rem; word-break:break-all; background:#fff; padding:10px; border-radius:8px; color:var(--navy);">/run local f=C_QuestLog and C_QuestLog.IsQuestFlaggedCompleted or IsQuestFlaggedCompleted for _,q in ipairs({3801,7848,4182,4241,4322,7761,5089,5102,4982,5944}) do print(q,f(q)) end</code>
+        <div><button class="reals-btn" id="copy-lua-2-btn" type="button">Copy Part 2 (Attunes + Spire)</button></div>
       </div>
 
       <div class="grid-2" style="margin-bottom:16px;">
@@ -1234,15 +1236,15 @@
     });
   }
 
-  const copyLuaBtn = document.getElementById('copy-lua-route-btn');
-  if(copyLuaBtn){
-    copyLuaBtn.addEventListener('click', () => {
-      const txt = document.getElementById('lua-route-check').textContent;
+  [['copy-lua-1-btn','lua-route-check-1','Copy Part 1 (ST + IF/BRD)'],['copy-lua-2-btn','lua-route-check-2','Copy Part 2 (Attunes + Spire)']].forEach(([bId,cId,lbl]) => {
+    const b = document.getElementById(bId);
+    if(b) b.addEventListener('click', () => {
+      const txt = document.getElementById(cId).textContent;
       if(navigator.clipboard) navigator.clipboard.writeText(txt).catch(()=>{});
-      copyLuaBtn.textContent = 'Copied!';
-      setTimeout(() => { copyLuaBtn.textContent = 'Copy Lua Check'; }, 1500);
+      b.textContent = 'Copied!';
+      setTimeout(() => { b.textContent = lbl; }, 1500);
     });
-  }
+  });
 
   const importBtn = document.getElementById('import-btn');
   if(importBtn){
