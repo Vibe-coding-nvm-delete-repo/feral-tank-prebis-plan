@@ -146,6 +146,20 @@
   #wow-tt .tt-hint{color:#94a3b8; font-size:11px; margin-top:4px;}
 
   kbd{background:#e2e8f0; color:var(--navy); padding:1px 5px; border-radius:4px; font-size:.82em; font-family:inherit; font-weight:700;}
+  .daily-wrap{margin-top:12px; padding:12px 14px; background:var(--soft); border-radius:10px;}
+  .daily-head{display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px; font-size:.86rem; font-weight:700; color:var(--navy);}
+  .daily-grid{display:flex; flex-wrap:wrap; gap:6px;}
+  .daily-btn{border:none; background:#fff; color:var(--navy); padding:6px 10px; border-radius:8px; font-size:.8rem; font-weight:700; cursor:pointer; box-shadow:var(--shadow-sm); display:inline-flex; align-items:center; gap:5px; transition:all .14s;}
+  .daily-btn:hover{background:#e7f0fb;}
+  .daily-btn.locked{background:var(--goodbg); color:var(--good); text-decoration:line-through; opacity:.85;}
+  .flt-btn .flt-cnt{display:inline-block; margin-left:4px; padding:0 5px; border-radius:999px; font-size:.72rem; background:rgba(17,38,60,.1); color:inherit;}
+  .flt-btn.active .flt-cnt{background:rgba(255,255,255,.22);}
+  .flt-btn.flt-done{background:var(--goodbg); color:var(--good);}
+  .subtask-li{list-style:none; margin-left:-18px; display:flex; align-items:flex-start; gap:8px; padding:4px 6px; border-radius:7px; transition:background .12s;}
+  .subtask-li:hover{background:rgba(31,100,181,.06);}
+  .subtask-li.sub-done{opacity:.58; text-decoration:line-through;}
+  .subtask-chk{margin-top:3px; width:16px; height:16px; flex:none; cursor:pointer; accent-color:var(--good);}
+  .sync-row{display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; padding-top:8px; border-top:1px solid #e2e8f0;}
   .mode-bar{display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-bottom:12px; padding:10px 12px; background:var(--soft); border-radius:10px;}
   .mode-label{font-size:.8rem; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); font-weight:700; margin-right:4px;}
   .mode-btn{border:none; background:#fff; color:var(--navy); padding:7px 13px; border-radius:8px; font-size:.84rem; font-weight:700; cursor:pointer; box-shadow:var(--shadow-sm); transition:all .14s;}
@@ -290,6 +304,13 @@
         <button class="reals-btn" type="button" data-delta="-10">-10</button>
         <div class="bar-outer"><div class="bar-inner" id="reals-bar"></div></div>
       </div>
+      <div class="daily-wrap" id="daily-lockouts">
+        <div class="daily-head">
+          <span>Today's Daily Real Lockouts <small id="daily-summary" style="font-weight:600;color:var(--muted);margin-left:6px;"></small></span>
+          <button class="reset-link" id="reset-daily-btn" type="button" style="color:var(--info);">Reset Today</button>
+        </div>
+        <div class="daily-grid" id="daily-grid"></div>
+      </div>
       <details style="background:var(--soft); border-radius:10px; padding:10px 14px;">
         <summary style="cursor:pointer; font-weight:700; color:var(--navy); font-size:.92rem;">Import My Equipped Gear (1-Line In-Game /run Macro)</summary>
         <p style="font-size:.86rem; color:var(--muted); margin:8px 0;">Paste this macro in WoW Forever chat, press Enter, then copy the chat box text (<kbd>Ctrl+C</kbd>) and paste it below:</p>
@@ -302,6 +323,11 @@
           <button class="reals-btn" id="import-btn" type="button" style="background:var(--good);">Import Gear</button>
         </div>
         <div id="import-status" style="font-size:.85rem; margin-top:6px; color:var(--navy);"></div>
+        <div class="sync-row">
+          <button class="reals-btn" id="export-save-btn" type="button" style="background:var(--info);">Copy Progress Backup</button>
+          <button class="reals-btn" id="import-save-btn" type="button" style="background:var(--navy2);">Restore Progress Backup</button>
+          <span id="sync-status" style="font-size:.82rem; color:var(--muted); align-self:center;"></span>
+        </div>
       </details>
     </div>
 
@@ -1460,6 +1486,165 @@
 
   document.querySelectorAll('#build-modes .mode-btn').forEach(b => b.addEventListener('click', () => applyBuildMode(b.dataset.mode)));
   applyBuildMode(state.buildMode || 'balanced');
+
+  // --- Daily Real Lockouts (auto-resets by local date) ---
+  const DAILY_DUNGEONS = [
+    { id:'scholo', label:'Scholomance', reals:14 },
+    { id:'strat-live', label:'Strat Live', reals:9 },
+    { id:'strat-ud', label:'Strat UD', reals:7 },
+    { id:'lbrs', label:'LBRS', reals:9 },
+    { id:'blackmaw', label:'Blackmaw Hold', reals:7 },
+    { id:'dme', label:'DM East', reals:6 },
+    { id:'dmw', label:'DM West', reals:6 },
+    { id:'brd', label:'BRD Quick', reals:5 }
+  ];
+  const todayStr = new Date().toISOString().slice(0, 10);
+  if (!state.dailyDate || state.dailyDate !== todayStr) {
+    state.dailyDate = todayStr;
+    state.dailyDone = {};
+  }
+  if (!state.dailyDone) state.dailyDone = {};
+  if (!state.substeps) state.substeps = {};
+
+  function renderDailyLockouts(){
+    const grid = document.getElementById('daily-grid');
+    const sumEl = document.getElementById('daily-summary');
+    if(!grid) return;
+    let doneCount = 0, doneReals = 0;
+    grid.innerHTML = DAILY_DUNGEONS.map(d => {
+      const locked = !!state.dailyDone[d.id];
+      if(locked){ doneCount++; doneReals += d.reals; }
+      return '<button type="button" class="daily-btn' + (locked ? ' locked' : '') + '" data-did="' + d.id + '">'
+        + (locked ? '✓ ' : '+ ') + d.label + ' <span style="opacity:.75">(+' + d.reals + ')</span></button>';
+    }).join('');
+    if(sumEl) sumEl.textContent = doneCount + '/' + DAILY_DUNGEONS.length + ' done today (+' + doneReals + ' Reals)';
+    grid.querySelectorAll('.daily-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const d = DAILY_DUNGEONS.find(x => x.id === btn.dataset.did);
+        if(!d) return;
+        const nowLocked = !state.dailyDone[d.id];
+        state.dailyDone[d.id] = nowLocked;
+        state.reals = (Number(state.reals) || 0) + (nowLocked ? d.reals : -d.reals);
+        updateReals();
+        renderDailyLockouts();
+        updateRecommendation();
+        save();
+      });
+    });
+  }
+  const resetDailyBtn = document.getElementById('reset-daily-btn');
+  if(resetDailyBtn){
+    resetDailyBtn.addEventListener('click', () => {
+      state.dailyDone = {};
+      renderDailyLockouts();
+      updateRecommendation();
+      save();
+    });
+  }
+  renderDailyLockouts();
+
+  // --- Dynamic "X left" counts on Gear Filter Pills ---
+  function updateFilterCounts(){
+    const rows = Array.from(document.querySelectorAll('#gear-tbody tr'));
+    const myLvl = Number(state.level || 53);
+    document.querySelectorAll('#gear-filters .flt-btn').forEach(btn => {
+      const flt = btn.dataset.flt;
+      if(!btn.dataset.baseLabel) btn.dataset.baseLabel = btn.textContent.replace(/\s*\(\d+\)$/, '');
+      let left = 0, total = 0;
+      rows.forEach(tr => {
+        const tags = (tr.dataset.tags || '').split(' ');
+        const m = Number(tr.dataset.minlvl || 60);
+        const done = !!state.gear[tr.dataset.slot];
+        let match = false;
+        if(flt === 'all') match = true;
+        else if(flt === 'now') match = m <= myLvl;
+        else if(flt === 'todo') match = !done;
+        else match = tags.includes(flt);
+        if(match){ total++; if(!done) left++; }
+      });
+      const label = btn.dataset.baseLabel;
+      if(flt === 'all'){
+        btn.innerHTML = label + '<span class="flt-cnt">' + left + '/' + total + '</span>';
+      } else if(total > 0 && left === 0 && flt !== 'todo'){
+        btn.innerHTML = label + '<span class="flt-cnt">Done</span>';
+        btn.classList.add('flt-done');
+      } else {
+        btn.innerHTML = label + '<span class="flt-cnt">' + left + '</span>';
+        btn.classList.remove('flt-done');
+      }
+    });
+  }
+  const _origApplyGearFilter = applyGearFilter;
+  applyGearFilter = function(flt){
+    _origApplyGearFilter(flt);
+    updateFilterCounts();
+  };
+  updateFilterCounts();
+
+  // --- Granular Sub-Task Checkboxes in Tab 5 (Lvl 53 -> 60 Plan) ---
+  function initLvl53Subtasks(){
+    const lis = document.querySelectorAll('#tab-lvl53 .step-body ul li');
+    const h2 = document.querySelector('#tab-lvl53 .card h2');
+    let badge = document.getElementById('lvl53-progress');
+    if(h2 && !badge){
+      badge = document.createElement('span');
+      badge.id = 'lvl53-progress';
+      badge.className = 'badge b-bis';
+      badge.style.marginLeft = '8px';
+      h2.appendChild(badge);
+    }
+    function refreshBadge(){
+      const done = Array.from(lis).filter((_, i) => !!state.substeps['l53_' + i]).length;
+      if(badge) badge.textContent = done + ' / ' + lis.length + ' tasks done';
+    }
+    lis.forEach((li, i) => {
+      const key = 'l53_' + i;
+      li.classList.add('subtask-li');
+      const chk = document.createElement('input');
+      chk.type = 'checkbox';
+      chk.className = 'subtask-chk';
+      chk.checked = !!state.substeps[key];
+      li.classList.toggle('sub-done', chk.checked);
+      const wrap = document.createElement('div');
+      while(li.firstChild) wrap.appendChild(li.firstChild);
+      li.appendChild(chk);
+      li.appendChild(wrap);
+      chk.addEventListener('change', () => {
+        state.substeps[key] = chk.checked;
+        li.classList.toggle('sub-done', chk.checked);
+        refreshBadge();
+        save();
+      });
+    });
+    refreshBadge();
+  }
+  initLvl53Subtasks();
+
+  // --- 1-Click Progress Backup & Restore ---
+  const expBtn = document.getElementById('export-save-btn');
+  const impSaveBtn = document.getElementById('import-save-btn');
+  const syncSt = document.getElementById('sync-status');
+  if(expBtn){
+    expBtn.addEventListener('click', () => {
+      const code = btoa(unescape(encodeURIComponent(JSON.stringify(state))));
+      if(navigator.clipboard) navigator.clipboard.writeText(code).catch(()=>{});
+      if(syncSt) syncSt.textContent = 'Progress code copied! Paste it in the box above on another device and click Restore.';
+    });
+  }
+  if(impSaveBtn){
+    impSaveBtn.addEventListener('click', () => {
+      const raw = (document.getElementById('import-input').value || '').trim();
+      if(!raw){ if(syncSt) syncSt.textContent = 'Paste your backup code into the input box above first.'; return; }
+      try {
+        const parsed = JSON.parse(decodeURIComponent(escape(atob(raw))));
+        Object.assign(state, parsed);
+        save();
+        location.reload();
+      } catch(e) {
+        if(syncSt) syncSt.textContent = 'Invalid backup code.';
+      }
+    });
+  }
 
   initSortableTable(document.getElementById('gear-table'));
   initSortableTable(document.getElementById('keys-table'));
