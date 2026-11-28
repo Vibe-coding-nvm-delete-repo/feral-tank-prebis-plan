@@ -242,7 +242,8 @@
       <button class="tab-btn" data-tab="prequests">2. Prequests &amp; Keys</button>
       <button class="tab-btn" data-tab="dungeons">3. Dungeon Order</button>
       <button class="tab-btn" data-tab="comp">4. Zero-Theft Group Comp</button>
-      <button class="tab-btn" data-tab="lvl53">5. Lvl 53 -&gt; 60 Plan</button>
+      <button class="tab-btn" data-tab="lvl53">5. Lvl 53 -&gt; 60 Plan</button>
+      <button class="tab-btn" data-tab="route55">6. 55.8 -&gt; 60 Route</button>
     </div>
     <div class="progress-pill">
       <span id="gear-count">0 / 16 slots</span>
@@ -985,6 +986,128 @@
       </div>
     </div>
   </section>
+
+  <section id="tab-route55" class="tab">
+    <div class="card">
+      <h2>55.8 -&gt; 60 Master Route &amp; Prequest Checklist (Alliance Feral)</h2>
+      <p class="lead">~840,200 XP from 55.75 to 60 · WoW: Forever (1.7x–2.2x dungeon quests, +50% dungeon kill XP, 55+ bosses drop Tarnished Undermine Reals).</p>
+      <div class="callout callout-info">
+        <strong>Immediate Next Step:</strong> Head east from Un'Goro Crater into <strong>Tanaris (52.7, 45.9)</strong> and talk to <strong>Marvon Rivetseeker</strong> for <em>The Stone Circle</em> -&gt; <strong>Ratchet (62.5, 38.5)</strong> <em>Marvon's Chest</em> -&gt; return to Tanaris for <em>Into the Depths</em> (9,550 XP).
+      </div>
+
+      <h3>In-Game Lua Check (Copy &amp; Paste Into WoW Chat)</h3>
+      <p class="lead" style="margin-bottom:8px;">Checks <em>The Stone Circle</em> + all 19 remaining route/attunement quests in one paste:</p>
+      <div class="reals-box" style="align-items:stretch; flex-direction:column; gap:8px;">
+        <code id="lua-route-check" style="font-size:.8rem; word-break:break-all; background:#fff; padding:10px; border-radius:8px; color:var(--navy);">/run local q={3444,3446,3447,1446,3373,3701,4342,4362,4262,4263,3801,7848,4182,4241,4322,7761,5089,5102,4982,5944} local n={"StoneCircle","IntoDepths","SecretCircle","Jammalan","Eranikus","Smoldering","Kharan","FateKingdom","Pyron","Incendius","DarkIron","MC_Core","Dragonkin","Windsor","JailBreak","BWL_Cmd","DrakkCmd","DrakkDemise","Bijou","InDreams"} for i,id in ipairs(q) do print(n[i].." ("..id.."): "..tostring(IsQuestFlaggedCompleted(id))) end</code>
+        <div><button class="reals-btn" id="copy-lua-route-btn" type="button">Copy Lua Check</button></div>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:16px;">
+        <div class="callout callout-warn" style="margin-bottom:0;">
+          <strong>Share-Proof Priority Only:</strong> Do <strong>not</strong> detour for standalone shareable quests (<em>Jammal'an the Prophet, The Good Stuff, Heart of the Mountain, Ribbly Screwspigot, Lost Thunderbrew Recipe, Put Her Down, Doomrigger's Clasp, Kibler's Exotic Pets, Warosh's Mojo, Bijou's Belongings, The Matron Protectorate</em>). Grab them inside the dungeon or only if standing right next to the NPC with spare log slots.
+        </div>
+        <div class="callout callout-good" style="margin-bottom:0;">
+          <strong>Max-Efficiency Feral Tips:</strong> Bind Hearth to <strong>Theramore/Gadgetzan</strong> for ST, then <strong>Ironforge</strong> for BRD/SW shuttles. Queue as <strong>Bear Tank</strong> for instant invites, use <strong>Prowl</strong> for <em>Thaurissan Relics</em>, keep <strong>5+ log slots</strong> free, and farm <strong>Mount Hyjal</strong> while forming Spire groups.
+        </div>
+      </div>
+
+      <div class="step-list">
+        <div class="step-box" data-step="r55-base-st">
+          <input class="chk step-chk" type="checkbox" data-default="true">
+          <div class="step-num">&#10003;</div>
+          <div class="step-body">
+            <strong>Verified Baseline (In-Game Lua):</strong> Sunken Temple (<em>The Sunken Temple</em> ID 3445, <em>Haze of Evil</em> ID 2972), Druid class chain through accepting <em>A Better Ingredient</em> (ID 9053, 12,400 XP), and all 31 BRD/LBRS/UBRS prequests verified <code>false</code>.
+          </div>
+        </div>
+
+        <div class="step-box" data-step="r55-kalimdor">
+          <input class="chk step-chk" type="checkbox">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <strong>Phase 1 — Finish Kalimdor Sweep (NOW)</strong>
+            <ul>
+              <li>Tanaris (<code>52.7, 45.9</code>): <strong>Marvon Rivetseeker</strong> -&gt; <em>The Stone Circle</em> (3444)</li>
+              <li>Ratchet (<code>62.5, 38.5</code>): <strong>Marvon's Chest</strong> -&gt; return to Tanaris for <em>Into the Depths</em> (3446, 9,550 XP; unlocks <em>Secret of the Circle</em> [3447, 11,900 XP])</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="step-box" data-step="r55-st">
+          <input class="chk step-chk" type="checkbox">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <strong>Stage 1 — Sunken Temple (1 Run, ~60k–75k+ total XP)</strong>
+            <ul>
+              <li>Complete <em>A Better Ingredient</em> (12,400 XP), <em>Into the Depths</em> (9,550 XP), and <em>Secret of the Circle</em> (11,900 XP)</li>
+              <li>Get <em>Jammal'an the Prophet</em> (1446, 12,750 XP) shared inside ST (or grab at Hinterlands <code>33.7, 75.2</code>)</li>
+              <li>Loot <em>The Essence of Eranikus</em> (3373, 5,450 XP) and click the <strong>Essence Font</strong> in the back/corner of the same room before leaving</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="step-box" data-step="r55-ek">
+          <input class="chk step-chk" type="checkbox">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <strong>Phase 2 — Eastern Kingdoms Non-Shareable Sweep</strong>
+            <ul>
+              <li><strong>Ironforge (39.4, 55.6):</strong> Royal Historian Archesonus -&gt; <em>The Smoldering Ruins of Thaurissan</em> (3701) -&gt; loot Thaurissan Relics in Burning Steppes -&gt; return to King Magni for <em>Kharan Mighthammer</em> (4342)</li>
+              <li><strong>Morgan's Vigil (85.6, 69.0):</strong> Helendis Riverhorn -&gt; <em>Dragonkin Menace</em> (4182) + 6-part <em>The True Masters</em> shuttle to unlock <em>Marshal Windsor</em> (4241) before BRD Run 1</li>
+              <li><strong>Morgan's Vigil (85.8, 69.0):</strong> Jalinda Sprig -&gt; <em>Overmaster Pyron</em> (4262) -&gt; kill Pyron outside BRD -&gt; turn in for <em>Incendius!</em> (4263)</li>
+              <li><strong>Blackrock Mountain:</strong> Die in central lava -&gt; ghost run to center tomb -&gt; Franclorn Forgewright for <em>Dark Iron Legacy</em> (3801, Shadowforge Key); Lothos Riftwaker for <em>Attunement to the Core</em> (7848, 6,600 XP); Scarshield Quartermaster on UBRS balcony for <em>Blackhand's Command</em> (7761, BWL)</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="step-box" data-step="r55-brd">
+          <input class="chk step-chk" type="checkbox">
+          <div class="step-num">4</div>
+          <div class="step-body">
+            <strong>Stage 2 — Blackrock Depths (2 Runs, ~187,050 quest XP + kills)</strong>
+            <ul>
+              <li><strong>Run 1 (Prison / Ring of Law / Incendius):</strong> Shadowforge Key, Prison Cell Key (Gerstahn) -&gt; free Kharan (<em>Kharan's Tale</em>), Marshal Windsor chain (<em>A Crumpled Up Note</em> -&gt; <em>Jail Break!</em> 4322), kill Lord Incendius</li>
+              <li><strong>Between Runs (Ironforge):</strong> Turn in <em>Kharan's Tale</em> to King Magni -&gt; <em>Bearer of Bad News</em> -&gt; pick up <em>The Fate of the Kingdom</em> (4362) for Princess Moira</li>
+              <li><strong>Run 2 (Key Shortcut / Grim Guzzler / Relic Coffers / Core Fragment / Emperor):</strong> Loot Core Fragment (MC Attuned) and kill Emperor while keeping Princess Moira alive</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="step-box" data-step="r55-hyjal">
+          <input class="chk step-chk" type="checkbox">
+          <div class="step-num">5</div>
+          <div class="step-body">
+            <strong>Stage 3 — Mount Hyjal (~57.5 -&gt; ~58.2)</strong>
+            <ul>
+              <li>Enter via southern Winterspring / Darkwhisper Gorge (no prequest) for high XP/hr, pre-BiS blues, and the 18-slot <strong>Hyjal Postal Satchel</strong> while forming Spire groups</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="step-box" data-step="r55-spire">
+          <input class="chk step-chk" type="checkbox">
+          <div class="step-num">6</div>
+          <div class="step-body">
+            <strong>Stage 4 — LBRS &amp; UBRS (~298k–305.4k quest XP pool + kills)</strong>
+            <ul>
+              <li><strong>LBRS:</strong> Loot <em>General Drakkisath's Command</em> (5089 -&gt; <em>General Drakkisath's Demise</em> 5102, 26,600 XP + Blackhand's Breadth); get <em>Bijou's Belongings</em> (4982) shared -&gt; <em>Message to Maxwell</em>. Skip forging <em>Seal of Ascension</em> unless nobody has it.</li>
+              <li><strong>Onyxia + BWL Finish:</strong> Windsor -&gt; Haleh (<code>54.4, 51.2</code> Winterspring) -&gt; clear UBRS (Drakkisath + touch Orb of Command behind him)</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="step-box" data-step="r55-60">
+          <input class="chk step-chk" type="checkbox">
+          <div class="step-num">7</div>
+          <div class="step-body">
+            <strong>Stage 5 — Final Push to 60</strong>
+            <ul>
+              <li>Dire Maul (East Crescent Key / West / North Tribute), Blackmaw Hold (Azshara, 55–60), The Shaper's Terrace (northern Un'Goro rim, 57–60), or Stratholme (<em>In Dreams</em> 5944 from Tirion Fordring in EPL)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 </div>
 
 <div id="wow-tt" role="tooltip" aria-hidden="true"></div>
@@ -1111,6 +1234,16 @@
     });
   }
 
+  const copyLuaBtn = document.getElementById('copy-lua-route-btn');
+  if(copyLuaBtn){
+    copyLuaBtn.addEventListener('click', () => {
+      const txt = document.getElementById('lua-route-check').textContent;
+      if(navigator.clipboard) navigator.clipboard.writeText(txt).catch(()=>{});
+      copyLuaBtn.textContent = 'Copied!';
+      setTimeout(() => { copyLuaBtn.textContent = 'Copy Lua Check'; }, 1500);
+    });
+  }
+
   const importBtn = document.getElementById('import-btn');
   if(importBtn){
     importBtn.addEventListener('click', () => {
@@ -1158,6 +1291,7 @@
   document.querySelectorAll('.step-chk').forEach(chk => {
     const box = chk.closest('[data-step]') || chk;
     const key = box.dataset.step || chk.dataset.step;
+    if(state.steps[key] === undefined && chk.dataset.default === 'true') state.steps[key] = true;
     chk.checked = !!state.steps[key];
     if(box.classList.contains('step-box')) box.classList.toggle('checked', chk.checked);
     chk.addEventListener('change', () => {
