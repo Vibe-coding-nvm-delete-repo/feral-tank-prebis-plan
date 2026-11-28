@@ -1002,6 +1002,8 @@
         <div><button class="reals-btn" id="copy-lua-1-btn" type="button">Copy Part 1 (ST + IF/BRD)</button></div>
         <code id="lua-route-check-2" style="font-size:.8rem; word-break:break-all; background:#fff; padding:10px; border-radius:8px; color:var(--navy);">/run local f=C_QuestLog and C_QuestLog.IsQuestFlaggedCompleted or IsQuestFlaggedCompleted for _,q in ipairs({3801,7848,4182,4241,4322,7761,5089,5102,4982,5944}) do print(q,f(q)) end</code>
         <div><button class="reals-btn" id="copy-lua-2-btn" type="button">Copy Part 2 (Attunes + Spire)</button></div>
+        <code id="lua-route-check-3" style="font-size:.8rem; word-break:break-all; background:#fff; padding:10px; border-radius:8px; color:var(--navy);">/run local f=C_QuestLog and C_QuestLog.IsQuestFlaggedCompleted or IsQuestFlaggedCompleted for _,q in ipairs({1475,4024,4742,4743,5505,5125,5848,6402,6403,6502}) do print(q,f(q)) end</code>
+        <div><button class="reals-btn" id="copy-lua-3-btn" type="button">Copy Part 3 (Optional / Endgame Chains)</button></div>
       </div>
 
       <div class="grid-2" style="margin-bottom:16px;">
@@ -1056,6 +1058,8 @@
               <li><strong>Ironforge (39.4, 55.6):</strong> Royal Historian Archesonus -&gt; <em>The Smoldering Ruins of Thaurissan</em> (3701) -&gt; loot Thaurissan Relics in Burning Steppes -&gt; return to King Magni for <em>Kharan Mighthammer</em> (4342)</li>
               <li><strong>Morgan's Vigil (85.6, 69.0):</strong> Helendis Riverhorn -&gt; <em>Dragonkin Menace</em> (4182) + 6-part <em>The True Masters</em> shuttle to unlock <em>Marshal Windsor</em> (4241) before BRD Run 1</li>
               <li><strong>Morgan's Vigil (85.8, 69.0):</strong> Jalinda Sprig -&gt; <em>Overmaster Pyron</em> (4262) -&gt; kill Pyron outside BRD -&gt; turn in for <em>Incendius!</em> (4263)</li>
+              <li><strong>Burning Steppes (95.0, 31.6):</strong> Cyrus Therepentus -&gt; <em>A Taste of Flame</em> (4024, Bael'Gar in BRD — optional non-shareable XP)</li>
+              <li><strong>Booty Bay (Lvl 55+):</strong> Grab <em>Show Me the Money!</em> from Pix Xizzix if not already done so 55+ bosses drop Tarnished Undermine Reals</li>
               <li><strong>Blackrock Mountain:</strong> Die in central lava -&gt; ghost run to center tomb -&gt; Franclorn Forgewright for <em>Dark Iron Legacy</em> (3801, Shadowforge Key); Lothos Riftwaker for <em>Attunement to the Core</em> (7848, 6,600 XP); Scarshield Quartermaster on UBRS balcony for <em>Blackhand's Command</em> (7761, BWL)</li>
             </ul>
           </div>
@@ -1236,7 +1240,7 @@
     });
   }
 
-  [['copy-lua-1-btn','lua-route-check-1','Copy Part 1 (ST + IF/BRD)'],['copy-lua-2-btn','lua-route-check-2','Copy Part 2 (Attunes + Spire)']].forEach(([bId,cId,lbl]) => {
+  [['copy-lua-1-btn','lua-route-check-1','Copy Part 1 (ST + IF/BRD)'],['copy-lua-2-btn','lua-route-check-2','Copy Part 2 (Attunes + Spire)'],['copy-lua-3-btn','lua-route-check-3','Copy Part 3 (Optional / Endgame Chains)']].forEach(([bId,cId,lbl]) => {
     const b = document.getElementById(bId);
     if(b) b.addEventListener('click', () => {
       const txt = document.getElementById(cId).textContent;
