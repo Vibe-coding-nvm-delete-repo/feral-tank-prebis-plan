@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Aoe-Ceo — WoW Forever Pre-BiS Sheet (Bear + Resto + Cat) &amp; Dungeon Density</title>
+  <title>Aoe-Ceo: WoW Forever Pre-BiS Master Table (Bear + Resto + Cat)</title>
   <script>const whTooltips = { colorLinks: false, iconizeLinks: false, renameLinks: false };</script>
-  <script async src="https://wow.zamimg.com/js/tooltips.js"></script>
+  <script defer src="https://wow.zamimg.com/js/tooltips.js"></script>
   <style>
     :root {
       --bg: #f6f3ec;
@@ -27,6 +27,8 @@
       --amber-bg: #fef3c7;
       --blue-bg: #e0f2fe;
       --blue-ink: #0369a1;
+      --slate-bg: #eef2f6;
+      --slate-ink: #334155;
       --warn: #a9412c;
       --warn-bg: #fbece8;
       --q4: #8b2be2;
@@ -43,7 +45,7 @@
     html, body {
       margin: 0; padding: 0;
       background: var(--bg); color: var(--ink);
-      font-family: var(--font-sans); font-size: 14.5px; line-height: 1.45;
+      font-family: var(--font-sans); font-size: 14px; line-height: 1.45;
       -webkit-font-smoothing: antialiased;
     }
 
@@ -53,15 +55,14 @@
     a.q3 { color: var(--q3); }
     a.q2 { color: var(--q2); }
 
-    /* Sticky Top Progress Bar */
+    /* Sticky Top Progress Bar (Zero backdrop-filter paint tax) */
     .sticky-bar {
       position: sticky; top: 0; z-index: 60;
-      background: rgba(255, 255, 255, 0.95);
-      backdrop-filter: blur(10px);
+      background: rgba(255, 255, 255, 0.98);
       box-shadow: 0 2px 14px rgba(20, 31, 27, 0.08);
     }
     .sticky-inner {
-      max-width: 1260px; margin: 0 auto; padding: 9px 18px;
+      max-width: 1380px; margin: 0 auto; padding: 9px 18px;
       display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
     }
     .brand {
@@ -83,14 +84,18 @@
     .mini-m { display: flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 600; color: var(--muted); }
     .mini-m strong { color: var(--ink); font-variant-numeric: tabular-nums; }
     .mini-track { width: 54px; height: 7px; background: #e5e8e6; border-radius: 999px; overflow: hidden; }
-    .mini-fill { height: 100%; border-radius: 999px; transition: width 0.25s ease; }
+    .mini-fill {
+      width: 100%; height: 100%; border-radius: 999px;
+      transform-origin: left center; transform: scaleX(0);
+      transition: transform 0.16s ease-out;
+    }
 
-    .wrap { max-width: 1260px; margin: 0 auto; padding: 16px 18px 56px; }
+    .wrap { max-width: 1380px; margin: 0 auto; padding: 14px 18px 56px; }
 
     /* Toolbar */
     .toolbar {
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-      gap: 10px; margin-bottom: 16px;
+      gap: 10px; margin-bottom: 14px;
     }
     .tabs {
       display: inline-flex; background: var(--card); padding: 5px; border-radius: 12px;
@@ -100,31 +105,208 @@
       border: 0; background: transparent; color: var(--muted);
       font-family: var(--font-sans); font-size: 13px; font-weight: 700;
       padding: 8px 13px; border-radius: 9px; cursor: pointer;
-      display: inline-flex; align-items: center; gap: 6px; transition: all 0.15s ease;
+      display: inline-flex; align-items: center; gap: 6px; transition: background 0.12s ease, color 0.12s ease;
     }
     .tab-btn:hover { color: var(--ink); background: var(--panel); }
     .tab-btn.active { background: var(--success); color: #fff; box-shadow: 0 2px 8px rgba(29, 107, 84, 0.25); }
 
-    .filter-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .toolbar-right { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
     .pill {
       border: 0; background: var(--card); color: var(--ink);
-      font-family: var(--font-sans); font-size: 12.5px; font-weight: 700;
-      padding: 7px 12px; border-radius: 999px; box-shadow: var(--shadow-sm); cursor: pointer;
+      font-family: var(--font-sans); font-size: 12px; font-weight: 700;
+      padding: 6px 11px; border-radius: 999px; box-shadow: var(--shadow-sm); cursor: pointer;
+      transition: background 0.1s ease, color 0.1s ease;
+      white-space: nowrap;
     }
     .pill:hover { background: var(--wash); }
     .pill.active { background: var(--ink); color: #fff; }
+    .pill.active-bear { background: var(--bear); color: #fff; }
+    .pill.active-resto { background: var(--resto); color: #fff; }
+    .pill.active-cat { background: var(--cat); color: #fff; }
     .btn-reset {
       border: 0; background: var(--warn-bg); color: var(--warn);
       font-family: var(--font-sans); font-size: 12px; font-weight: 700;
       padding: 7px 12px; border-radius: 999px; cursor: pointer;
     }
     .btn-reset:hover { background: #f6dcd5; }
+    .btn-ghost {
+      border: 0; background: var(--panel); color: var(--ink);
+      font-family: var(--font-sans); font-size: 12px; font-weight: 700;
+      padding: 6px 11px; border-radius: 9px; cursor: pointer; box-shadow: var(--shadow-sm);
+      white-space: nowrap;
+    }
+    .btn-ghost:hover { background: var(--wash); color: var(--success); }
+
+    /* Cards & Containment */
+    .card {
+      background: var(--card); border-radius: var(--radius);
+      padding: 16px 18px; box-shadow: var(--shadow-sm); margin-bottom: 14px;
+      contain: layout style;
+    }
+    .stop-header {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px; margin-bottom: 10px;
+    }
+    .stop-title-wrap { display: flex; align-items: center; gap: 10px; }
+    .stop-num {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 30px; height: 30px; padding: 0 8px; border-radius: 9px;
+      background: linear-gradient(135deg, #1d6b54, #2a8f71); color: #fff;
+      font-size: 12px; font-weight: 800;
+    }
+    h3 { font-family: var(--font-serif); font-size: 17.5px; line-height: 1.25; margin: 0; }
+    .stop-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+    .sub-note { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+
+    /* Multi-Filter Command Bar */
+    .filter-shell {
+      background: var(--card); border-radius: var(--radius);
+      padding: 13px 16px; box-shadow: var(--shadow-sm); margin-bottom: 14px;
+      display: flex; flex-direction: column; gap: 10px;
+      contain: layout style;
+    }
+    .filter-line {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+    }
+    .filter-lbl {
+      font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em;
+      color: var(--muted); margin-right: 2px; white-space: nowrap;
+    }
+    .filter-divider { width: 10px; height: 1px; display: inline-block; }
+    .f-select, .f-search {
+      border: 0; background: var(--panel); color: var(--ink);
+      font-family: var(--font-sans); font-size: 12.5px; font-weight: 600;
+      padding: 7px 11px; border-radius: 9px; box-shadow: inset 0 1px 3px rgba(20, 31, 27, 0.08);
+      outline: none; min-width: 0;
+    }
+    .f-select:focus, .f-search:focus {
+      background: #ffffff;
+      box-shadow: 0 0 0 2px rgba(29, 107, 84, 0.28);
+    }
+    .f-search { flex: 1 1 200px; max-width: 310px; }
+    .telemetry-pill {
+      margin-left: auto;
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--wash); color: var(--success);
+      font-size: 12px; font-weight: 700; padding: 5px 11px; border-radius: 999px;
+      font-variant-numeric: tabular-nums; white-space: nowrap;
+    }
+    .telemetry-ms {
+      background: #ffffff; color: var(--ink); padding: 1px 7px; border-radius: 999px;
+      font-size: 11px; font-weight: 800; box-shadow: 0 1px 3px rgba(20, 31, 27, 0.08);
+    }
+
+    /* Ultra-Fast Sortable Tables */
+    .table-scroll {
+      width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch;
+      border-radius: 10px;
+    }
+    table.data-table {
+      width: 100%; border-collapse: separate; border-spacing: 0;
+      font-size: 13px; text-align: left;
+    }
+    table.data-table thead th {
+      position: sticky; top: 0; z-index: 4;
+      background: var(--panel); color: var(--muted);
+      font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em;
+      padding: 9px 10px; white-space: nowrap; user-select: none;
+      box-shadow: inset 0 -2px 0 rgba(20, 31, 27, 0.06);
+    }
+    table.data-table thead th[data-sort] { cursor: pointer; }
+    table.data-table thead th[data-sort]:hover { background: var(--wash); color: var(--ink); }
+    table.data-table thead th.sort-active { background: var(--wash); color: var(--success); }
+    .sort-ind { display: inline-block; margin-left: 4px; font-size: 10px; opacity: 0.45; }
+    th.sort-active .sort-ind { opacity: 1; color: var(--success); }
+
+    table.data-table tbody tr {
+      background: #ffffff;
+    }
+    table.data-table tbody tr:hover { background: #eef7f3; }
+    table.data-table tbody tr.is-done { background: var(--success-bg); }
+    table.data-table tbody tr.is-done .item-link-wrap a { text-decoration: line-through; opacity: 0.72; }
+    table.data-table tbody tr.src-selected {
+      background: #d9efe6;
+      box-shadow: inset 3px 0 0 var(--success);
+    }
+    table.data-table tbody td {
+      padding: 7px 10px; vertical-align: middle;
+      box-shadow: inset 0 -1px 0 rgba(20, 31, 27, 0.055);
+    }
+    table.data-table tbody tr:last-child td { box-shadow: none; }
+
+    .mobile-scroll-hint { display: none; font-size: 11px; font-weight: 700; color: var(--muted); }
+
+    .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .ctr { text-align: center; }
+
+    /* Source Breakdown Table specifics */
+    #sourceTable tbody tr { cursor: pointer; }
+    .src-name-cell { font-weight: 700; color: var(--ink); white-space: nowrap; }
+    .src-click-hint { font-size: 11px; font-weight: 600; color: var(--muted); }
+    .left-pill {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 26px; padding: 2px 8px; border-radius: 999px;
+      font-size: 12px; font-weight: 800; font-variant-numeric: tabular-nums;
+      background: var(--wash); color: var(--success);
+    }
+    .left-pill.zero { background: var(--panel); color: var(--muted); }
+
+    /* Master Table cell formatting */
+    .item-cell { display: flex; align-items: center; gap: 9px; min-width: 195px; }
+    .tbl-icon-wrap {
+      position: relative; width: 30px; height: 30px; flex-shrink: 0;
+      border-radius: 7px; padding: 2px; background: #cbd5e1;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.14);
+    }
+    .tbl-icon-wrap.q4 { background: linear-gradient(135deg, #a855f7, #7c3aed); }
+    .tbl-icon-wrap.q3 { background: linear-gradient(135deg, #3b82f6, #0070dd); }
+    .tbl-icon-wrap.q2 { background: linear-gradient(135deg, #22c55e, #15803d); }
+    .tbl-icon-wrap.done-ring { background: linear-gradient(135deg, #10b981, #1d6b54); }
+    .item-link-wrap { min-width: 0; line-height: 1.25; }
+    .item-link-wrap a { font-size: 13px; }
+    .item-sub { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 220px; }
+
+    .spec-stack { display: flex; flex-wrap: wrap; gap: 3px; }
+    .badge {
+      display: inline-flex; align-items: center; font-size: 11px; font-weight: 700;
+      padding: 2px 8px; border-radius: 999px; white-space: nowrap;
+    }
+    .b-bear { background: var(--bear-bg); color: var(--bear); }
+    .b-resto { background: var(--resto-bg); color: var(--resto); }
+    .b-cat { background: var(--cat-bg); color: var(--cat); }
+    .b-done { background: var(--success-bg); color: var(--success); }
+    .b-time { background: var(--panel); color: var(--muted); }
+    .b-pts { background: var(--wash); color: var(--success); font-variant-numeric: tabular-nums; }
+    .b-boe { background: var(--amber-bg); color: var(--amber); }
+    .b-drop { background: var(--blue-bg); color: var(--blue-ink); }
+    .b-quest { background: #e8eefc; color: #3730a3; }
+    .b-vendor { background: #f3e8ff; color: #7e22ce; }
+    .b-pvp { background: #fee2e2; color: #b91c1c; }
+    .b-owned { background: var(--success-bg); color: var(--success); }
+    .b-slate { background: var(--slate-bg); color: var(--slate-ink); }
+
+    .gain-pos { color: var(--success); font-weight: 800; }
+    .gain-zero { color: var(--muted); font-weight: 600; }
+    .gain-neg { color: var(--warn); font-weight: 700; }
+
+    .diff-badge {
+      display: inline-flex; align-items: center; font-size: 10.5px; font-weight: 800;
+      padding: 2px 7px; border-radius: 999px; font-variant-numeric: tabular-nums; white-space: nowrap;
+    }
+    .diff-zero { background: var(--success-bg); color: var(--success); }
+    .diff-small { background: var(--amber-bg); color: var(--amber); }
+    .diff-big { background: var(--warn-bg); color: var(--warn); }
+
+    .tbl-chk { width: 17px; height: 17px; accent-color: var(--success); cursor: pointer; }
+    .empty-row td {
+      text-align: center; padding: 28px 14px !important; color: var(--muted); font-weight: 600;
+    }
 
     /* WoW C-Key Character PaperDoll */
     .paperdoll-shell {
       background: linear-gradient(180deg, #ffffff 0%, #faf8f3 100%);
       border-radius: 16px; padding: 16px; box-shadow: var(--shadow-md);
-      margin-bottom: 18px;
+      margin-bottom: 18px; contain: layout style;
     }
     .pd-topbar {
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
@@ -135,7 +317,7 @@
       border: 0; background: transparent; color: var(--muted);
       font-family: var(--font-sans); font-size: 13px; font-weight: 700;
       padding: 7px 14px; border-radius: 8px; cursor: pointer;
-      display: inline-flex; align-items: center; gap: 6px; transition: all 0.15s ease;
+      display: inline-flex; align-items: center; gap: 6px; transition: background 0.12s ease, color 0.12s ease;
     }
     .spec-btn.active-bear { background: linear-gradient(135deg, #6d3fd1, #8b5cf6); color: #fff; box-shadow: 0 3px 10px rgba(109, 63, 209, 0.28); }
     .spec-btn.active-resto { background: linear-gradient(135deg, #157a55, #10b981); color: #fff; box-shadow: 0 3px 10px rgba(21, 122, 85, 0.28); }
@@ -143,16 +325,15 @@
 
     .pd-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) 256px minmax(0, 1fr);
+      grid-template-columns: minmax(0, 1fr) 264px minmax(0, 1fr);
       gap: 12px; align-items: start;
     }
     .pd-col { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
-
     .pd-slot {
       display: flex; align-items: flex-start; gap: 10px;
       padding: 9px 11px; border-radius: 11px;
       background: var(--card); box-shadow: var(--shadow-sm);
-      cursor: pointer; transition: transform 0.12s ease, background 0.15s ease;
+      cursor: pointer; transition: transform 0.1s ease, background 0.12s ease;
     }
     .pd-slot:hover { transform: translateY(-1px); background: #fdfcf9; }
     .pd-slot.is-done { background: var(--success-bg); }
@@ -167,7 +348,7 @@
     .wow-icon-wrap.q3 { background: linear-gradient(135deg, #3b82f6, #0070dd); }
     .wow-icon-wrap.q2 { background: linear-gradient(135deg, #22c55e, #15803d); }
     .wow-icon-wrap.done-ring { background: linear-gradient(135deg, #10b981, #1d6b54); }
-    .wow-icon { width: 100%; height: 100%; object-fit: cover; border-radius: 6px; display: block; background: #1f2937; }
+    .wow-icon { width: 100%; height: 100%; object-fit: cover; border-radius: 5px; display: block; background: #1f2937; }
     .done-pip {
       position: absolute; right: -4px; bottom: -4px; width: 16px; height: 16px;
       border-radius: 999px; background: var(--success); color: #fff;
@@ -189,7 +370,6 @@
     .pd-alt-row a { font-size: 11.5px; }
     .pd-chk { width: 17px; height: 17px; accent-color: var(--success); cursor: pointer; flex-shrink: 0; margin-top: 2px; }
 
-    /* Center Character Card */
     .pd-center {
       background: linear-gradient(160deg, #162622 0%, #1f3a33 55%, #274a40 100%);
       color: #f3f7f5; border-radius: 14px; padding: 18px 15px;
@@ -207,7 +387,10 @@
     .pd-char-sub { font-size: 12px; color: rgba(243, 247, 245, 0.78); margin-top: -6px; }
     .pd-big-pct { font-family: var(--font-serif); font-size: 35px; font-weight: 700; line-height: 1; }
     .pd-bar-dark { height: 10px; background: rgba(255,255,255,0.16); border-radius: 999px; overflow: hidden; }
-    .pd-bar-fill { height: 100%; border-radius: 999px; transition: width 0.25s ease; }
+    .pd-bar-fill {
+      width: 100%; height: 100%; border-radius: 999px;
+      transform-origin: left center; transition: transform 0.18s ease-out;
+    }
     .pd-stat-box {
       background: rgba(255, 255, 255, 0.1); border-radius: 10px; padding: 10px 11px; text-align: left;
       font-size: 12px; display: flex; flex-direction: column; gap: 5px;
@@ -220,54 +403,12 @@
       border-radius: 8px; padding: 7px 9px; font-size: 11.5px; font-weight: 700;
     }
 
-    /* Diff & Spec Badges */
-    .diff-badge {
-      display: inline-flex; align-items: center; font-size: 10.5px; font-weight: 800;
-      padding: 2px 7px; border-radius: 999px; font-variant-numeric: tabular-nums; white-space: nowrap;
-    }
-    .diff-zero { background: var(--success-bg); color: var(--success); }
-    .diff-small { background: var(--amber-bg); color: var(--amber); }
-    .diff-big { background: var(--warn-bg); color: var(--warn); }
-
-    .badge {
-      display: inline-flex; align-items: center; font-size: 11.5px; font-weight: 700;
-      padding: 3px 9px; border-radius: 999px; white-space: nowrap;
-    }
-    .b-bear { background: var(--bear-bg); color: var(--bear); }
-    .b-resto { background: var(--resto-bg); color: var(--resto); }
-    .b-cat { background: var(--cat-bg); color: var(--cat); }
-    .b-done { background: var(--success-bg); color: var(--success); }
-    .b-time { background: var(--panel); color: var(--muted); }
-    .b-pts { background: var(--wash); color: var(--success); font-variant-numeric: tabular-nums; }
-    .b-boe { background: var(--amber-bg); color: var(--amber); }
-    .b-drop { background: var(--blue-bg); color: var(--blue-ink); }
-
-    /* Cards, Density Ranker & Route */
-    .card {
-      background: var(--card); border-radius: var(--radius);
-      padding: 18px 20px; box-shadow: var(--shadow-sm); margin-bottom: 14px;
-    }
-    .stop-header {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-      gap: 10px; margin-bottom: 12px;
-    }
-    .stop-title-wrap { display: flex; align-items: center; gap: 10px; }
-    .stop-num {
-      display: inline-flex; align-items: center; justify-content: center;
-      min-width: 30px; height: 30px; padding: 0 8px; border-radius: 9px;
-      background: linear-gradient(135deg, #1d6b54, #2a8f71); color: #fff;
-      font-size: 12px; font-weight: 800;
-    }
-    .rank-gold { background: linear-gradient(135deg, #d97706, #f59e0b); }
-    h3 { font-family: var(--font-serif); font-size: 18px; line-height: 1.25; margin: 0; }
-    .stop-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
-
-    .density-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    /* Route & Scripts */
     .task-list { display: flex; flex-direction: column; gap: 8px; }
     .task-item {
       display: flex; align-items: flex-start; gap: 10px;
       padding: 10px 12px; background: var(--panel); border-radius: 10px;
-      cursor: pointer; transition: background 0.15s ease;
+      cursor: pointer; transition: background 0.12s ease;
     }
     .task-item:hover { background: #f1f5f3; }
     .task-item.is-done { background: var(--success-bg); opacity: 0.78; }
@@ -287,7 +428,6 @@
     .copy-btn:hover { background: #d5e9e1; }
     .copy-btn.copied { background: var(--success); color: #fff; }
 
-    /* Scripts & Math */
     .script-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
     .script-box {
       background: var(--panel); border-radius: 10px; padding: 12px 14px;
@@ -319,11 +459,15 @@
       .math-grid { grid-template-columns: minmax(0, 1fr); }
     }
     @media (max-width: 820px) {
-      .script-grid, .density-grid, .cut-list { grid-template-columns: minmax(0, 1fr); }
+      .script-grid, .cut-list { grid-template-columns: minmax(0, 1fr); }
       .sticky-inner { padding: 8px 12px; }
       .mini-track { width: 42px; }
-      .wrap { padding: 14px 12px 48px; }
-      .paperdoll-shell, .card { padding: 14px 12px; }
+      .wrap { padding: 12px 10px 44px; }
+      .paperdoll-shell, .card, .filter-shell { padding: 12px 11px; }
+      .telemetry-pill { margin-left: 0; }
+      .f-search { max-width: 100%; width: 100%; }
+      .mobile-scroll-hint { display: inline-flex; }
+      table.data-table thead th, table.data-table tbody td { padding: 6px 7px; }
     }
   </style>
 </head>
@@ -358,31 +502,149 @@
 <div class="wrap">
   <div class="toolbar">
     <div class="tabs" role="tablist">
-      <button class="tab-btn active" data-tab="sheet" role="tab" aria-selected="true">🛡️ Character Sheet [C]</button>
-      <button class="tab-btn" data-tab="density" role="tab" aria-selected="false">🏆 Dungeon Density (3 Specs)</button>
-      <button class="tab-btn" data-tab="route" role="tab" aria-selected="false">🗺️ Route (Stops 1–6)</button>
+      <button class="tab-btn active" data-tab="table" role="tab" aria-selected="true">📊 All Sources Table</button>
+      <button class="tab-btn" data-tab="sheet" role="tab" aria-selected="false">🛡️ Character Sheet [C]</button>
+      <button class="tab-btn" data-tab="route" role="tab" aria-selected="false">🗺️ Route (Stops 1-6)</button>
       <button class="tab-btn" data-tab="scripts" role="tab" aria-selected="false">⚡ /run Scripts &amp; Math</button>
     </div>
 
-    <div class="filter-row">
-      <button class="pill active" data-filter="all">All</button>
-      <button class="pill" data-filter="remaining">Remaining</button>
-      <button class="pill" data-filter="bear">Bear</button>
-      <button class="pill" data-filter="resto">Resto</button>
-      <button class="pill" data-filter="cat">Cat DPS</button>
-      <button class="btn-reset" id="resetBtn">Reset Baseline</button>
+    <div class="toolbar-right">
+      <button class="pill hidden" id="remToggleBtn" type="button">Remaining Only</button>
+      <button class="btn-reset" id="resetBtn" type="button">Reset Baseline</button>
     </div>
   </div>
 
   <main>
-    <!-- TAB 1: WoW C-KEY CHARACTER SHEET -->
-    <section id="panel-sheet">
+    <!-- TAB 1 (DEFAULT): BROKEN-DOWN ALL-SOURCES SORTABLE MASTER TABLE -->
+    <section id="panel-table">
+      <!-- Source Breakdown Summary Table (14 Separate Wings & Non-Dungeon Sources) -->
+      <div class="card" id="sourceSummaryCard">
+        <div class="stop-header">
+          <div>
+            <h3>📍 Source Breakdown (Every Wing &amp; Non-Dungeon Source Separated)</h3>
+            <div class="sub-note">Click any column to sort. Click any row to filter the master item table below to that exact wing or source.</div>
+          </div>
+          <div class="stop-meta">
+            <span class="mobile-scroll-hint">Swipe table -></span>
+            <span class="badge b-pts" id="srcActiveBadge">All 14 Sources</span>
+            <button class="btn-ghost" id="toggleSummaryBtn" type="button">Hide Summary</button>
+          </div>
+        </div>
+
+        <div class="table-scroll" id="sourceTableWrap">
+          <table class="data-table" id="sourceTable">
+            <thead>
+              <tr>
+                <th data-sort="name" aria-sort="none">Source / Wing<span class="sort-ind">⇅</span></th>
+                <th data-sort="cat" aria-sort="none">Category<span class="sort-ind">⇅</span></th>
+                <th data-sort="left" class="num sort-active" aria-sort="descending">Left<span class="sort-ind">▼</span></th>
+                <th data-sort="total" class="num" aria-sort="none">Total<span class="sort-ind">⇅</span></th>
+                <th data-sort="bear" class="num" aria-sort="none">🐻 Bear<span class="sort-ind">⇅</span></th>
+                <th data-sort="resto" class="num" aria-sort="none">🌿 Resto<span class="sort-ind">⇅</span></th>
+                <th data-sort="catSpec" class="num" aria-sort="none">🐆 Cat<span class="sort-ind">⇅</span></th>
+                <th data-sort="gain" class="num" aria-sort="none">Gain Left<span class="sort-ind">⇅</span></th>
+                <th data-sort="time" class="num" aria-sort="none">Est. Time<span class="sort-ind">⇅</span></th>
+                <th data-sort="rng" aria-sort="none">Bonus / RNG<span class="sort-ind">⇅</span></th>
+              </tr>
+            </thead>
+            <tbody id="sourceTbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Multi-Dimensional Filter Bar -->
+      <div class="filter-shell">
+        <div class="filter-line">
+          <span class="filter-lbl">Spec:</span>
+          <div class="filter-line" id="fSpecGroup" role="group" aria-label="Filter by spec">
+            <button class="pill active" data-fspec="all" type="button">All Specs</button>
+            <button class="pill" data-fspec="bear" type="button">🐻 Bear</button>
+            <button class="pill" data-fspec="resto" type="button">🌿 Resto</button>
+            <button class="pill" data-fspec="cat" type="button">🐆 Cat</button>
+          </div>
+
+          <span class="filter-divider" aria-hidden="true"></span>
+          <span class="filter-lbl">Source Type:</span>
+          <div class="filter-line" id="fTypeGroup" role="group" aria-label="Filter by source type">
+            <button class="pill active" data-ftype="all" type="button">All Types</button>
+            <button class="pill" data-ftype="Dungeon Drop" type="button">Dungeon Drop</button>
+            <button class="pill" data-ftype="Dungeon Quest" type="button">Dungeon Quest</button>
+            <button class="pill" data-ftype="Vendor (Reals)" type="button">Vendor (Reals)</button>
+            <button class="pill" data-ftype="AH / BoE" type="button">AH / BoE</button>
+            <button class="pill" data-ftype="Zone Quest" type="button">Zone Quest</button>
+            <button class="pill" data-ftype="PvP Quest" type="button">PvP Quest</button>
+            <button class="pill" data-ftype="Owned" type="button">Owned</button>
+          </div>
+        </div>
+
+        <div class="filter-line">
+          <select class="f-select" id="fSourceSelect" aria-label="Filter by specific wing or source">
+            <option value="all">All 14 Sources / Wings</option>
+          </select>
+
+          <select class="f-select" id="fRoleSelect" aria-label="Filter by item role">
+            <option value="all">All Roles</option>
+            <option value="primary">Primary Target</option>
+            <option value="boe">BoE / AH Alt</option>
+            <option value="drop">Dungeon Alt</option>
+            <option value="interim">Interim Upgrade</option>
+            <option value="owned">Owned / Equipped</option>
+          </select>
+
+          <select class="f-select" id="fSlotSelect" aria-label="Filter by gear slot">
+            <option value="all">All Slots</option>
+          </select>
+
+          <select class="f-select" id="fStatusSelect" aria-label="Filter by completion status">
+            <option value="all">All Status</option>
+            <option value="remaining">Remaining</option>
+            <option value="done">Done / Owned</option>
+          </select>
+
+          <input class="f-search" id="fSearchInput" type="search" placeholder="Search item, boss, wing, slot..." autocomplete="off">
+          <button class="btn-ghost" id="clearFiltersBtn" type="button">Clear Filters</button>
+
+          <div class="telemetry-pill" id="tableTelemetry">
+            <span id="rowCountText">83 / 83 items</span>
+            <span class="telemetry-ms" id="perfMsText">0.00 ms</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Master Pre-BiS Items Table (All 83 Unique Items Across All Sources & Specs) -->
+      <div class="card" style="padding:12px 14px">
+        <div class="table-scroll">
+          <table class="data-table" id="masterTable">
+            <thead>
+              <tr>
+                <th data-sort="done" class="ctr" style="width:42px" aria-sort="none">✓<span class="sort-ind">⇅</span></th>
+                <th data-sort="name" aria-sort="none">Item<span class="sort-ind">⇅</span></th>
+                <th data-sort="slot" aria-sort="none">Slot<span class="sort-ind">⇅</span></th>
+                <th data-sort="spec" aria-sort="none">Spec<span class="sort-ind">⇅</span></th>
+                <th data-sort="role" aria-sort="none">Role<span class="sort-ind">⇅</span></th>
+                <th data-sort="type" aria-sort="none">Type<span class="sort-ind">⇅</span></th>
+                <th data-sort="source" aria-sort="none">Source / Wing<span class="sort-ind">⇅</span></th>
+                <th data-sort="boss" aria-sort="none">Boss / How<span class="sort-ind">⇅</span></th>
+                <th data-sort="score" class="num" aria-sort="none">Score<span class="sort-ind">⇅</span></th>
+                <th data-sort="gain" class="num sort-active" aria-sort="descending">Gain<span class="sort-ind">▼</span></th>
+                <th data-sort="diff" class="num" aria-sort="none">vs BiS<span class="sort-ind">⇅</span></th>
+                <th data-sort="time" class="num" aria-sort="none">Time<span class="sort-ind">⇅</span></th>
+              </tr>
+            </thead>
+            <tbody id="masterTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: WoW C-KEY CHARACTER SHEET -->
+    <section id="panel-sheet" class="hidden">
       <div class="paperdoll-shell">
         <div class="pd-topbar">
           <div class="spec-switch" role="group" aria-label="Select spec character sheet">
-            <button class="spec-btn active-bear" data-spec="bear">🐻 Feral Bear (Tank)</button>
-            <button class="spec-btn" data-spec="resto">🌿 Restoration (Healer)</button>
-            <button class="spec-btn" data-spec="cat">🐆 Feral Cat (Leather DPS)</button>
+            <button class="spec-btn active-bear" data-spec="bear" type="button">🐻 Feral Bear (Tank)</button>
+            <button class="spec-btn" data-spec="resto" type="button">🌿 Restoration (Healer)</button>
+            <button class="spec-btn" data-spec="cat" type="button">🐆 Feral Cat (Leather DPS)</button>
           </div>
           <div class="stop-meta">
             <span class="badge b-boe">💰 Amber = Best BoE Fallback</span>
@@ -398,20 +660,7 @@
       </div>
     </section>
 
-    <!-- TAB 2: LIVE 3-SPEC DUNGEON DENSITY RANKER -->
-    <section id="panel-density" class="hidden">
-      <div class="card" style="background:var(--wash)">
-        <div class="stop-header" style="margin-bottom:0">
-          <div>
-            <h3>🏆 Live Dungeon Drop Density Ranker (Bear + Resto + Cat DPS)</h3>
-            <div class="meter-sub">Auto-sorted by <strong>remaining unchecked drops per run</strong> across all 3 specs (+ Tarnished Undermine Reals). Check off drops as you win them and the best dungeon to run next updates live!</div>
-          </div>
-        </div>
-      </div>
-      <div id="densityContainer"></div>
-    </section>
-
-    <!-- TAB 3: BRAIN-TURNED-OFF ROUTE -->
+    <!-- TAB 3: ROUTE (STOPS 1-6) -->
     <section id="panel-route" class="hidden">
       <div id="stopsContainer"></div>
     </section>
@@ -446,7 +695,7 @@
           </div>
         </div>
         <div class="cut-list">
-          <div class="cut-item"><strong>SKIP Maraudon:</strong> Blackstone Ring (12.3) &lt; owned Ouroboros Ring (21.8). Mark of the Chosen (20.3) &lt; LBRS Heart of Wyrmthalak (23.3 — BiS for Bear AND Cat!).</div>
+          <div class="cut-item"><strong>SKIP Maraudon:</strong> Blackstone Ring (12.3) &lt; owned Ouroboros Ring (21.8). Mark of the Chosen (20.3) &lt; LBRS Heart of Wyrmthalak (23.3, BiS for Bear AND Cat).</div>
           <div class="cut-item"><strong>SKIP Sunken Temple:</strong> Forest's Embrace (70.5, 1.83h, zero Reals) vs AH Stormcloth Vest (63.8 = -0.7% kit) or Strat UD Robes of the Exalted (57.5).</div>
           <div class="cut-item"><strong>SKIP Scholomance:</strong> Hammer of Grace (136.3) + Penelope's Rose (34.1) = 170.5 vs Strat Live guaranteed 2H Argent Crusader = 169.5 (1.0 pt / 0.11% kit diff).</div>
           <div class="cut-item"><strong>SKIP BRD Princess's Surprise:</strong> Songstone of Ironforge (27.2) is worse than your owned Jereman's Bauble (28.4).</div>
@@ -456,11 +705,13 @@
   </main>
 
   <footer class="footer">
-    Synced with <a href="https://github.com/Vibe-coding-nvm-delete-repo/feral-tank-prebis-plan/issues/8" target="_blank" rel="noopener">GitHub Epic #8</a> · WoW Forever 1.60.1 · 122 Verified Wowhead Icons · Saved locally in your browser.
+    Synced with <a href="https://github.com/Vibe-coding-nvm-delete-repo/feral-tank-prebis-plan/issues/8" target="_blank" rel="noopener">GitHub Epic #8</a> · WoW Forever 1.60.1 · 14 Separated Sources · 83 Pre-BiS Items · Zero-Realloc Sub-ms Table · Saved locally in your browser.
   </footer>
 </div>
 
 <script>
+'use strict';
+
 const STORAGE_KEY = 'aoe_ceo_prebis_v3';
 const ICONS = {"812":{"icon":"inv_staff_29","q":4},"943":{"icon":"inv_staff_29","q":4},"1443":{"icon":"inv_jewelry_amulet_01","q":4},"2246":{"icon":"inv_jewelry_ring_05","q":4},"10020":{"icon":"inv_chest_cloth_08","q":2},"10153":{"icon":"inv_shoulder_24","q":2},"11819":{"icon":"inv_jewelry_talisman_06","q":3},"11821":{"icon":"inv_pants_09","q":3},"12551":{"icon":"inv_misc_cape_21","q":3},"12554":{"icon":"inv_gauntlets_32","q":3},"13060":{"icon":"inv_spear_08","q":3},"13091":{"icon":"inv_jewelry_talisman_08","q":3},"13102":{"icon":"inv_jewelry_ring_03","q":3},"13249":{"icon":"inv_staff_13","q":3},"13346":{"icon":"inv_chest_cloth_08","q":3},"13358":{"icon":"inv_shoulder_24","q":3},"13966":{"icon":"inv_jewelry_talisman_09","q":3},"14139":{"icon":"inv_shoulder_02","q":3},"14140":{"icon":"inv_misc_bandana_01","q":3},"14553":{"icon":"inv_belt_09","q":4},"15058":{"icon":"inv_shoulder_05","q":3},"15064":{"icon":"inv_chest_leather_04","q":3},"15065":{"icon":"inv_pants_wolf","q":3},"15786":{"icon":"inv_chest_leather_06","q":2},"15802":{"icon":"inv_boots_05","q":3},"15855":{"icon":"inv_jewelry_ring_26","q":3},"16058":{"icon":"inv_jewelry_ring_19","q":3},"18043":{"icon":"inv_boots_08","q":3},"18327":{"icon":"inv_belt_17","q":3},"18386":{"icon":"inv_pants_06","q":3},"18409":{"icon":"inv_gauntlets_17","q":3},"18507":{"icon":"inv_boots_05","q":3},"18510":{"icon":"inv_misc_cape_01","q":4},"18511":{"icon":"inv_misc_cape_20","q":4},"18531":{"icon":"inv_hammer_22","q":3},"18700":{"icon":"inv_bracer_07","q":3},"18716":{"icon":"inv_boots_08","q":3},"18723":{"icon":"inv_jewelry_necklace_01","q":3},"18736":{"icon":"inv_pants_12","q":3},"18744":{"icon":"inv_gauntlets_18","q":3},"19106":{"icon":"inv_spear_04","q":3},"22234":{"icon":"inv_shoulder_09","q":3},"22321":{"icon":"inv_misc_gem_bloodstone_01","q":3},"22334":{"icon":"inv_jewelry_ring_05","q":3},"23198":{"icon":"inv_relics_idolofferocity","q":3},"252466":{"icon":"inv_boots_cloth_20","q":3},"252485":{"icon":"inv_helmet_31","q":4},"252549":{"icon":"inv_gauntlets_21","q":3},"252551":{"icon":"inv_gauntlets_29","q":3},"252561":{"icon":"inv_helmet_32","q":4},"254125":{"icon":"inv_pants_06","q":2},"254131":{"icon":"inv_bracer_13","q":2},"260212":{"icon":"inv_helmet_50","q":3},"260216":{"icon":"inv_jewelry_ring_40","q":3},"272395":{"icon":"inv_belt_26","q":4},"272407":{"icon":"inv_jewelry_ring_60","q":3},"272413":{"icon":"inv_misc_cape_06","q":3},"272415":{"icon":"inv_misc_cape_16","q":3},"272428":{"icon":"talentspec_druid_feral_bear","q":3},"272429":{"icon":"inv_elemental_primal_life","q":3},"272438":{"icon":"inv_misc_blizzcon09_graphicscard","q":3},"272439":{"icon":"inv_misc_enggizmos_36","q":3},"275736":{"icon":"inv_misc_horn_03","q":3},"275738":{"icon":"inv_jewelry_ring_16","q":3},"275983":{"icon":"inv_jewelry_ring_11","q":4},"275984":{"icon":"inv_jewelry_ring_10","q":4},"276337":{"icon":"inv_jewelry_talisman_09","q":2},"276884":{"icon":"inv_bracer_07","q":3},"280070":{"icon":"inv_belt_26","q":3},"280074":{"icon":"inv_misc_foot_centaur","q":3},"286428":{"icon":"inv_jewelry_ring_33","q":3},"287040":{"icon":"inv_belt_09","q":3},"8300":{"icon":"inv_pants_06","q":2},"11626":{"icon":"inv_misc_cape_18","q":3},"11735":{"icon":"inv_helmet_46","q":3},"12553":{"icon":"inv_boots_02","q":3},"12583":{"icon":"inv_weapon_halberd_04","q":3},"12587":{"icon":"inv_helmet_46","q":3},"12963":{"icon":"inv_pants_06","q":3},"13089":{"icon":"inv_jewelry_amulet_07","q":3},"13116":{"icon":"inv_shoulder_18","q":3},"13120":{"icon":"inv_bracer_07","q":3},"13252":{"icon":"inv_belt_10","q":3},"13340":{"icon":"inv_misc_cape_20","q":3},"13944":{"icon":"inv_chest_chain_17","q":3},"13957":{"icon":"inv_gauntlets_09","q":3},"13965":{"icon":"inv_misc_armorkit_09","q":3},"15062":{"icon":"inv_pants_wolf","q":3},"15063":{"icon":"inv_gauntlets_26","q":3},"15411":{"icon":"inv_jewelry_talisman_07","q":3},"15418":{"icon":"inv_hammer_07","q":3},"15789":{"icon":"inv_misc_cape_16","q":2},"18368":{"icon":"inv_gauntlets_01","q":3},"18375":{"icon":"inv_bracer_07","q":3},"18381":{"icon":"inv_misc_eye_01","q":3},"18506":{"icon":"inv_boots_08","q":3},"19052":{"icon":"inv_boots_cloth_08","q":3},"19058":{"icon":"inv_shoulder_26","q":3},"19323":{"icon":"inv_hammer_13","q":4},"19325":{"icon":"inv_jewelry_ring_35","q":4},"22204":{"icon":"inv_bracer_10","q":3},"22241":{"icon":"inv_shoulder_07","q":3},"250619":{"icon":"inv_spear_05","q":3},"252474":{"icon":"inv_belt_43","q":3},"252483":{"icon":"inv_chest_leather_08","q":4},"252484":{"icon":"inv_chest_fur","q":4},"260205":{"icon":"inv_misc_stonetablet_10","q":2},"260211":{"icon":"inv_gauntlets_19","q":3},"270080":{"icon":"inv_bracer_09","q":2},"270124":{"icon":"inv_bracer_16","q":3},"272396":{"icon":"inv_belt_16","q":4},"272408":{"icon":"inv_jewelry_ring_01","q":3},"272414":{"icon":"inv_misc_cape_10","q":3},"272430":{"icon":"trade_archaeology_insect-in-amber","q":3},"274759":{"icon":"inv_misc_enggizmos_16","q":3},"275976":{"icon":"inv_jewelry_ring_25","q":4},"275981":{"icon":"inv_jewelry_ring_25","q":4},"277202":{"icon":"trade_archaeology_pendant-of-the-aqir","q":3},"279251":{"icon":"inv_misc_idol_04","q":4},"279253":{"icon":"inv_misc_bandana_03","q":4},"280078":{"icon":"inv_boots_08","q":3},"287020":{"icon":"inv_chest_leather_08","q":3},"18309":{"icon":"inv_gauntlets_20","q":3},"18525":{"icon":"inv_bracer_12","q":3},"11841":{"icon":"inv_pants_09","q":3},"18311":{"icon":"inv_staff_14","q":3},"11755":{"icon":"inv_misc_bandage_14","q":3},"18377":{"icon":"inv_gauntlets_21","q":3},"21836":{"icon":"inv_jewelry_ring_34","q":4},"18727":{"icon":"inv_helmet_51","q":3},"18389":{"icon":"inv_misc_cape_01","q":3}};
 
@@ -483,24 +734,29 @@ function whQuest(id, name) {
   return `<a href="https://www.wowhead.com/forever/quest=${id}" data-wowhead="quest=${id}&domain=forever" target="_blank" rel="noopener">${name}</a>`;
 }
 function fmtDiff(val) {
+  if (Math.abs(val) < 0.05) return `<span class="diff-badge diff-zero">0.0 BiS</span>`;
+  const sign = val > 0 ? '+' : '';
+  const cls = val >= 0 ? 'diff-zero' : (val >= -12 ? 'diff-small' : 'diff-big');
+  return `<span class="diff-badge ${cls}">${sign}${val.toFixed(1)}</span>`;
+}
+function fmtDiffLong(val) {
   if (Math.abs(val) < 0.05) return `<span class="diff-badge diff-zero">0.0 vs True BiS</span>`;
   const sign = val > 0 ? '+' : '';
   const cls = val >= 0 ? 'diff-zero' : (val >= -12 ? 'diff-small' : 'diff-big');
   return `<span class="diff-badge ${cls}">${sign}${val.toFixed(1)} vs True BiS</span>`;
 }
 
-// 16 RESTO SLOTS (with BOTH BoE Fallbacks AND Dungeon Drop Alts to AH!)
+// 16 RESTO SLOTS
 const RESTO_SLOTS = [
   { id: 'r_head', slot: 'Head', curName: 'None', curId: 0, curScore: 0.0, midId: 'q_deadliest', midName: 'Bad Hat', midItemId: 260212, midScore: 55.9, tgtName: 'Living Crown', tgtId: 252561, tgtScore: 96.6, bisScore: 96.6, where: 'AH BoE (LW 300)', boe: { id: 14140, name: 'Mooncloth Circlet', score: 62.2, note: 'Cheaper BoE' }, dropAlt: { id: 18727, name: 'Crimson Felt Hat', score: 48.4, where: 'Strat UD Barthilas' }, preDone: false },
   { id: 'r_neck', slot: 'Neck', curName: 'None', curId: 0, curScore: 0.0, tgtName: 'Animated Chain Necklace', tgtId: 18723, tgtScore: 39.7, bisScore: 39.7, where: 'Strat UD (Ramstein drop)', boe: { id: 1443, name: 'Jeweled Amulet of Cainwyn', score: 33.7 }, preDone: false },
   { id: 'r_shoulder', slot: 'Shoulder', curName: 'Mighty Spaulders', curId: 10153, curScore: 0.0, tgtName: 'Mooncloth Shoulders', tgtId: 14139, tgtScore: 45.4, bisScore: 45.4, where: 'AH BoE (Zero RNG)', dropAlt: { id: 22234, name: 'Mantle of Lost Hope', score: 43.3, where: 'BRD Lord Roccor' }, preDone: false },
-  { id: 'r_back', slot: 'Back', curName: 'None', curId: 0, curScore: 0.0, tgtName: 'Drape of Recovery', tgtId: 272413, tgtScore: 43.6, bisScore: 52.5, where: 'Pix Xizzix (Reals)', boe: { id: 18510, name: 'Hide of the Wild', score: 52.5, note: 'True BiS BoE' }, dropAlt: { id: 18389, name: 'Cloak of the Cosmos', score: 30.5, where: 'DM West Immol\'thar' }, preDone: false },
+  { id: 'r_back', slot: 'Back', curName: 'None', curId: 0, curScore: 0.0, tgtName: 'Drape of Recovery', tgtId: 272413, tgtScore: 43.6, bisScore: 52.5, where: 'Pix Xizzix (Reals)', boe: { id: 18510, name: 'Hide of the Wild', score: 52.5, note: 'True BiS BoE' }, dropAlt: { id: 18389, name: 'Cloak of the Cosmos', score: 30.5, where: "DM West Immol'thar" }, preDone: false },
   { id: 'r_chest', slot: 'Chest', curName: 'Fernpulse Jerkin', curId: 15786, curScore: 39.2, tgtName: 'Stormcloth Vest', tgtId: 10020, tgtScore: 63.8, bisScore: 70.5, where: 'AH BoE (Skips ST)', dropAlt: { id: 13346, name: 'Robes of the Exalted', score: 57.5, where: 'Strat UD Baron' }, preDone: false },
-  { id: 'r_wrist', slot: 'Wrist', curName: "Verek's Loyal Wraps", curId: 276884, curScore: 27.3, tgtName: "Verek's Loyal Wraps", tgtId: 276884, tgtScore: 27.3, bisScore: 32.5, where: 'Owned (84% BiS)', dropAlt: { id: 18525, name: 'Bracers of Prosperity', score: 32.5, where: 'DM North Gordok' }, preDone: true },
+  { id: 'r_wrist', slot: 'Wrist', curName: "Verek's Loyal Wraps", curId: 276884, curScore: 27.3, tgtName: "Verek's Loyal Wraps", tgtId: 276884, tgtScore: 27.3, bisScore: 32.5, where: 'Owned (84% BiS)', dropAlt: { id: 18525, name: 'Bracers of Prosperity', score: 32.5, where: 'DM North King Gordok' }, preDone: true },
   { id: 'r_hands', slot: 'Hands', curName: 'None', curId: 0, curScore: 0.0, tgtName: 'Hands of the Exalted Herald', tgtId: 12554, tgtScore: 45.2, bisScore: 45.2, where: 'BRD Princess (drop)', boe: { id: 18409, name: 'Mooncloth Gloves', score: 45.1 }, dropAlt: { id: 18309, name: 'Gloves of Restoration', score: 42.1, where: 'DM East Alzzin' }, preDone: false },
   { id: 'r_waist', slot: 'Waist', curName: 'None', curId: 0, curScore: 0.0, tgtName: 'Whipvine Cord', tgtId: 18327, tgtScore: 49.3, bisScore: 64.7, where: 'DM East Alzzin (drop)', boe: { id: 14553, name: 'Sash of Mercy', score: 64.7, note: 'True BiS BoE!' }, preDone: false },
-
-  { id: 'r_legs', slot: 'Legs', curName: 'None', curId: 0, curScore: 0.0, tgtName: "Padre's Trousers", tgtId: 18386, tgtScore: 66.0, bisScore: 66.0, where: 'DM West Illyanna (drop)', boe: { id: 254125, name: 'Earthenweave Leggings', score: 46.6 }, dropAlt: { id: 11841, name: "Senior Designer's Pantaloons", score: 51.5, where: 'BRD Fineous' }, preDone: false },
+  { id: 'r_legs', slot: 'Legs', curName: 'None', curId: 0, curScore: 0.0, tgtName: "Padre's Trousers", tgtId: 18386, tgtScore: 66.0, bisScore: 66.0, where: 'DM West Illyanna (drop)', boe: { id: 254125, name: 'Earthenweave Leggings', score: 46.6 }, dropAlt: { id: 11841, name: "Senior Designer's Pantaloons", score: 51.5, where: 'BRD Fineous Darkvire' }, preDone: false },
   { id: 'r_feet', slot: 'Feet', curName: 'None', curId: 0, curScore: 0.0, tgtName: 'Boots of the Full Moon', tgtId: 18507, tgtScore: 40.1, bisScore: 53.1, where: 'DM North Kromcrush (drop)', boe: { id: 15802, name: 'Mooncloth Boots', score: 38.7 }, preDone: false },
   { id: 'r_ring1', slot: 'Finger 1', curName: "Jereman's Bauble", curId: 275738, curScore: 28.4, tgtName: "Fordring's Seal", tgtId: 16058, tgtScore: 44.3, bisScore: 44.3, where: 'EPL Quest: In Dreams (100%)', preDone: false },
   { id: 'r_ring2', slot: 'Finger 2', curName: 'Band of Bossman', curId: 286428, curScore: 26.6, tgtName: 'Blessed Band of Light', tgtId: 272407, tgtScore: 38.0, bisScore: 40.8, where: 'Pix Xizzix (Reals)', boe: { id: 21836, name: "Ritssyn's Ring of Chaos", score: 37.9 }, dropAlt: { id: 22334, name: 'Band of Mending', score: 40.8, where: 'Strat Live Dathrohan' }, preDone: false },
@@ -518,9 +774,8 @@ const BEAR_SLOTS = [
   { id: 'b_back', slot: 'Back', curName: 'Stoneshield Cloak', curId: 12551, curScore: 23.3, tgtName: 'Stalwart Cloak', tgtId: 272415, tgtScore: 27.1, bisScore: 28.3, where: 'Pix Xizzix (Reals)', boe: { id: 18511, name: 'Shifting Cloak', score: 28.3, note: 'True BiS BoE' }, preDone: false },
   { id: 'b_chest', slot: 'Chest', curName: 'Warbear Harness', curId: 15064, curScore: 49.0, tgtName: 'Warbear Harness', tgtId: 15064, tgtScore: 49.0, bisScore: 49.0, where: 'Owned (100% Easy BiS)', preDone: true },
   { id: 'b_wrist', slot: 'Wrist', curName: 'Malefic Bracers', curId: 18700, curScore: 23.7, tgtName: 'Malefic Bracers', tgtId: 18700, tgtScore: 23.7, bisScore: 23.7, where: 'Owned (99% BiS)', preDone: true },
-  { id: 'b_hands', slot: 'Hands', curName: 'Plaguebat Fur Gloves', curId: 18744, curScore: 31.2, tgtName: 'Plaguebat Fur Gloves', tgtId: 18744, tgtScore: 31.2, bisScore: 35.5, where: 'Owned (88% BiS)', boe: { id: 252549, name: "Warden's Leather Gauntlets", score: 34.3 }, dropAlt: { id: 18377, name: 'Quickdraw Gloves', score: 35.5, where: 'DM West Immol\'thar' }, preDone: true },
+  { id: 'b_hands', slot: 'Hands', curName: 'Plaguebat Fur Gloves', curId: 18744, curScore: 31.2, tgtName: 'Plaguebat Fur Gloves', tgtId: 18744, tgtScore: 31.2, bisScore: 35.5, where: 'Owned (88% BiS)', boe: { id: 252549, name: "Warden's Leather Gauntlets", score: 34.3 }, dropAlt: { id: 18377, name: 'Quickdraw Gloves', score: 35.5, where: "DM West Immol'thar" }, preDone: true },
   { id: 'b_waist', slot: 'Waist', curName: 'Veilpiercer Girdle', curId: 280070, curScore: 31.3, tgtName: "Assassin's Waistguard", tgtId: 272395, tgtScore: 38.7, bisScore: 39.3, where: 'Pix Xizzix (Reals)', boe: { id: 287040, name: 'Dinosaur Hide Belt', score: 39.3, note: 'True BiS BoE' }, dropAlt: { id: 13252, name: 'Cloudrunner Girdle', score: 33.8, where: 'LBRS Zigris' }, preDone: false },
-
   { id: 'b_legs', slot: 'Legs', curName: 'Warbear Woolies', curId: 15065, curScore: 42.5, tgtName: 'Warstrife Leggings', tgtId: 11821, tgtScore: 51.2, bisScore: 51.2, where: 'BRD Angerforge (drop)', boe: { id: 18736, name: 'Plaguehound Leggings', score: 42.6, note: 'Keep Woolies (42.5)' }, dropAlt: { id: 12963, name: 'Blademaster Leggings', score: 49.0, where: 'UBRS The Beast' }, preDone: false },
   { id: 'b_feet', slot: 'Feet', curName: 'Coal Miner Boots', curId: 18043, curScore: 31.0, tgtName: 'Ash Covered Boots', tgtId: 18716, tgtScore: 39.3, bisScore: 39.3, where: 'Strat Live Galford (drop)', boe: { id: 252466, name: "Warden's Leather Shoes", score: 28.3, note: 'Keep Coal Miner (31.0)' }, preDone: false },
   { id: 'b_ring1', slot: 'Finger 1', curName: 'Ouroboros Ring', curId: 260216, curScore: 21.8, tgtName: 'Ouroboros Ring', tgtId: 260216, tgtScore: 21.8, bisScore: 21.8, where: 'Owned (Azshara)', preDone: true },
@@ -531,17 +786,16 @@ const BEAR_SLOTS = [
   { id: 'b_idol', slot: 'Idol', curName: 'Empty', curId: 0, curScore: 0.0, tgtName: 'Enraged Idol', tgtId: 272428, tgtScore: 0.7, bisScore: 0.7, where: 'Pix Xizzix (Reals, 0 RNG)', dropAlt: { id: 23198, name: 'Idol of Brutality', score: 0.7, where: 'Strat UD Barthilas' }, preDone: false },
 ];
 
-// 16 FERAL CAT (LEATHER DPS) SLOTS — pulled from WoW Forever 1.60.1 ScoringWeights.DRUID.feral
+// 16 FERAL CAT (LEATHER DPS) SLOTS
 const CAT_SLOTS = [
   { id: 'c_head', slot: 'Head', curName: 'Warbear Helm', curId: 252485, curScore: 31.5, tgtName: 'Eye of Rend', tgtId: 12587, tgtScore: 34.5, bisScore: 43.5, where: 'UBRS Rend (drop)', boe: { id: 252485, name: 'Warbear Helm (Owned!)', score: 31.5 }, preDone: false },
-  { id: 'c_neck', slot: 'Neck', curName: "Horn of Ve'han", curId: 275736, curScore: 9.8, tgtName: 'Evil Eye Pendant', tgtId: 18381, tgtScore: 15.1, bisScore: 21.0, where: 'DM West Immol\'thar (drop)', boe: { id: 13089, name: "Skibi's Pendant", score: 16.5 }, preDone: false },
-  { id: 'c_shoulder', slot: 'Shoulder', curName: 'None', curId: 0, curScore: 0.0, tgtName: "Dark Warder's Pauldrons", tgtId: 22241, tgtScore: 26.3, bisScore: 26.3, where: 'BRD (drop)', boe: { id: 13116, name: 'Spaulders of the Unseen', score: 23.7 }, dropAlt: { id: 13358, name: 'Wyrmtongue Shoulders', score: 25.0, where: 'Strat Live Balnazzar' }, preDone: false },
-  { id: 'c_back', slot: 'Back', curName: 'Deep River Cloak', curId: 15789, curScore: 12.1, tgtName: 'Cape of the Black Baron', tgtId: 13340, tgtScore: 22.3, bisScore: 22.3, where: 'Strat UD Baron (drop)', boe: { id: 18511, name: 'Shifting Cloak', score: 19.4 }, dropAlt: { id: 11626, name: 'Blackveil Cape', score: 18.5, where: 'BRD' }, preDone: false },
+  { id: 'c_neck', slot: 'Neck', curName: "Horn of Ve'han", curId: 275736, curScore: 9.8, tgtName: 'Evil Eye Pendant', tgtId: 18381, tgtScore: 15.1, bisScore: 21.0, where: "DM West Immol'thar (drop)", boe: { id: 13089, name: "Skibi's Pendant", score: 16.5 }, preDone: false },
+  { id: 'c_shoulder', slot: 'Shoulder', curName: 'None', curId: 0, curScore: 0.0, tgtName: "Dark Warder's Pauldrons", tgtId: 22241, tgtScore: 26.3, bisScore: 26.3, where: 'BRD Warder Stilgiss (drop)', boe: { id: 13116, name: 'Spaulders of the Unseen', score: 23.7 }, dropAlt: { id: 13358, name: 'Wyrmtongue Shoulders', score: 25.0, where: 'Strat Live Balnazzar' }, preDone: false },
+  { id: 'c_back', slot: 'Back', curName: 'Deep River Cloak', curId: 15789, curScore: 12.1, tgtName: 'Cape of the Black Baron', tgtId: 13340, tgtScore: 22.3, bisScore: 22.3, where: 'Strat UD Baron (drop)', boe: { id: 18511, name: 'Shifting Cloak', score: 19.4 }, dropAlt: { id: 11626, name: 'Blackveil Cape', score: 18.5, where: 'BRD High Interrogator Gerstahn' }, preDone: false },
   { id: 'c_chest', slot: 'Chest', curName: 'Warbear Harness', curId: 15064, curScore: 29.9, tgtName: 'Dawn Armor', tgtId: 252483, tgtScore: 56.5, bisScore: 56.5, where: 'DM North Ogre-Mage (drop)', boe: { id: 15064, name: 'Warbear Harness (Owned!)', score: 29.9 }, preDone: false },
-  { id: 'c_wrist', slot: 'Wrist', curName: 'Arathi Armbands', curId: 270080, curScore: 10.2, tgtName: 'Bracers of the Eclipse', tgtId: 18375, tgtScore: 19.9, bisScore: 19.9, where: 'DM West Tortheldrin (drop)', boe: { id: 13120, name: 'Deepfury Bracers', score: 18.7 }, dropAlt: { id: 22204, name: 'Wristguards of Renown', score: 17.9, where: 'BRD' }, preDone: false },
+  { id: 'c_wrist', slot: 'Wrist', curName: 'Arathi Armbands', curId: 270080, curScore: 10.2, tgtName: 'Bracers of the Eclipse', tgtId: 18375, tgtScore: 19.9, bisScore: 19.9, where: 'DM West Tortheldrin (drop)', boe: { id: 13120, name: 'Deepfury Bracers', score: 18.7 }, dropAlt: { id: 22204, name: 'Wristguards of Renown', score: 17.9, where: 'BRD Emperor Thaurissan' }, preDone: false },
   { id: 'c_hands', slot: 'Hands', curName: 'None', curId: 0, curScore: 0.0, tgtName: 'Devilsaur Gauntlets', tgtId: 15063, tgtScore: 23.4, bisScore: 24.3, where: 'AH BoE (LW)', dropAlt: { id: 18368, name: "Gordok's Gloves", score: 23.0, where: 'DM North Tribute' }, preDone: false },
   { id: 'b_waist', slot: 'Waist', curName: 'Veilpiercer Girdle', curId: 280070, curScore: 10.4, tgtName: "Assassin's Waistguard", tgtId: 272395, tgtScore: 35.9, bisScore: 35.9, where: 'Pix Xizzix (Shared Bear+Cat!)', dropAlt: { id: 13252, name: 'Cloudrunner Girdle', score: 24.4, where: 'LBRS Zigris' }, preDone: false },
-
   { id: 'c_legs', slot: 'Legs', curName: 'None', curId: 0, curScore: 0.0, tgtName: 'Plaguehound Leggings', tgtId: 18736, tgtScore: 38.5, bisScore: 38.5, where: 'AH BoE (Zero RNG)', boe: { id: 15062, name: 'Devilsaur Leggings', score: 30.3 }, dropAlt: { id: 12963, name: 'Blademaster Leggings', score: 30.1, where: 'UBRS The Beast' }, preDone: false },
   { id: 'c_feet', slot: 'Feet', curName: 'None', curId: 0, curScore: 0.0, tgtName: 'Swiftwalker Boots', tgtId: 12553, tgtScore: 26.1, bisScore: 26.1, where: 'BRD Princess (drop)', boe: { id: 18506, name: 'Mongoose Boots', score: 24.8 }, preDone: false },
   { id: 'c_ring1', slot: 'Finger 1', curName: 'Ouroboros Ring', curId: 260216, curScore: 7.1, tgtName: "Cutthroat's Signet", tgtId: 272408, tgtScore: 21.5, bisScore: 24.5, where: 'Pix Xizzix (Reals)', boe: { id: 2246, name: "Myrmidon's Signet", score: 17.5 }, preDone: false },
@@ -549,131 +803,196 @@ const CAT_SLOTS = [
   { id: 'b_trink2', slot: 'Trinket 1', curName: 'Scalding Flamehoof', curId: 280074, curScore: 7.4, tgtName: 'Heart of Wyrmthalak', tgtId: 22321, tgtScore: 23.3, bisScore: 23.3, where: 'LBRS Wyrmthalak (Shared Bear+Cat!)', preDone: false },
   { id: 'c_trink2', slot: 'Trinket 2', curName: 'None', curId: 0, curScore: 0.0, tgtName: "Blackhand's Breadth", tgtId: 13965, tgtScore: 11.9, bisScore: 13.5, where: 'UBRS Quest (alt to Mark of Tyranny)', noBoe: 'Note: Pick Mark of Tyranny for Bear; use Flamehoof/Everlook for Cat', preDone: false },
   { id: 'c_weapon', slot: 'Weapon 2H', curName: 'The Needler (1H)', curId: 13060, curScore: 263.9, midId: 'q_av', midName: 'Ice Barbed Spear', midItemId: 19106, midScore: 294.6, tgtName: 'Blackhand Doomsaw', tgtId: 12583, tgtScore: 337.8, bisScore: 337.8, where: 'UBRS Rend (drop)', noBoe: '0-RNG backup: 1 AV Win Ice Barbed Spear (294.6)', preDone: false },
-  { id: 'b_idol', slot: 'Idol', curName: 'Empty', curId: 0, curScore: 0.0, tgtName: 'Enraged Idol', tgtId: 272428, tgtScore: 0.7, bisScore: 0.7, where: 'Pix Xizzix (Shared Bear+Cat!)', preDone: false },
+  { id: 'b_idol', slot: 'Idol', curName: 'Empty', curId: 0, curScore: 0.0, tgtName: 'Enraged Idol', tgtId: 272428, tgtScore: 0.7, bisScore: 0.7, where: 'Pix Xizzix (Shared Bear+Cat!)', dropAlt: { id: 23198, name: 'Idol of Brutality', score: 0.7, where: 'Strat UD Barthilas' }, preDone: false },
 ];
 
-// LIVE 3-SPEC DUNGEON DENSITY MAP (Resto + Bear + Cat DPS drops per dungeon!)
-const DUNGEONS = [
-  {
-    name: 'Dire Maul (North Tribute + East + West)',
-    runTime: '~25–40 min / wing',
-    reals: '+ Tarnished Undermine Reals',
-    drops: [
-      { id: 'b_weapon', itemId: 18531, name: 'Unyielding Maul', specs: ['bear'], boss: 'North Tribute Chest', pts: '+39.8 Bear (240 Armor)' },
-      { id: 'r_feet', itemId: 18507, name: 'Boots of the Full Moon', specs: ['resto'], boss: 'North Kromcrush', pts: '+40.1 Resto' },
-      { id: 'c_chest', itemId: 252483, name: 'Dawn Armor', specs: ['cat'], boss: 'North Gordok Ogre-Mage', pts: '+26.6 Cat (#1 BiS)' },
-      { id: 'c_hands', itemId: 18368, name: "Gordok's Gloves", specs: ['cat'], boss: 'North Tribute Chest', pts: '+23.0 Cat (alt to Devilsaur)' },
-      { id: 'r_waist', itemId: 18327, name: 'Whipvine Cord', specs: ['resto'], boss: 'East Alzzin', pts: '+49.3 Resto' },
-      { id: 'r_hands', itemId: 18309, name: 'Gloves of Restoration', specs: ['resto'], boss: 'East Alzzin', pts: '+42.1 Resto (alt to BRD)' },
-      { id: 'r_legs', itemId: 18386, name: "Padre's Trousers", specs: ['resto'], boss: 'West Illyanna', pts: '+66.0 Resto (#1 BiS)' },
-      { id: 'c_wrist', itemId: 18375, name: 'Bracers of the Eclipse', specs: ['cat'], boss: 'West Tortheldrin', pts: '+9.7 Cat (#1 BiS)' },
-      { id: 'c_neck', itemId: 18381, name: 'Evil Eye Pendant', specs: ['cat'], boss: 'West Immol\'thar', pts: '+5.3 Cat' },
-    ]
-  },
-  {
-    name: 'Stratholme (Live + Undead)',
-    runTime: '~45–60 min / side',
-    reals: '+ Tarnished Undermine Reals',
-    drops: [
-      { id: 'r_weapon', itemId: 13249, name: 'Argent Crusader (Quest)', specs: ['resto'], boss: 'Live: The Argent Hold (100%)', pts: '+169.5 Resto (Skips Scholo!)' },
-      { id: 'b_feet', itemId: 18716, name: 'Ash Covered Boots', specs: ['bear'], boss: 'Live: Archivist Galford', pts: '+8.3 Bear (#1 BiS)' },
-      { id: 'r_ring2', itemId: 22334, name: 'Band of Mending', specs: ['resto'], boss: 'Live: Dathrohan', pts: '+14.2 Resto (#1 BiS)' },
-      { id: 'b_shoulder', itemId: 13358, name: 'Wyrmtongue Shoulders', specs: ['bear', 'cat'], boss: 'Live: Balnazzar', pts: 'Alt to AH (+33 Bear / +25 Cat)' },
-      { id: 'r_neck', itemId: 18723, name: 'Animated Chain Necklace', specs: ['resto'], boss: 'UD: Ramstein', pts: '+39.7 Resto (#1 BiS)' },
-      { id: 'r_chest', itemId: 13346, name: 'Robes of the Exalted', specs: ['resto'], boss: 'UD: Baron Rivendare', pts: '+18.3 Resto (alt to AH)' },
-      { id: 'c_back', itemId: 13340, name: 'Cape of the Black Baron', specs: ['cat'], boss: 'UD: Baron Rivendare', pts: '+10.2 Cat (#1 BiS)' },
-      { id: 'b_idol', itemId: 23198, name: 'Idol of Brutality', specs: ['bear', 'cat'], boss: 'UD: Barthilas', pts: 'Relic (alt to Pix Xizzix)' },
-    ]
-  },
-  {
-    name: 'Blackrock Depths (Angerforge / Princess / Roccor)',
-    runTime: '~35–50 min targeted',
-    reals: '+ Tarnished Undermine Reals',
-    drops: [
-      { id: 'r_hands', itemId: 12554, name: 'Hands of the Exalted Herald', specs: ['resto'], boss: 'Princess Moira', pts: '+45.2 Resto (#1 BiS)' },
-      { id: 'b_legs', itemId: 11821, name: 'Warstrife Leggings', specs: ['bear'], boss: 'General Angerforge', pts: '+8.7 Bear (#1 BiS)' },
-      { id: 'r_shoulder', itemId: 22234, name: 'Mantle of Lost Hope', specs: ['resto'], boss: 'Lord Roccor', pts: '+43.3 Resto (alt to AH)' },
-      { id: 'c_shoulder', itemId: 22241, name: "Dark Warder's Pauldrons", specs: ['cat'], boss: 'BRD Boss', pts: '+26.3 Cat (#1 BiS)' },
-      { id: 'c_feet', itemId: 12553, name: 'Swiftwalker Boots', specs: ['cat'], boss: 'Princess Moira', pts: '+26.1 Cat (#1 BiS)' },
-      { id: 'c_back', itemId: 11626, name: 'Blackveil Cape', specs: ['cat'], boss: 'BRD Boss', pts: '+6.4 Cat (alt to Strat)' },
-    ]
-  },
-  {
-    name: 'Blackrock Spire (UBRS + LBRS)',
-    runTime: '~45–60 min / wing',
-    reals: '+ Tarnished Undermine Reals',
-    drops: [
-      { id: 'b_trink1', itemId: 13966, name: 'Mark of Tyranny (Quest)', specs: ['bear'], boss: 'UBRS: Drakkisath (100%)', pts: '+19.6 Bear (#1 BiS)' },
-      { id: 'b_trink2', itemId: 22321, name: 'Heart of Wyrmthalak', specs: ['bear', 'cat'], boss: 'LBRS: Wyrmthalak', pts: '+19.9 Bear / +15.9 Cat (#1 BiS!)' },
-      { id: 'c_weapon', itemId: 12583, name: 'Blackhand Doomsaw', specs: ['cat', 'bear'], boss: 'UBRS: Rend', pts: '+73.9 Cat & Bear Threat (#1 BiS!)' },
-      { id: 'c_head', itemId: 12587, name: 'Eye of Rend', specs: ['cat'], boss: 'UBRS: Rend', pts: '+3.0 Cat' },
-      { id: 'b_legs', itemId: 12963, name: 'Blademaster Leggings', specs: ['bear', 'cat'], boss: 'UBRS: The Beast', pts: 'Alt to BRD (+6.5 Bear / +30 Cat)' },
-    ]
-  }
+// 14 BROKEN-DOWN SOURCES (EVERY DUNGEON WING + ALL NON-DUNGEON SOURCES SEPARATED)
+const SOURCES_DEF = [
+  { id: 0, name: 'Dire Maul North', cat: 'Dungeon Wing', mins: 30, timeLabel: '~30m', rng: '+Reals' },
+  { id: 1, name: 'Dire Maul East', cat: 'Dungeon Wing', mins: 30, timeLabel: '~30m', rng: '+Reals' },
+  { id: 2, name: 'Dire Maul West', cat: 'Dungeon Wing', mins: 35, timeLabel: '~35m', rng: '+Reals' },
+  { id: 3, name: 'Stratholme Live', cat: 'Dungeon Wing', mins: 50, timeLabel: '~50m', rng: '+Reals / Quest' },
+  { id: 4, name: 'Stratholme Undead', cat: 'Dungeon Wing', mins: 50, timeLabel: '~50m', rng: '+Reals' },
+  { id: 5, name: 'UBRS', cat: 'Dungeon Wing', mins: 50, timeLabel: '~50m', rng: '+Reals / Quest' },
+  { id: 6, name: 'LBRS', cat: 'Dungeon Wing', mins: 50, timeLabel: '~50m', rng: '+Reals' },
+  { id: 7, name: 'Blackrock Depths', cat: 'Dungeon Wing', mins: 45, timeLabel: '~45m', rng: '+Reals' },
+  { id: 8, name: 'Pix Xizzix (Reals)', cat: 'Vendor (Reals)', mins: 5, timeLabel: '~5m', rng: '0 RNG' },
+  { id: 9, name: 'Auction House / BoE', cat: 'AH / BoE', mins: 5, timeLabel: '~5m', rng: '0 RNG (Gold)' },
+  { id: 10, name: 'Eastern Plaguelands', cat: 'Zone Quest', mins: 90, timeLabel: '~90m', rng: '100% Quest' },
+  { id: 11, name: 'Azshara', cat: 'Zone Quest', mins: 15, timeLabel: '~15m', rng: '100% Quest' },
+  { id: 12, name: 'Alterac Valley', cat: 'PvP Quest', mins: 45, timeLabel: '~45m', rng: '100% (1 Win)' },
+  { id: 13, name: 'Owned / Equipped', cat: 'Owned', mins: 0, timeLabel: '0m', rng: 'Already Owned' },
 ];
+const SOURCE_BY_NAME = Object.fromEntries(SOURCES_DEF.map(s => [s.name, s]));
+
+// VERIFIED PRIMARY-SOURCE MAP FOR ALL 83 UNIQUE PRE-BIS ITEMS
+const ITEM_SOURCE_MAP = {
+  // Dire Maul North (5)
+  18531: { source: 'Dire Maul North', type: 'Dungeon Drop', boss: 'Gordok Tribute Chest' },
+  18507: { source: 'Dire Maul North', type: 'Dungeon Drop', boss: 'Captain Kromcrush' },
+  252483: { source: 'Dire Maul North', type: 'Dungeon Drop', boss: 'Gordok Ogre-Mage' },
+  18368: { source: 'Dire Maul North', type: 'Dungeon Drop', boss: 'Gordok Tribute Chest' },
+  18525: { source: 'Dire Maul North', type: 'Dungeon Drop', boss: 'King Gordok' },
+  // Dire Maul East (3)
+  18327: { source: 'Dire Maul East', type: 'Dungeon Drop', boss: 'Alzzin the Wildshaper' },
+  18309: { source: 'Dire Maul East', type: 'Dungeon Drop', boss: 'Alzzin the Wildshaper' },
+  18311: { source: 'Dire Maul East', type: 'Dungeon Drop', boss: 'Lethtendris' },
+  // Dire Maul West (5)
+  18386: { source: 'Dire Maul West', type: 'Dungeon Drop', boss: 'Illyanna Ravenoak' },
+  18375: { source: 'Dire Maul West', type: 'Dungeon Drop', boss: 'Prince Tortheldrin' },
+  18381: { source: 'Dire Maul West', type: 'Dungeon Drop', boss: "Immol'thar" },
+  18377: { source: 'Dire Maul West', type: 'Dungeon Drop', boss: "Immol'thar" },
+  18389: { source: 'Dire Maul West', type: 'Dungeon Drop', boss: "Immol'thar" },
+  // Stratholme Live (4)
+  13249: { source: 'Stratholme Live', type: 'Dungeon Quest', boss: 'Quest: The Argent Hold (100%)' },
+  18716: { source: 'Stratholme Live', type: 'Dungeon Drop', boss: 'Archivist Galford' },
+  22334: { source: 'Stratholme Live', type: 'Dungeon Drop', boss: 'Grand Crusader Dathrohan' },
+  13358: { source: 'Stratholme Live', type: 'Dungeon Drop', boss: 'Balnazzar' },
+  // Stratholme Undead (5)
+  18723: { source: 'Stratholme Undead', type: 'Dungeon Drop', boss: 'Ramstein the Gorger' },
+  13340: { source: 'Stratholme Undead', type: 'Dungeon Drop', boss: 'Baron Rivendare' },
+  13346: { source: 'Stratholme Undead', type: 'Dungeon Drop', boss: 'Baron Rivendare' },
+  18727: { source: 'Stratholme Undead', type: 'Dungeon Drop', boss: 'Magistrate Barthilas' },
+  23198: { source: 'Stratholme Undead', type: 'Dungeon Drop', boss: 'Magistrate Barthilas' },
+  // UBRS (5)
+  13966: { source: 'UBRS', type: 'Dungeon Quest', boss: "Quest: Drakkisath's Demise (100%)" },
+  13965: { source: 'UBRS', type: 'Dungeon Quest', boss: "Quest: Drakkisath's Demise (alt to Tyranny)" },
+  12583: { source: 'UBRS', type: 'Dungeon Drop', boss: 'Warchief Rend Blackhand' },
+  12587: { source: 'UBRS', type: 'Dungeon Drop', boss: 'Warchief Rend Blackhand' },
+  12963: { source: 'UBRS', type: 'Dungeon Drop', boss: 'The Beast' },
+  // LBRS (2)
+  22321: { source: 'LBRS', type: 'Dungeon Drop', boss: 'Overlord Wyrmthalak' },
+  13252: { source: 'LBRS', type: 'Dungeon Drop', boss: 'Quartermaster Zigris' },
+  // Blackrock Depths (9)
+  12554: { source: 'Blackrock Depths', type: 'Dungeon Drop', boss: 'Princess Moira Bronzebeard' },
+  12553: { source: 'Blackrock Depths', type: 'Dungeon Drop', boss: 'Princess Moira Bronzebeard' },
+  11821: { source: 'Blackrock Depths', type: 'Dungeon Drop', boss: 'General Angerforge' },
+  22241: { source: 'Blackrock Depths', type: 'Dungeon Drop', boss: 'Warder Stilgiss' },
+  22234: { source: 'Blackrock Depths', type: 'Dungeon Drop', boss: 'Lord Roccor' },
+  11841: { source: 'Blackrock Depths', type: 'Dungeon Drop', boss: 'Fineous Darkvire' },
+  11755: { source: 'Blackrock Depths', type: 'Dungeon Drop', boss: 'Verek' },
+  11626: { source: 'Blackrock Depths', type: 'Dungeon Drop', boss: 'High Interrogator Gerstahn' },
+  22204: { source: 'Blackrock Depths', type: 'Dungeon Drop', boss: 'Emperor Dagran Thaurissan' },
+  // Pix Xizzix (Reals Vendor) (9)
+  272439: { source: 'Pix Xizzix (Reals)', type: 'Vendor (Reals)', boss: 'Booty Bay Vendor (0 RNG)' },
+  272438: { source: 'Pix Xizzix (Reals)', type: 'Vendor (Reals)', boss: 'Booty Bay Vendor (0 RNG)' },
+  272413: { source: 'Pix Xizzix (Reals)', type: 'Vendor (Reals)', boss: 'Booty Bay Vendor (0 RNG)' },
+  272407: { source: 'Pix Xizzix (Reals)', type: 'Vendor (Reals)', boss: 'Booty Bay Vendor (0 RNG)' },
+  272429: { source: 'Pix Xizzix (Reals)', type: 'Vendor (Reals)', boss: 'Booty Bay Vendor (0 RNG)' },
+  272395: { source: 'Pix Xizzix (Reals)', type: 'Vendor (Reals)', boss: 'Booty Bay Vendor (Shared Bear+Cat)' },
+  272428: { source: 'Pix Xizzix (Reals)', type: 'Vendor (Reals)', boss: 'Booty Bay Vendor (Shared Bear+Cat)' },
+  272415: { source: 'Pix Xizzix (Reals)', type: 'Vendor (Reals)', boss: 'Booty Bay Vendor (0 RNG)' },
+  272408: { source: 'Pix Xizzix (Reals)', type: 'Vendor (Reals)', boss: 'Booty Bay Vendor (0 RNG)' },
+  // Auction House / BoE (25)
+  252561: { source: 'Auction House / BoE', type: 'AH / BoE', boss: 'Leatherworking 300 / AH' },
+  14139: { source: 'Auction House / BoE', type: 'AH / BoE', boss: 'Tailoring Crafted / AH' },
+  10020: { source: 'Auction House / BoE', type: 'AH / BoE', boss: 'Tailoring Crafted / AH (Skips ST)' },
+  15058: { source: 'Auction House / BoE', type: 'AH / BoE', boss: 'Leatherworking Crafted / AH' },
+  15063: { source: 'Auction House / BoE', type: 'AH / BoE', boss: 'Leatherworking Crafted / AH' },
+  18736: { source: 'Auction House / BoE', type: 'AH / BoE', boss: 'World / Dungeon BoE on AH' },
+  2246: { source: 'Auction House / BoE', type: 'AH / BoE', boss: 'World Epic BoE on AH' },
+  812: { source: 'Auction House / BoE', type: 'AH / BoE', boss: 'World Epic BoE on AH (True BiS!)' },
+  1443: { source: 'Auction House / BoE', type: 'AH / BoE', boss: 'World Epic BoE on AH' },
+  13089: { source: 'Auction House / BoE', type: 'AH / BoE', boss: 'World Rare BoE on AH' },
+  13116: { source: 'Auction House / BoE', type: 'AH / BoE', boss: 'World Rare BoE on AH' },
+  13120: { source: 'Auction House / BoE', type: 'AH / BoE', boss: 'World Rare BoE on AH' },
+  14140: { source: 'Auction House / BoE', type: 'AH / BoE', boss: 'Tailoring Crafted / AH (Cheaper)' },
+  14553: { source: 'Auction House / BoE', type: 'AH / BoE', boss: 'World Epic BoE on AH (True BiS!)' },
+  15062: { source: 'Auction House / BoE', type: 'AH / BoE', boss: 'Leatherworking Crafted / AH' },
+  15802: { source: 'Auction House / BoE', type: 'AH / BoE', boss: 'Tailoring Crafted / AH' },
+  18409: { source: 'Auction House / BoE', type: 'AH / BoE', boss: 'Tailoring Crafted / AH' },
+  18506: { source: 'Auction House / BoE', type: 'AH / BoE', boss: 'Leatherworking Crafted / AH' },
+  18510: { source: 'Auction House / BoE', type: 'AH / BoE', boss: 'Leatherworking 300 / AH (True BiS!)' },
+  18511: { source: 'Auction House / BoE', type: 'AH / BoE', boss: 'Leatherworking 300 / AH (True BiS Bear)' },
+  21836: { source: 'Auction House / BoE', type: 'AH / BoE', boss: 'Epic BoE on AH' },
+  252466: { source: 'Auction House / BoE', type: 'AH / BoE', boss: 'Leatherworking Crafted / AH' },
+  252549: { source: 'Auction House / BoE', type: 'AH / BoE', boss: 'Leatherworking Crafted / AH' },
+  254125: { source: 'Auction House / BoE', type: 'AH / BoE', boss: 'BoE Crafted / AH' },
+  287040: { source: 'Auction House / BoE', type: 'AH / BoE', boss: 'BoE on AH (True BiS Bear!)' },
+  // Eastern Plaguelands Quests (2)
+  16058: { source: 'Eastern Plaguelands', type: 'Zone Quest', boss: 'Quest: In Dreams (100%)' },
+  15855: { source: 'Eastern Plaguelands', type: 'Zone Quest', boss: 'Quest: Hidden Treasures (100%)' },
+  // Azshara Quest (1)
+  260212: { source: 'Azshara', type: 'Zone Quest', boss: 'Quest: Deadliest Catch (100%)' },
+  // Alterac Valley PvP Quest (1)
+  19106: { source: 'Alterac Valley', type: 'PvP Quest', boss: 'Quest: Hero of the Stormpike (1 Win)' },
+  // Owned / Equipped (7)
+  252485: { source: 'Owned / Equipped', type: 'Owned', boss: 'Already Equipped (Bear BiS + Cat Base)' },
+  15064: { source: 'Owned / Equipped', type: 'Owned', boss: 'Already Equipped (Bear BiS + Cat Base)' },
+  275736: { source: 'Owned / Equipped', type: 'Owned', boss: 'Already Equipped (95% Bear BiS)' },
+  18700: { source: 'Owned / Equipped', type: 'Owned', boss: 'Already Equipped (99% Bear BiS)' },
+  18744: { source: 'Owned / Equipped', type: 'Owned', boss: 'Already Equipped (88% Bear BiS)' },
+  260216: { source: 'Owned / Equipped', type: 'Owned', boss: 'Already Equipped (Azshara Quest Done)' },
+  276884: { source: 'Owned / Equipped', type: 'Owned', boss: 'Already Equipped (84% Resto BiS)' },
+};
 
 const STOPS = [
   {
-    num: '1', title: 'Stormwind Auction House Shortcuts (Optional — Dungeon Alts Listed)', time: '~5 min',
+    num: '1', title: 'Stormwind Auction House Shortcuts (Optional, Dungeon Alts Listed)', time: '~5 min',
     items: [
-      { id: 'b_shoulder', iconId: 15058, spec: 'bear', pts: '+37.8 pts', tag: '100% BiS', title: `Buy ${whItem(15058, 'Stormshroud Shoulders')}`, desc: 'Dungeon Alt: Strat Live Balnazzar → Wyrmtongue Shoulders (33.0).' },
-      { id: 'r_shoulder', iconId: 14139, spec: 'resto', pts: '+45.4 pts', tag: '100% BiS', title: `Buy ${whItem(14139, 'Mooncloth Shoulders')}`, desc: 'Dungeon Alt: BRD Lord Roccor → Mantle of Lost Hope (43.3).' },
-      { id: 'r_chest', iconId: 10020, spec: 'resto', pts: '+24.6 pts', tag: 'Skips ST', title: `Buy ${whItem(10020, 'Stormcloth Vest')}`, desc: 'Dungeon Alt: Strat UD Baron → Robes of the Exalted (57.5).' },
-      { id: 'r_head', iconId: 252561, spec: 'resto', pts: '+96.6 pts', tag: '#1 BiS', title: `Buy ${whItem(252561, 'Living Crown')} or ${whItem(14140, 'Mooncloth Circlet')}`, desc: 'Quest Alt: Stop 2 Azshara → Bad Hat (55.9). Dungeon Alt: Strat UD Barthilas → Crimson Felt Hat (48.4).' },
+      { id: 'b_shoulder', iconId: 15058, spec: 'bear', pts: '+37.8 pts', tag: '100% BiS', title: `Buy ${whItem(15058, 'Stormshroud Shoulders')}`, desc: 'Dungeon Alt: Strat Live Balnazzar -> Wyrmtongue Shoulders (33.0).' },
+      { id: 'r_shoulder', iconId: 14139, spec: 'resto', pts: '+45.4 pts', tag: '100% BiS', title: `Buy ${whItem(14139, 'Mooncloth Shoulders')}`, desc: 'Dungeon Alt: BRD Lord Roccor -> Mantle of Lost Hope (43.3).' },
+      { id: 'r_chest', iconId: 10020, spec: 'resto', pts: '+24.6 pts', tag: 'Skips ST', title: `Buy ${whItem(10020, 'Stormcloth Vest')}`, desc: 'Dungeon Alt: Strat UD Baron -> Robes of the Exalted (57.5).' },
+      { id: 'r_head', iconId: 252561, spec: 'resto', pts: '+96.6 pts', tag: '#1 BiS', title: `Buy ${whItem(252561, 'Living Crown')} or ${whItem(14140, 'Mooncloth Circlet')}`, desc: 'Quest Alt: Stop 2 Azshara -> Bad Hat (55.9). Dungeon Alt: Strat UD Barthilas -> Crimson Felt Hat (48.4).' },
     ]
   },
   {
-    num: '2', title: 'Azshara — Finish Deadliest Catch Chain', time: '~15 min solo', way: '/way Azshara 12.6 77.4 Berdun Cliffbrew',
+    num: '2', title: 'Azshara: Finish Deadliest Catch Chain', time: '~15 min solo', way: '/way Azshara 12.6 77.4 Berdun Cliffbrew',
     items: [
-      { id: 'q_blackmaw', iconId: 260216, spec: 'bear', preDone: true, pts: 'DONE', tag: 'Verified', title: `${whQuest(92065, 'Blackmaw Reclamation')} → ${whItem(260216, 'Ouroboros Ring')}`, desc: 'Verified DONE in-game and equipped in your live Pawn snapshot.' },
+      { id: 'q_blackmaw', iconId: 260216, spec: 'bear', preDone: true, pts: 'DONE', tag: 'Verified', title: `${whQuest(92065, 'Blackmaw Reclamation')} -> ${whItem(260216, 'Ouroboros Ring')}`, desc: 'Verified DONE in-game and equipped in your live Pawn snapshot.' },
       { id: 'q_homerange', iconId: 260212, spec: 'resto', preDone: true, pts: 'DONE', tag: 'Verified', title: `Step 1: ${whQuest(89001, 'Home on the Range')}`, desc: 'Verified DONE in-game! Start directly at Step 2 below.' },
-      { id: 'q_deadliest', iconId: 260212, spec: 'resto', pts: '+55.9 pts', tag: 'Interim Helm', title: `Steps 2–4: ${whQuest(89013, "Gettin' Buzzed")} → ${whQuest(89228, 'Winter Frontier Fishery')} → ${whQuest(89015, 'Deadliest Catch')} → ${whItem(260212, 'Bad Hat')}`, desc: 'Starts at Innkeeper Berdun Cliffbrew (Talrendis Point). Updates Resto Head live until Living Crown.' },
+      { id: 'q_deadliest', iconId: 260212, spec: 'resto', pts: '+55.9 pts', tag: 'Interim Helm', title: `Steps 2-4: ${whQuest(89013, "Gettin' Buzzed")} -> ${whQuest(89228, 'Winter Frontier Fishery')} -> ${whQuest(89015, 'Deadliest Catch')} -> ${whItem(260212, 'Bad Hat')}`, desc: 'Starts at Innkeeper Berdun Cliffbrew (Talrendis Point). Updates Resto Head live until Living Crown.' },
     ]
   },
   {
     num: '3', title: 'Eastern Plaguelands Quest Session', time: '~1.5 hrs · Zero RNG', way: '/way Eastern Plaguelands 7.6 43.6 Tirion Fordring',
     items: [
-      { id: 'r_ring1', iconId: 16058, spec: 'resto', pts: '+15.9 pts', tag: '#1 Ring', title: `${whQuest(5944, 'In Dreams')} (starts ${whQuest(5742, 'Redemption')}) → PICK ${whItem(16058, "Fordring's Seal")}`, desc: "Do NOT pick Mark of Fordring or the mace — you already own Horn of Ve'han (95% Bear Neck)." },
-      { id: 'b_ring2', iconId: 15855, spec: 'bear', pts: '+21.5 pts', tag: 'Finishes Rings', title: `${whQuest(5942, 'Hidden Treasures')} (Pamela Redpath 36.5, 90.9) → ${whItem(15855, 'Ring of Protection')}`, desc: 'Finishes BOTH Bear rings with zero dungeon RNG.' },
-      { id: 'q_archivist', iconId: 13249, spec: 'resto', pts: 'Prereq', tag: "Light's Hope", title: `Pick up ${whQuest(5251, 'The Archivist')} from Duke Nicholas Zverenhoff (81.4, 59.8)`, desc: 'Grab before leaving EPL — unlocks guaranteed Argent Crusader 2H staff in Stop 5A.' },
+      { id: 'r_ring1', iconId: 16058, spec: 'resto', pts: '+15.9 pts', tag: '#1 Ring', title: `${whQuest(5944, 'In Dreams')} (starts ${whQuest(5742, 'Redemption')}) -> PICK ${whItem(16058, "Fordring's Seal")}`, desc: "Do NOT pick Mark of Fordring or the mace; you already own Horn of Ve'han (95% Bear Neck)." },
+      { id: 'b_ring2', iconId: 15855, spec: 'bear', pts: '+21.5 pts', tag: 'Finishes Rings', title: `${whQuest(5942, 'Hidden Treasures')} (Pamela Redpath 36.5, 90.9) -> ${whItem(15855, 'Ring of Protection')}`, desc: 'Finishes BOTH Bear rings with zero dungeon RNG.' },
+      { id: 'q_archivist', iconId: 13249, spec: 'resto', pts: 'Prereq', tag: "Light's Hope", title: `Pick up ${whQuest(5251, 'The Archivist')} from Duke Nicholas Zverenhoff (81.4, 59.8)`, desc: 'Grab before leaving EPL to unlock the guaranteed Argent Crusader 2H staff in Stratholme Live.' },
     ]
   },
   {
     num: '4', title: '1 Alterac Valley Win (Optional Fast 2H)', time: '~45 min', way: '/way Alterac Mountains 40.7 79.6 Prospector Stonehewer',
     items: [
-      { id: 'q_av', iconId: 19106, spec: 'bear', pts: '+30.7 pts', tag: 'Bear + Cat 2H', title: `${whQuest(7141, 'The Battle of Alterac')} → ${whQuest(8271, 'Hero of the Stormpike')} → PICK ${whItem(19106, 'Ice Barbed Spear')}`, desc: 'Updates BOTH Bear & Cat 2H live until Unyielding Maul / Blackhand Doomsaw drops.' },
+      { id: 'q_av', iconId: 19106, spec: 'bear', pts: '+30.7 pts', tag: 'Bear + Cat 2H', title: `${whQuest(7141, 'The Battle of Alterac')} -> ${whQuest(8271, 'Hero of the Stormpike')} -> PICK ${whItem(19106, 'Ice Barbed Spear')}`, desc: 'Updates BOTH Bear & Cat 2H live until Unyielding Maul / Blackhand Doomsaw drops.' },
     ]
   },
   {
-    num: '5A', title: 'Stratholme (Live + Undead)', time: '3-Spec Density #2',
+    num: '5A', title: 'Stratholme Live', time: '~50 min · +Reals',
     items: [
-      { id: 'r_weapon', iconId: 13249, spec: 'resto', pts: '+169.5 pts', tag: 'Skips Scholo', title: `[Live] Finish ${whQuest(5265, 'The Argent Hold')} → ${whItem(13249, 'Argent Crusader')}`, desc: 'Guaranteed 2H Resto Staff — within 1.0 pt (0.11% kit) of 1H+Off-Hand.' },
-      { id: 'b_feet', iconId: 18716, spec: 'bear', pts: '+8.3 pts', tag: '100% BiS', title: `[Live] Archivist Galford → ${whItem(18716, 'Ash Covered Boots')}`, desc: 'Upgrades Coal Miner Boots in the same Live run.' },
-      { id: 'r_neck', iconId: 18723, spec: 'resto', pts: '+39.7 pts', tag: '#1 BiS', title: `[UD] Ramstein → ${whItem(18723, 'Animated Chain Necklace')}`, desc: 'BoE Fallback: Jeweled Amulet of Cainwyn (33.7). Cat Bonus: Cape of the Black Baron (UD Baron).' },
+      { id: 'r_weapon', iconId: 13249, spec: 'resto', pts: '+169.5 pts', tag: 'Skips Scholo', title: `Finish ${whQuest(5265, 'The Argent Hold')} -> ${whItem(13249, 'Argent Crusader')}`, desc: 'Guaranteed 2H Resto Staff, within 1.0 pt (0.11% kit) of 1H+Off-Hand.' },
+      { id: 'b_feet', iconId: 18716, spec: 'bear', pts: '+8.3 pts', tag: '100% BiS', title: `Archivist Galford -> ${whItem(18716, 'Ash Covered Boots')}`, desc: 'Upgrades Coal Miner Boots in the same Live run.' },
     ]
   },
   {
-    num: '5B', title: 'Dire Maul (North Tribute + East + West)', time: '3-Spec Density #1',
+    num: '5B', title: 'Stratholme Undead', time: '~50 min · +Reals',
     items: [
-      { id: 'b_weapon', iconId: 18531, spec: 'bear', pts: '+39.8 pts', tag: '240 Armor', title: `[North Tribute] Gordok Chest → ${whItem(18531, 'Unyielding Maul')}`, desc: 'Zero-RNG backup: Ice Barbed Spear (294.6). Cat Bonus: Dawn Armor (Ogre-Mage) & Gordok Gloves.' },
-      { id: 'r_feet', iconId: 18507, spec: 'resto', pts: '+40.1 pts', tag: 'DM North', title: `[North] Captain Kromcrush → ${whItem(18507, 'Boots of the Full Moon')}`, desc: 'BoE Fallback: Mooncloth Boots (38.7, only -1.4 pts!).' },
-      { id: 'r_waist', iconId: 18327, spec: 'resto', pts: '+49.3 pts', tag: 'DM East', title: `[East] Alzzin → ${whItem(18327, 'Whipvine Cord')}`, desc: 'BoE Upgrade: Sash of Mercy (64.7, True BiS!).' },
-      { id: 'r_legs', iconId: 18386, spec: 'resto', pts: '+66.0 pts', tag: '#1 BiS', title: `[West] Illyanna → ${whItem(18386, "Padre's Trousers")}`, desc: `BoE Fallback: Earthenweave Leggings (46.6). Cat Bonus: Bracers of the Eclipse (Tortheldrin).` },
+      { id: 'r_neck', iconId: 18723, spec: 'resto', pts: '+39.7 pts', tag: '#1 BiS', title: `Ramstein the Gorger -> ${whItem(18723, 'Animated Chain Necklace')}`, desc: 'BoE Fallback: Jeweled Amulet of Cainwyn (33.7). Cat Bonus: Cape of the Black Baron (Baron Rivendare).' },
     ]
   },
   {
-    num: '5C', title: 'UBRS / LBRS + Blackrock Depths', time: '3-Spec Density #3–4',
+    num: '5C', title: 'Dire Maul North, East & West (Run Individual Wings)', time: '~30-35m / wing · +Reals',
     items: [
-      { id: 'b_trink1', iconId: 13966, spec: 'bear', pts: '+19.6 pts', tag: '#1 BiS', title: `[UBRS] ${whQuest(5102, "General Drakkisath's Demise")} → ${whItem(13966, 'Mark of Tyranny')}`, desc: 'Cat Bonus in UBRS: Blackhand Doomsaw & Eye of Rend (Rend).' },
-      { id: 'b_trink2', iconId: 22321, spec: 'bear', pts: 'Bear + Cat', tag: 'Skips Mara', title: `[LBRS] Overlord Wyrmthalak → ${whItem(22321, 'Heart of Wyrmthalak')}`, desc: '#1/2 Trinket for BOTH Bear (23.3) and Cat DPS (23.3)!' },
-      { id: 'r_hands', iconId: 12554, spec: 'resto', pts: '+45.2 pts', tag: '#1 BiS', title: `[BRD] Princess Moira → ${whItem(12554, 'Hands of the Exalted Herald')}`, desc: 'BoE Fallback: Mooncloth Gloves (45.1 — -0.1 pts!). Cat Bonus: Swiftwalker Boots (same boss!).' },
-      { id: 'b_legs', iconId: 11821, spec: 'bear', pts: '+8.7 pts', tag: '#1 BiS', title: `[BRD] General Angerforge → ${whItem(11821, 'Warstrife Leggings')}`, desc: 'Upgrades Warbear Woolies (42.5).' },
+      { id: 'b_weapon', iconId: 18531, spec: 'bear', pts: '+39.8 pts', tag: 'DM North', title: `[North Tribute] Gordok Chest -> ${whItem(18531, 'Unyielding Maul')}`, desc: 'Zero-RNG backup: Ice Barbed Spear (294.6). Cat Bonus: Dawn Armor (Ogre-Mage) & Gordok Gloves.' },
+      { id: 'r_feet', iconId: 18507, spec: 'resto', pts: '+40.1 pts', tag: 'DM North', title: `[North] Captain Kromcrush -> ${whItem(18507, 'Boots of the Full Moon')}`, desc: 'BoE Fallback: Mooncloth Boots (38.7, only -1.4 pts!).' },
+      { id: 'r_waist', iconId: 18327, spec: 'resto', pts: '+49.3 pts', tag: 'DM East', title: `[East] Alzzin -> ${whItem(18327, 'Whipvine Cord')}`, desc: 'BoE Upgrade: Sash of Mercy (64.7, True BiS!).' },
+      { id: 'r_legs', iconId: 18386, spec: 'resto', pts: '+66.0 pts', tag: 'DM West', title: `[West] Illyanna -> ${whItem(18386, "Padre's Trousers")}`, desc: 'BoE Fallback: Earthenweave Leggings (46.6). Cat Bonus: Bracers of the Eclipse (Tortheldrin).' },
     ]
   },
   {
-    num: '6', title: 'Booty Bay — Pix Xizzix (Passive Undermine Reals)', time: '~5 min · Zero RNG', way: '/way Stranglethorn Vale 28.4 75.8 Pix Xizzix',
+    num: '5D', title: 'UBRS, LBRS & Blackrock Depths', time: '~45-50m / wing · +Reals',
     items: [
-      { id: 'r_trink1', iconId: 272439, spec: 'resto', pts: '+49.1 pts*', tag: '#1 Priority', title: `1. ${whItem(272439, 'Serenity Field')}`, desc: 'Biggest Resto jump — automatically slides owned Second Wind (16.5) into Trinket 2!' },
+      { id: 'b_trink1', iconId: 13966, spec: 'bear', pts: '+19.6 pts', tag: 'UBRS', title: `[UBRS] ${whQuest(5102, "General Drakkisath's Demise")} -> ${whItem(13966, 'Mark of Tyranny')}`, desc: 'Cat Bonus in UBRS: Blackhand Doomsaw & Eye of Rend (Warchief Rend).' },
+      { id: 'b_trink2', iconId: 22321, spec: 'bear', pts: 'Bear + Cat', tag: 'LBRS', title: `[LBRS] Overlord Wyrmthalak -> ${whItem(22321, 'Heart of Wyrmthalak')}`, desc: '#1/2 Trinket for BOTH Bear (23.3) and Cat DPS (23.3)!' },
+      { id: 'r_hands', iconId: 12554, spec: 'resto', pts: '+45.2 pts', tag: 'BRD', title: `[BRD] Princess Moira -> ${whItem(12554, 'Hands of the Exalted Herald')}`, desc: 'BoE Fallback: Mooncloth Gloves (45.1, only -0.1 pts!). Cat Bonus: Swiftwalker Boots (same boss!).' },
+      { id: 'b_legs', iconId: 11821, spec: 'bear', pts: '+8.7 pts', tag: 'BRD', title: `[BRD] General Angerforge -> ${whItem(11821, 'Warstrife Leggings')}`, desc: 'Upgrades Warbear Woolies (42.5).' },
+    ]
+  },
+  {
+    num: '6', title: 'Booty Bay: Pix Xizzix (Passive Undermine Reals)', time: '~5 min · Zero RNG', way: '/way Stranglethorn Vale 28.4 75.8 Pix Xizzix',
+    items: [
+      { id: 'r_trink1', iconId: 272439, spec: 'resto', pts: '+49.1 pts*', tag: '#1 Priority', title: `1. ${whItem(272439, 'Serenity Field')}`, desc: 'Biggest Resto jump: automatically slides owned Second Wind (16.5) into Trinket 2!' },
       { id: 'r_idol', iconId: 272429, spec: 'resto', pts: 'Relic', tag: '#1 BiS', title: `2a. ${whItem(272429, 'Idol of Synthesis')}`, desc: 'Fills empty Relic slot for Resto.' },
       { id: 'b_idol', iconId: 272428, spec: 'bear', pts: 'Bear + Cat', tag: '#1 BiS', title: `2b. ${whItem(272428, 'Enraged Idol')}`, desc: 'Fills empty Relic slot for BOTH Bear and Cat DPS.' },
       { id: 'r_back', iconId: 272413, spec: 'resto', pts: '+43.6 pts', tag: 'Saves Gold', title: `3. ${whItem(272413, 'Drape of Recovery')}`, desc: 'Saves hundreds of gold vs Hide of the Wild (52.5).' },
@@ -694,10 +1013,138 @@ const SCRIPTS = [
   { name: 'Bear Gear (Part 2)', code: `/run local g=C_Item.GetItemCount for k,v in pairs({[260216]='OuroRing',[15855]='RingProt',[13966]='MarkTyr',[22321]='HeartWyrm',[18531]='UnyieldMaul',[19106]='IceSpear',[272428]='EnrIdol'})do print((g(k,true)>0 and'HAVE 'or'NEED ')..v)end` },
 ];
 
+// INTEGER-INDEXED ENUMS FOR ZERO-ALLOCATION O(1) FILTERING & SORTING
+const SPEC_BIT = { bear: 1, resto: 2, cat: 4 };
+const SLOT_ORDER = ['Head', 'Neck', 'Shoulder', 'Back', 'Chest', 'Wrist', 'Hands', 'Waist', 'Legs', 'Feet', 'Finger', 'Trinket', 'Weapon 2H', 'Idol'];
+const SLOT_IDX = Object.fromEntries(SLOT_ORDER.map((s, i) => [s, i]));
+const TYPE_LIST = ['Dungeon Drop', 'Dungeon Quest', 'Vendor (Reals)', 'AH / BoE', 'Zone Quest', 'PvP Quest', 'Owned'];
+const TYPE_IDX = Object.fromEntries(TYPE_LIST.map((t, i) => [t, i]));
+const TYPE_BADGE = {
+  'Dungeon Drop': 'b-drop',
+  'Dungeon Quest': 'b-quest',
+  'Vendor (Reals)': 'b-vendor',
+  'AH / BoE': 'b-boe',
+  'Zone Quest': 'b-quest',
+  'PvP Quest': 'b-pvp',
+  'Owned': 'b-owned',
+};
+const ROLE_ORDER = { primary: 0, interim: 1, boe: 2, drop: 3, owned: 4 };
+const ROLE_META = {
+  primary: { label: '#1 Target', cls: 'b-pts' },
+  interim: { label: 'Interim', cls: 'b-quest' },
+  boe: { label: 'BoE Alt', cls: 'b-boe' },
+  drop: { label: 'Drop Alt', cls: 'b-drop' },
+  owned: { label: 'Owned', cls: 'b-owned' },
+};
+
+function normSlot(slot) {
+  if (slot.startsWith('Finger')) return 'Finger';
+  if (slot.startsWith('Trinket')) return 'Trinket';
+  return slot;
+}
+
+// COMPILE ALL 83 UNIQUE PRE-BIS ITEMS FROM CANONICAL SLOT DATA (SINGLE SOURCE OF TRUTH)
+const MASTER_ITEMS = [];
+(function compileMasterItems() {
+  const byId = new Map();
+  const addUse = (itemId, name, spec, slot, role, stateId, score, slotRef) => {
+    let rec = byId.get(itemId);
+    if (!rec) {
+      const meta = ITEM_SOURCE_MAP[itemId] || { source: 'Auction House / BoE', type: 'AH / BoE', boss: 'AH / Drop' };
+      const srcDef = SOURCE_BY_NAME[meta.source];
+      const canonicalSlot = normSlot(slot);
+      rec = {
+        itemId,
+        name,
+        nameLower: name.toLowerCase(),
+        slot: canonicalSlot,
+        slotId: SLOT_IDX[canonicalSlot] ?? 99,
+        specMask: 0,
+        specs: [],
+        role: 'owned',
+        roleRank: 99,
+        stateId: null,
+        preDone: false,
+        source: meta.source,
+        sourceId: srcDef ? srcDef.id : 9,
+        sourceLower: meta.source.toLowerCase(),
+        type: meta.type,
+        typeId: TYPE_IDX[meta.type] ?? 3,
+        boss: meta.boss,
+        bossLower: meta.boss.toLowerCase(),
+        mins: srcDef ? srcDef.mins : 5,
+        timeLabel: srcDef ? srcDef.timeLabel : '~5m',
+        quality: itemQuality(itemId),
+        uses: {}, // spec -> { score, slotRef, role }
+        // Live cached numbers
+        _score: 0,
+        _gain: 0,
+        _diff: 0,
+        _done: false,
+      };
+      byId.set(itemId, rec);
+    }
+    const bit = SPEC_BIT[spec];
+    if ((rec.specMask & bit) === 0) {
+      rec.specMask |= bit;
+      rec.specs.push(spec);
+    }
+    // Keep highest-priority use for same spec (Primary > Interim > BoE/Drop > Owned)
+    const prevUse = rec.uses[spec];
+    if (!prevUse || ROLE_ORDER[role] < ROLE_ORDER[prevUse.role]) {
+      rec.uses[spec] = { score, slotRef, role };
+    }
+    // Determine item-level canonical role & stateId (Owned items stay owned; Primary wins over Alt)
+    if (rec.type === 'Owned') {
+      rec.role = 'owned';
+      rec.roleRank = ROLE_ORDER.owned;
+      rec.preDone = true;
+      if (stateId && !rec.stateId) rec.stateId = stateId;
+    } else if (ROLE_ORDER[role] < rec.roleRank) {
+      rec.role = role;
+      rec.roleRank = ROLE_ORDER[role];
+      if (stateId) rec.stateId = stateId;
+    } else if (stateId && !rec.stateId) {
+      rec.stateId = stateId;
+    }
+  };
+
+  for (const [spec, arr] of [['resto', RESTO_SLOTS], ['bear', BEAR_SLOTS], ['cat', CAT_SLOTS]]) {
+    for (let i = 0; i < arr.length; i++) {
+      const r = arr[i];
+      addUse(r.tgtId, r.tgtName, spec, r.slot, r.preDone ? 'owned' : 'primary', r.id, r.tgtScore, r);
+      if (r.midItemId) {
+        addUse(r.midItemId, r.midName, spec, r.slot, 'interim', r.midId, r.midScore, r);
+      }
+      if (r.boe) {
+        addUse(r.boe.id, r.boe.name.replace(/\s*\(Owned!\)$/, ''), spec, r.slot, 'boe', null, r.boe.score, r);
+      }
+      if (r.dropAlt) {
+        addUse(r.dropAlt.id, r.dropAlt.name, spec, r.slot, 'drop', null, r.dropAlt.score, r);
+      }
+    }
+  }
+
+  for (const rec of byId.values()) {
+    if (!rec.stateId) rec.stateId = 'alt_' + rec.itemId;
+    // Sort specs cleanly: Bear, Resto, Cat
+    rec.specs.sort((a, b) => SPEC_BIT[a] - SPEC_BIT[b]);
+    rec.specSortKey = (rec.specs.length * 10) + rec.specMask;
+    rec.isTrueBisBoe = rec.role === 'boe' && Object.values(rec.uses).some(u => u.score >= u.slotRef.bisScore - 0.05);
+    rec.searchStr = (
+      rec.name + ' ' + rec.slot + ' ' + rec.source + ' ' + rec.boss + ' ' +
+      rec.type + ' ' + rec.role + ' ' + rec.specs.join(' ')
+    ).toLowerCase();
+    MASTER_ITEMS.push(rec);
+  }
+})();
+
+// STATE MANAGEMENT (100% compatible with existing aoe_ceo_prebis_v3 localStorage!)
 function defaultState() {
   const s = {};
   for (const r of [...RESTO_SLOTS, ...BEAR_SLOTS, ...CAT_SLOTS]) if (!(r.id in s)) s[r.id] = !!r.preDone;
   for (const st of STOPS) for (const it of st.items) if (!(it.id in s)) s[it.id] = !!it.preDone;
+  for (const it of MASTER_ITEMS) if (!(it.stateId in s)) s[it.stateId] = !!it.preDone;
   return s;
 }
 function loadState() {
@@ -709,28 +1156,515 @@ function loadState() {
 }
 
 let state = loadState();
-let activeTab = 'sheet';
-let activeSpec = 'bear';
-let activeFilter = 'all';
+let saveScheduled = false;
+function scheduleSave() {
+  if (saveScheduled) return;
+  saveScheduled = true;
+  queueMicrotask(() => {
+    saveScheduled = false;
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+  });
+}
 
-function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {} }
+// APP UI STATE
+let activeTab = 'table';
+let activeSpec = 'bear'; // Character sheet spec
+let remOnlyOtherTabs = false;
+const dirtyTabs = { table: false, sheet: true, route: true };
 
-function slotLiveScore(r) {
-  if (state[r.id]) return r.tgtScore;
+// Table Filters & Sort State
+const flt = {
+  spec: 'all',       // 'all' | 'bear' | 'resto' | 'cat'
+  specMask: 7,       // bitmask
+  typeId: -1,        // -1 = all, else 0..6
+  sourceId: -1,      // -1 = all, else 0..13
+  role: 'all',       // 'all' | 'primary' | 'boe' | 'drop' | 'interim' | 'owned'
+  slotId: -1,        // -1 = all, else 0..13
+  status: 'all',     // 'all' | 'remaining' | 'done'
+  search: '',
+};
+const masterSort = { col: 'gain', dir: -1 }; // -1 = desc, 1 = asc
+const sourceSort = { col: 'left', dir: -1 };
+let summaryVisible = true;
+
+// LIVE SLOT SCORE MATH (identical to v3)
+function slotBaseScore(r) {
   let sc = r.curScore;
   if (r.midId && state[r.midId]) sc = Math.max(sc, r.midScore);
   if (r.slideFrom && state[r.slideFrom]) sc = Math.max(sc, r.slideScore);
   return sc;
 }
-
-function copyText(text, btn) {
-  navigator.clipboard?.writeText(text).catch(() => {});
-  const orig = btn.textContent;
-  btn.textContent = 'Copied!';
-  btn.classList.add('copied');
-  setTimeout(() => { btn.textContent = orig; btn.classList.remove('copied'); }, 1400);
+function slotLiveScore(r) {
+  if (state[r.id]) return r.tgtScore;
+  return slotBaseScore(r);
 }
 
+// Compute live score, net upgrade gain, and vs-BiS diff for one Master Item under current spec filter
+function computeItemMetrics(item, specFilter) {
+  item._done = !!state[item.stateId];
+  const specKeys = specFilter === 'all' ? item.specs : (item.uses[specFilter] ? [specFilter] : item.specs);
+  let bestScore = 0;
+  let totalGain = 0;
+  let bestDiff = -9999;
+
+  for (let i = 0; i < specKeys.length; i++) {
+    const u = item.uses[specKeys[i]];
+    if (!u) continue;
+    const r = u.slotRef;
+    if (u.score > bestScore) bestScore = u.score;
+    const base = (item.role === 'interim' || item.role === 'owned') ? r.curScore : slotBaseScore(r);
+    const g = item._done ? 0 : Math.max(0, u.score - base);
+    totalGain += g;
+    const d = u.score - r.bisScore;
+    if (d > bestDiff) bestDiff = d;
+  }
+
+  item._score = bestScore;
+  item._gain = totalGain;
+  item._diff = bestDiff === -9999 ? 0 : bestDiff;
+}
+
+// PRE-BUILT PERSISTENT DOM NODE POOLS (ZERO innerHTML ON SORT / FILTER / CHECK!)
+const masterTbody = document.getElementById('masterTbody');
+const sourceTbody = document.getElementById('sourceTbody');
+const emptyRowTr = document.createElement('tr');
+emptyRowTr.className = 'empty-row';
+emptyRowTr.innerHTML = `<td colspan="12">No items match your active filters. <button class="btn-ghost" type="button" data-action="clear-filters" style="margin-left:8px">Clear Filters</button></td>`;
+
+function buildMasterRowPool() {
+  const frag = document.createDocumentFragment();
+  for (let i = 0; i < MASTER_ITEMS.length; i++) {
+    const it = MASTER_ITEMS[i];
+    const tr = document.createElement('tr');
+    tr.dataset.itemId = String(it.itemId);
+
+    const roleInfo = it.isTrueBisBoe
+      ? { label: 'True BiS BoE', cls: 'b-boe' }
+      : (ROLE_META[it.role] || ROLE_META.primary);
+    const specBadges = it.specs.map(sp =>
+      `<span class="badge b-${sp}">${sp === 'bear' ? '🐻 Bear' : sp === 'resto' ? '🌿 Resto' : '🐆 Cat'}</span>`
+    ).join('');
+    const typeCls = TYPE_BADGE[it.type] || 'b-slate';
+
+    tr.innerHTML =
+      `<td class="ctr"><input class="tbl-chk" type="checkbox" data-id="${it.stateId}" aria-label="${it.name} done"></td>` +
+      `<td><div class="item-cell">` +
+        `<div class="tbl-icon-wrap q${it.quality}"><img class="wow-icon" width="26" height="26" decoding="async" src="${iconUrl(it.itemId)}" alt="" onerror="this.onerror=null;this.src='${FALLBACK_SVG}'"></div>` +
+        `<div class="item-link-wrap">${whItem(it.itemId, it.name)}</div>` +
+      `</div></td>` +
+      `<td><span class="badge b-slate">${it.slot}</span></td>` +
+      `<td><div class="spec-stack">${specBadges}</div></td>` +
+      `<td><span class="badge ${roleInfo.cls}">${roleInfo.label}</span></td>` +
+      `<td><span class="badge ${typeCls}">${it.type}</span></td>` +
+      `<td style="font-weight:700;white-space:nowrap">${it.source}</td>` +
+      `<td style="color:var(--muted)">${it.boss}</td>` +
+      `<td class="num"></td>` +
+      `<td class="num"></td>` +
+      `<td class="num"></td>` +
+      `<td class="num" style="color:var(--muted)">${it.timeLabel}</td>`;
+
+    it.tr = tr;
+    it.chk = tr.children[0].firstElementChild;
+    it.iconWrap = tr.children[1].firstElementChild.firstElementChild;
+    it.scoreTd = tr.children[8];
+    it.gainTd = tr.children[9];
+    it.diffTd = tr.children[10];
+    it._lastScoreStr = '';
+    it._lastGainStr = '';
+    it._lastDiffStr = '';
+    it._lastDone = null;
+    it._visible = true;
+    frag.appendChild(tr);
+  }
+  emptyRowTr.classList.add('hidden');
+  frag.appendChild(emptyRowTr);
+  masterTbody.appendChild(frag);
+
+  const sFrag = document.createDocumentFragment();
+  for (let i = 0; i < SOURCE_ROWS.length; i++) sFrag.appendChild(SOURCE_ROWS[i].tr);
+  sourceTbody.appendChild(sFrag);
+}
+
+const SOURCE_ROWS = SOURCES_DEF.map(s => {
+  const tr = document.createElement('tr');
+  tr.dataset.sourceId = String(s.id);
+  tr.dataset.sourceName = s.name;
+  const catCls = s.cat === 'Dungeon Wing' ? 'b-drop' : s.cat === 'Vendor (Reals)' ? 'b-vendor' : s.cat === 'AH / BoE' ? 'b-boe' : s.cat === 'PvP Quest' ? 'b-pvp' : s.cat === 'Owned' ? 'b-owned' : 'b-quest';
+  tr.innerHTML =
+    `<td class="src-name-cell"><span class="src-name">${s.name}</span></td>` +
+    `<td><span class="badge ${catCls}">${s.cat}</span></td>` +
+    `<td class="num" data-col="left"><span class="left-pill">0</span></td>` +
+    `<td class="num" data-col="total">0</td>` +
+    `<td class="num" data-col="bear">0</td>` +
+    `<td class="num" data-col="resto">0</td>` +
+    `<td class="num" data-col="catSpec">0</td>` +
+    `<td class="num gain-pos" data-col="gain">+0.0</td>` +
+    `<td class="num" style="color:var(--muted)">${s.timeLabel}</td>` +
+    `<td><span class="badge b-time">${s.rng}</span></td>`;
+
+  return {
+    ...s,
+    nameLower: s.name.toLowerCase(),
+    catLower: s.cat.toLowerCase(),
+    rngLower: s.rng.toLowerCase(),
+    tr,
+    leftSpan: tr.children[2].firstElementChild,
+    totalTd: tr.children[3],
+    bearTd: tr.children[4],
+    restoTd: tr.children[5],
+    catTd: tr.children[6],
+    gainTd: tr.children[7],
+    left: 0, total: 0, bear: 0, resto: 0, catSpec: 0, gain: 0,
+  };
+});
+
+// POPULATE FILTER DROPDOWNS ONCE
+(function initDropdowns() {
+  const srcSel = document.getElementById('fSourceSelect');
+  const srcFrag = document.createDocumentFragment();
+  for (let i = 0; i < SOURCES_DEF.length; i++) {
+    const opt = document.createElement('option');
+    opt.value = SOURCES_DEF[i].name;
+    opt.textContent = `${SOURCES_DEF[i].name} (${SOURCES_DEF[i].cat})`;
+    srcFrag.appendChild(opt);
+  }
+  srcSel.appendChild(srcFrag);
+
+  const slotSel = document.getElementById('fSlotSelect');
+  const slotFrag = document.createDocumentFragment();
+  for (let i = 0; i < SLOT_ORDER.length; i++) {
+    const opt = document.createElement('option');
+    opt.value = SLOT_ORDER[i];
+    opt.textContent = SLOT_ORDER[i];
+    slotFrag.appendChild(opt);
+  }
+  slotSel.appendChild(slotFrag);
+})();
+
+// PATCH ONE MASTER ROW IN-PLACE (ONLY TOUCHES CHANGED TEXT/CLASSES)
+function syncMasterRowDom(it) {
+  if (it._lastDone !== it._done) {
+    it._lastDone = it._done;
+    it.chk.checked = it._done;
+    it.tr.classList.toggle('is-done', it._done);
+    it.iconWrap.classList.toggle('done-ring', it._done);
+  }
+  const scStr = it._score.toFixed(1);
+  if (it._lastScoreStr !== scStr) {
+    it._lastScoreStr = scStr;
+    it.scoreTd.textContent = scStr;
+  }
+  const gStr = it._done ? 'Done' : (it._gain > 0.04 ? '+' + it._gain.toFixed(1) : '0.0');
+  if (it._lastGainStr !== gStr) {
+    it._lastGainStr = gStr;
+    it.gainTd.textContent = gStr;
+    it.gainTd.className = 'num ' + (it._done ? 'gain-zero' : (it._gain > 0.04 ? 'gain-pos' : 'gain-zero'));
+    it.tr.dataset.gain = it._gain.toFixed(2);
+  }
+  const dStr = it._diff.toFixed(1);
+  if (it._lastDiffStr !== dStr) {
+    it._lastDiffStr = dStr;
+    it.diffTd.innerHTML = fmtDiff(it._diff);
+  }
+}
+
+// SUB-MILLISECOND COMPARATORS (ZERO ALLOCATIONS)
+function compareMaster(a, b) {
+  const dir = masterSort.dir;
+  let cmp = 0;
+  switch (masterSort.col) {
+    case 'done': cmp = (a._done ? 1 : 0) - (b._done ? 1 : 0); break;
+    case 'name': cmp = a.nameLower < b.nameLower ? -1 : (a.nameLower > b.nameLower ? 1 : 0); break;
+    case 'slot': cmp = a.slotId - b.slotId; break;
+    case 'spec': cmp = a.specSortKey - b.specSortKey; break;
+    case 'role': cmp = a.roleRank - b.roleRank; break;
+    case 'type': cmp = a.typeId - b.typeId; break;
+    case 'source': cmp = a.sourceLower < b.sourceLower ? -1 : (a.sourceLower > b.sourceLower ? 1 : 0); break;
+    case 'boss': cmp = a.bossLower < b.bossLower ? -1 : (a.bossLower > b.bossLower ? 1 : 0); break;
+    case 'score': cmp = a._score - b._score; break;
+    case 'gain': cmp = a._gain - b._gain; break;
+    case 'diff': cmp = a._diff - b._diff; break;
+    case 'time': cmp = a.mins - b.mins; break;
+  }
+  if (cmp !== 0) return cmp * dir;
+  if (a._gain !== b._gain) return b._gain - a._gain;
+  return a.nameLower < b.nameLower ? -1 : (a.nameLower > b.nameLower ? 1 : 0);
+}
+
+function compareSource(a, b) {
+  const dir = sourceSort.dir;
+  let cmp = 0;
+  switch (sourceSort.col) {
+    case 'name': cmp = a.nameLower < b.nameLower ? -1 : (a.nameLower > b.nameLower ? 1 : 0); break;
+    case 'cat': cmp = a.catLower < b.catLower ? -1 : (a.catLower > b.catLower ? 1 : 0); break;
+    case 'left': cmp = a.left - b.left; break;
+    case 'total': cmp = a.total - b.total; break;
+    case 'bear': cmp = a.bear - b.bear; break;
+    case 'resto': cmp = a.resto - b.resto; break;
+    case 'catSpec': cmp = a.catSpec - b.catSpec; break;
+    case 'gain': cmp = a.gain - b.gain; break;
+    case 'time': cmp = a.mins - b.mins; break;
+    case 'rng': cmp = a.rngLower < b.rngLower ? -1 : (a.rngLower > b.rngLower ? 1 : 0); break;
+  }
+  if (cmp !== 0) return cmp * dir;
+  if (a.left !== b.left) return b.left - a.left;
+  return a.id - b.id;
+}
+
+// UPDATE HEADER SORT INDICATORS
+function updateSortHeaders(tableId, sortObj) {
+  const ths = document.querySelectorAll(`#${tableId} thead th[data-sort]`);
+  for (let i = 0; i < ths.length; i++) {
+    const th = ths[i];
+    const isAct = th.dataset.sort === sortObj.col;
+    th.classList.toggle('sort-active', isAct);
+    th.setAttribute('aria-sort', isAct ? (sortObj.dir === 1 ? 'ascending' : 'descending') : 'none');
+    const ind = th.querySelector('.sort-ind');
+    if (ind) ind.textContent = isAct ? (sortObj.dir === 1 ? '▲' : '▼') : '⇅';
+  }
+}
+
+// ULTRA-FAST GRANULAR TABLE ENGINE (ZERO DETACH ON FILTER/SEARCH, MINIMAL-OP SORT)
+const rowCountEl = document.getElementById('rowCountText');
+const perfMsEl = document.getElementById('perfMsText');
+const srcActiveBadgeEl = document.getElementById('srcActiveBadge');
+const sortedSrcBuf = SOURCE_ROWS.slice();
+let lastVisibleCount = MASTER_ITEMS.length;
+
+function recordPerf(t0, visibleCount) {
+  const dt = performance.now() - t0;
+  window.__perfLastMs = dt;
+  if (visibleCount !== undefined) {
+    lastVisibleCount = visibleCount;
+    rowCountEl.textContent = `${visibleCount} / ${MASTER_ITEMS.length} items`;
+  }
+  perfMsEl.textContent = `${dt.toFixed(2)} ms`;
+}
+
+const HAS_MOVE_BEFORE = typeof Element.prototype.moveBefore === 'function';
+
+function reorderTbody(tbody, orderedRows, trailingNode) {
+  if (HAS_MOVE_BEFORE) {
+    let cursor = tbody.firstElementChild;
+    for (let i = 0; i < orderedRows.length; i++) {
+      const tr = orderedRows[i].tr;
+      if (tr === cursor) {
+        cursor = cursor.nextElementSibling;
+      } else {
+        tbody.moveBefore(tr, cursor);
+      }
+    }
+    if (trailingNode && tbody.lastElementChild !== trailingNode) {
+      tbody.moveBefore(trailingNode, null);
+    }
+    return;
+  }
+  const parent = tbody.parentNode;
+  const nextSib = tbody.nextSibling;
+  parent.removeChild(tbody);
+  const frag = document.createDocumentFragment();
+  for (let i = 0; i < orderedRows.length; i++) frag.appendChild(orderedRows[i].tr);
+  if (trailingNode) frag.appendChild(trailingNode);
+  tbody.appendChild(frag);
+  parent.insertBefore(tbody, nextSib);
+}
+
+function reorderMasterDom() {
+  MASTER_ITEMS.sort(compareMaster);
+  reorderTbody(masterTbody, MASTER_ITEMS, emptyRowTr);
+}
+
+function reorderSourceDom() {
+  sortedSrcBuf.sort(compareSource);
+  reorderTbody(sourceTbody, sortedSrcBuf, null);
+}
+
+function sortMasterOnly() {
+  const t0 = performance.now();
+  reorderMasterDom();
+  recordPerf(t0);
+}
+
+function sortSourceOnly() {
+  const t0 = performance.now();
+  reorderSourceDom();
+  recordPerf(t0);
+}
+
+function filterMasterOnly() {
+  const t0 = performance.now();
+  const specMask = flt.specMask;
+  const typeId = flt.typeId;
+  const sourceId = flt.sourceId;
+  const role = flt.role;
+  const slotId = flt.slotId;
+  const status = flt.status;
+  const q = flt.search;
+  let visible = 0;
+
+  for (let i = 0; i < MASTER_ITEMS.length; i++) {
+    const it = MASTER_ITEMS[i];
+    const match =
+      (it.specMask & specMask) !== 0 &&
+      (role === 'all' || it.role === role) &&
+      (typeId === -1 || it.typeId === typeId) &&
+      (sourceId === -1 || it.sourceId === sourceId) &&
+      (slotId === -1 || it.slotId === slotId) &&
+      (status === 'all' || (status === 'remaining' ? !it._done : it._done)) &&
+      (!q || it.searchStr.indexOf(q) !== -1);
+
+    if (match) visible++;
+    if (it._visible !== match) {
+      it._visible = match;
+      it.tr.classList.toggle('hidden', !match);
+    }
+  }
+  emptyRowTr.classList.toggle('hidden', visible > 0);
+  recordPerf(t0, visible);
+}
+
+function renderTables(opts) {
+  const recomputeMetrics = opts ? !!opts.metrics : true;
+  const updateSources = opts ? !!opts.sources : true;
+  const needMasterSort = opts ? !!opts.sortMaster : true;
+  const needSourceSort = opts ? !!opts.sortSources : updateSources;
+  const t0 = performance.now();
+
+  if (updateSources) {
+    for (let i = 0; i < SOURCE_ROWS.length; i++) {
+      const sr = SOURCE_ROWS[i];
+      sr.left = 0; sr.total = 0; sr.bear = 0; sr.resto = 0; sr.catSpec = 0; sr.gain = 0;
+    }
+  }
+
+  const specMask = flt.specMask;
+  const specFilter = flt.spec;
+  const typeId = flt.typeId;
+  const sourceId = flt.sourceId;
+  const role = flt.role;
+  const slotId = flt.slotId;
+  const status = flt.status;
+  const q = flt.search;
+  let visible = 0;
+
+  for (let i = 0; i < MASTER_ITEMS.length; i++) {
+    const it = MASTER_ITEMS[i];
+    if (recomputeMetrics) {
+      computeItemMetrics(it, specFilter);
+      syncMasterRowDom(it);
+    }
+
+    const passSpec = (it.specMask & specMask) !== 0;
+    const passRole = role === 'all' || it.role === role;
+
+    if (updateSources && passSpec && passRole) {
+      const sr = SOURCE_ROWS[it.sourceId];
+      sr.total++;
+      if (!it._done) {
+        sr.left++;
+        if (it.specMask & 1) sr.bear++;
+        if (it.specMask & 2) sr.resto++;
+        if (it.specMask & 4) sr.catSpec++;
+        sr.gain += it._gain;
+      }
+    }
+
+    const match =
+      passSpec && passRole &&
+      (typeId === -1 || it.typeId === typeId) &&
+      (sourceId === -1 || it.sourceId === sourceId) &&
+      (slotId === -1 || it.slotId === slotId) &&
+      (status === 'all' || (status === 'remaining' ? !it._done : it._done)) &&
+      (!q || it.searchStr.indexOf(q) !== -1);
+
+    if (match) visible++;
+    if (it._visible !== match) {
+      it._visible = match;
+      it.tr.classList.toggle('hidden', !match);
+    }
+  }
+
+  emptyRowTr.classList.toggle('hidden', visible > 0);
+  if (needMasterSort) reorderMasterDom();
+
+  if (updateSources) {
+    for (let i = 0; i < SOURCE_ROWS.length; i++) {
+      const sr = SOURCE_ROWS[i];
+      const lStr = String(sr.left);
+      if (sr._lStr !== lStr) {
+        sr._lStr = lStr;
+        sr.leftSpan.textContent = lStr;
+        sr.leftSpan.className = sr.left === 0 ? 'left-pill zero' : 'left-pill';
+      }
+      const tStr = String(sr.total);
+      if (sr._tStr !== tStr) { sr._tStr = tStr; sr.totalTd.textContent = tStr; }
+      const bStr = String(sr.bear);
+      if (sr._bStr !== bStr) { sr._bStr = bStr; sr.bearTd.textContent = bStr; }
+      const rStr = String(sr.resto);
+      if (sr._rStr !== rStr) { sr._rStr = rStr; sr.restoTd.textContent = rStr; }
+      const cStr = String(sr.catSpec);
+      if (sr._cStr !== cStr) { sr._cStr = cStr; sr.catTd.textContent = cStr; }
+      const gStr = sr.gain > 0.04 ? '+' + sr.gain.toFixed(1) : '0.0';
+      if (sr._gStr !== gStr) {
+        sr._gStr = gStr;
+        sr.gainTd.textContent = gStr;
+        sr.gainTd.className = sr.gain > 0.04 ? 'num gain-pos' : 'num gain-zero';
+      }
+      sr.tr.classList.toggle('src-selected', flt.sourceId === sr.id);
+    }
+    if (needSourceSort) reorderSourceDom();
+    srcActiveBadgeEl.textContent = flt.sourceId === -1 ? 'All 14 Sources' : `Filtered: ${SOURCES_DEF[flt.sourceId].name}`;
+  }
+
+  dirtyTabs.table = false;
+  recordPerf(t0, visible);
+}
+
+// STICKY METERS (GPU scaleX TRANSFORMS, ZERO LAYOUT REFLOW)
+const elMiniBear = document.getElementById('miniBear');
+const elMiniBearBar = document.getElementById('miniBearBar');
+const elMiniResto = document.getElementById('miniResto');
+const elMiniRestoBar = document.getElementById('miniRestoBar');
+const elMiniCat = document.getElementById('miniCat');
+const elMiniCatBar = document.getElementById('miniCatBar');
+const elMiniSteps = document.getElementById('miniSteps');
+const ALL_STEP_IDS = [...new Set(STOPS.flatMap(s => s.items.map(i => i.id)))];
+
+function calcSpecSummary(rows) {
+  let bis = 0, max = 0, live = 0;
+  for (let i = 0; i < rows.length; i++) {
+    bis += rows[i].bisScore;
+    max += rows[i].tgtScore;
+    live += slotLiveScore(rows[i]);
+  }
+  return { bis, max, live, pct: (live / bis) * 100, maxPct: (max / bis) * 100 };
+}
+
+function initMathCards() {
+  const b = calcSpecSummary(BEAR_SLOTS), r = calcSpecSummary(RESTO_SLOTS), c = calcSpecSummary(CAT_SLOTS);
+  document.getElementById('mathBearText').innerHTML =
+    `True Pre-BiS: ${b.bis.toFixed(1)} pts (28.8h). Max-Eff: <strong>${b.max.toFixed(1)} (${b.maxPct.toFixed(1)}%)</strong> in 8.8h (only <strong>${(b.max - b.bis).toFixed(1)} pts / ${(b.maxPct - 100).toFixed(1)}%</strong>, saves <strong>20.0h / 69%</strong>).`;
+  document.getElementById('mathRestoText').innerHTML =
+    `True Pre-BiS: ${r.bis.toFixed(1)} pts (41.5h). Max-Eff: <strong>${r.max.toFixed(1)} (${r.maxPct.toFixed(1)}%)</strong> in 11.9h (only <strong>${(r.max - r.bis).toFixed(1)} pts / ${(r.maxPct - 100).toFixed(1)}%</strong>, saves <strong>29.6h / 71%</strong>).`;
+  document.getElementById('mathCatText').innerHTML =
+    `True Pre-BiS: ${c.bis.toFixed(1)} pts. Max-Eff: <strong>${c.max.toFixed(1)} (${c.maxPct.toFixed(1)}%)</strong>: almost all drops (Dawn Armor, Baron Cape, Doomsaw, Wyrmthalak, Assassin Waist) come from the same L60 dungeon wings + Reals!`;
+}
+
+function updateMeters() {
+  const b = calcSpecSummary(BEAR_SLOTS), r = calcSpecSummary(RESTO_SLOTS), c = calcSpecSummary(CAT_SLOTS);
+  let doneSteps = 0;
+  for (let i = 0; i < ALL_STEP_IDS.length; i++) if (state[ALL_STEP_IDS[i]]) doneSteps++;
+
+  elMiniBear.textContent = `${b.pct.toFixed(1)}%`;
+  elMiniBearBar.style.transform = `scaleX(${Math.min(1, b.pct / 100).toFixed(4)})`;
+  elMiniResto.textContent = `${r.pct.toFixed(1)}%`;
+  elMiniRestoBar.style.transform = `scaleX(${Math.min(1, r.pct / 100).toFixed(4)})`;
+  elMiniCat.textContent = `${c.pct.toFixed(1)}%`;
+  elMiniCatBar.style.transform = `scaleX(${Math.min(1, c.pct / 100).toFixed(4)})`;
+  elMiniSteps.textContent = `${doneSteps}/${ALL_STEP_IDS.length}`;
+}
+
+// CHARACTER SHEET [C] (LAZY RENDERED ONLY WHEN VISIBLE)
 function makeSlotTile(r) {
   const done = !!state[r.id];
   const liveSc = slotLiveScore(r);
@@ -756,22 +1690,22 @@ function makeSlotTile(r) {
   const curNote = done
     ? `At Target (${liveSc.toFixed(1)} pts)`
     : (r.midId && state[r.midId])
-      ? `Interim: ${r.midName} (${r.midScore.toFixed(1)}) → ${r.tgtScore.toFixed(1)}`
+      ? `Interim: ${r.midName} (${r.midScore.toFixed(1)}) -> ${r.tgtScore.toFixed(1)}`
       : (r.slideFrom && state[r.slideFrom])
-        ? `Second Wind (${r.slideScore.toFixed(1)}) slid here → ${r.tgtScore.toFixed(1)}`
-        : `Now: ${r.curName} (${r.curScore.toFixed(1)}) → ${r.tgtScore.toFixed(1)}`;
+        ? `Second Wind (${r.slideScore.toFixed(1)}) slid here -> ${r.tgtScore.toFixed(1)}`
+        : `Now: ${r.curName} (${r.curScore.toFixed(1)}) -> ${r.tgtScore.toFixed(1)}`;
 
   const lbl = document.createElement('label');
   lbl.className = 'pd-slot' + (done ? ' is-done' : '');
   lbl.innerHTML = `
     <div class="wow-icon-wrap q${q} ${done ? 'done-ring' : ''}">
-      <img class="wow-icon" src="${iconUrl(showId)}" alt="${r.tgtName}" onerror="this.onerror=null;this.src='${FALLBACK_SVG}'">
+      <img class="wow-icon" width="36" height="36" decoding="async" src="${iconUrl(showId)}" alt="${r.tgtName}" onerror="this.onerror=null;this.src='${FALLBACK_SVG}'">
       ${done ? '<span class="done-pip">✓</span>' : ''}
     </div>
     <div class="pd-slot-body">
       <div class="pd-slot-head">
         <span class="pd-slot-label">${r.slot} · ${r.where}</span>
-        ${fmtDiff(diffTrueBis)}
+        ${fmtDiffLong(diffTrueBis)}
       </div>
       <div class="pd-tgt-name">${whItem(r.tgtId, r.tgtName)}</div>
       <div class="pd-meta-row">${curNote}</div>
@@ -787,19 +1721,24 @@ function renderPaperDoll() {
   const left = document.getElementById('pdLeft');
   const right = document.getElementById('pdRight');
   const center = document.getElementById('pdCenter');
-  left.innerHTML = '';
-  right.innerHTML = '';
 
-  rows.slice(0, 8).forEach(r => { if (!(activeFilter === 'remaining' && state[r.id])) left.appendChild(makeSlotTile(r)); });
-  rows.slice(8, 16).forEach(r => { if (!(activeFilter === 'remaining' && state[r.id])) right.appendChild(makeSlotTile(r)); });
+  const lFrag = document.createDocumentFragment();
+  const rFrag = document.createDocumentFragment();
+  for (let i = 0; i < 8; i++) if (!(remOnlyOtherTabs && state[rows[i].id])) lFrag.appendChild(makeSlotTile(rows[i]));
+  for (let i = 8; i < 16; i++) if (!(remOnlyOtherTabs && state[rows[i].id])) rFrag.appendChild(makeSlotTile(rows[i]));
+  left.replaceChildren(lFrag);
+  right.replaceChildren(rFrag);
 
-  const bis = rows.reduce((a, r) => a + r.bisScore, 0);
-  const maxEff = rows.reduce((a, r) => a + r.tgtScore, 0);
-  const live = rows.reduce((a, r) => a + slotLiveScore(r), 0);
+  let bis = 0, maxEff = 0, live = 0, doneCount = 0;
+  for (let i = 0; i < rows.length; i++) {
+    bis += rows[i].bisScore;
+    maxEff += rows[i].tgtScore;
+    live += slotLiveScore(rows[i]);
+    if (state[rows[i].id]) doneCount++;
+  }
   const livePct = (live / bis) * 100;
   const maxPct = (maxEff / bis) * 100;
   const diffPts = maxEff - bis;
-  const doneCount = rows.filter(r => state[r.id]).length;
 
   const meta = activeSpec === 'bear'
     ? { cls: 'bear-theme', bar: 'bar-bear', emoji: '🐻', label: 'Feral Bear Tank', save: 'Saves 20.0h (69%)' }
@@ -813,7 +1752,7 @@ function renderPaperDoll() {
     <h2 class="pd-char-name">Aoe-Ceo</h2>
     <div class="pd-char-sub">L60 Night Elf Druid · ${meta.label}</div>
     <div class="pd-big-pct" id="pdBigPct">${livePct.toFixed(1)}%</div>
-    <div class="pd-bar-dark"><div class="pd-bar-fill ${meta.bar}" style="width:${livePct.toFixed(1)}%"></div></div>
+    <div class="pd-bar-dark"><div class="pd-bar-fill ${meta.bar}" style="transform:scaleX(${Math.min(1, livePct / 100).toFixed(4)})"></div></div>
     <div class="pd-stat-box">
       <div class="pd-stat-line"><span>Live Score</span><strong>${live.toFixed(1)} / ${bis.toFixed(1)}</strong></div>
       <div class="pd-stat-line"><span>Max-Eff Target</span><strong>${maxEff.toFixed(1)} (${maxPct.toFixed(1)}%)</strong></div>
@@ -830,87 +1769,21 @@ function renderPaperDoll() {
     btn.classList.remove('active-bear', 'active-resto', 'active-cat');
     if (sp === activeSpec) btn.classList.add('active-' + sp);
   });
+  dirtyTabs.sheet = false;
 }
 
-function renderDensity() {
-  const container = document.getElementById('densityContainer');
-  container.innerHTML = '';
-
-  const ranked = DUNGEONS.map(d => {
-    const filtered = d.drops.filter(dr => {
-      if (activeFilter === 'remaining' && state[dr.id]) return false;
-      if (activeFilter === 'bear' && !dr.specs.includes('bear')) return false;
-      if (activeFilter === 'resto' && !dr.specs.includes('resto')) return false;
-      if (activeFilter === 'cat' && !dr.specs.includes('cat')) return false;
-      return true;
-    });
-    const rem = filtered.filter(dr => !state[dr.id]);
-    const rCnt = rem.filter(x => x.specs.includes('resto')).length;
-    const bCnt = rem.filter(x => x.specs.includes('bear')).length;
-    const cCnt = rem.filter(x => x.specs.includes('cat')).length;
-    return { ...d, filtered, remCount: rem.length, rCnt, bCnt, cCnt };
-  }).sort((a, b) => b.remCount - a.remCount);
-
-  ranked.forEach((d, idx) => {
-    if (!d.filtered.length) return;
-    const card = document.createElement('div');
-    card.className = 'card';
-    card.innerHTML = `
-      <div class="stop-header">
-        <div class="stop-title-wrap">
-          <span class="stop-num ${idx === 0 ? 'rank-gold' : ''}">#${idx + 1}</span>
-          <h3>${d.name}</h3>
-        </div>
-        <div class="stop-meta">
-          <span class="badge b-pts">${d.remCount} drops left</span>
-          <span class="badge b-resto">🌿 ${d.rCnt}</span>
-          <span class="badge b-bear">🐻 ${d.bCnt}</span>
-          <span class="badge b-cat">🐆 ${d.cCnt}</span>
-          <span class="badge b-time">${d.runTime} · ${d.reals}</span>
-        </div>
-      </div>
-      <div class="density-grid"></div>
-    `;
-    const grid = card.querySelector('.density-grid');
-    d.filtered.forEach(dr => {
-      const done = !!state[dr.id];
-      const q = itemQuality(dr.itemId);
-      const specBadges = dr.specs.map(sp =>
-        `<span class="badge b-${sp}">${sp === 'bear' ? '🐻 Bear' : sp === 'resto' ? '🌿 Resto' : '🐆 Cat'}</span>`
-      ).join('');
-      const lbl = document.createElement('label');
-      lbl.className = 'task-item' + (done ? ' is-done' : '');
-      lbl.innerHTML = `
-        <input type="checkbox" data-id="${dr.id}" ${done ? 'checked' : ''}>
-        <div class="wow-icon-wrap task-icon-sm q${q} ${done ? 'done-ring' : ''}">
-          <img class="wow-icon" src="${iconUrl(dr.itemId)}" alt="" onerror="this.onerror=null;this.src='${FALLBACK_SVG}'">
-        </div>
-        <div class="task-body">
-          <div class="task-top">${specBadges}<span class="badge b-time">${dr.boss}</span></div>
-          <div class="task-main">${whItem(dr.itemId, dr.name)}</div>
-          <div class="task-desc">${dr.pts}</div>
-        </div>
-      `;
-      grid.appendChild(lbl);
-    });
-    container.appendChild(card);
-  });
-}
-
+// ROUTE TAB (LAZY RENDERED ONLY WHEN VISIBLE)
 function renderStops() {
   const container = document.getElementById('stopsContainer');
-  container.innerHTML = '';
-  STOPS.forEach((st) => {
-    const visibleItems = st.items.filter((it) => {
-      if (activeFilter === 'remaining' && state[it.id]) return false;
-      if (activeFilter === 'resto' && it.spec !== 'resto') return false;
-      if (activeFilter === 'bear' && it.spec !== 'bear') return false;
-      if (activeFilter === 'cat' && it.spec !== 'bear') return false;
-      return true;
-    });
-    if (!visibleItems.length) return;
+  const frag = document.createDocumentFragment();
+  for (let s = 0; s < STOPS.length; s++) {
+    const st = STOPS[s];
+    const visibleItems = st.items.filter(it => !(remOnlyOtherTabs && state[it.id]));
+    if (!visibleItems.length) continue;
 
-    const doneInStop = st.items.filter(i => state[i.id]).length;
+    let doneInStop = 0;
+    for (let i = 0; i < st.items.length; i++) if (state[st.items[i].id]) doneInStop++;
+
     const card = document.createElement('div');
     card.className = 'card';
     card.innerHTML = `
@@ -922,13 +1795,14 @@ function renderStops() {
         <div class="stop-meta">
           <span class="badge b-time">${st.time}</span>
           <span class="badge b-done">${doneInStop} / ${st.items.length} done</span>
-          ${st.way ? `<button class="copy-btn" data-copy="${st.way}">🧭 Copy /way</button>` : ''}
+          ${st.way ? `<button class="copy-btn" type="button" data-copy="${st.way}">🧭 Copy /way</button>` : ''}
         </div>
       </div>
       <div class="task-list"></div>
     `;
     const list = card.querySelector('.task-list');
-    visibleItems.forEach((it) => {
+    for (let i = 0; i < visibleItems.length; i++) {
+      const it = visibleItems[i];
       const done = !!state[it.id];
       const q = itemQuality(it.iconId);
       const lbl = document.createElement('label');
@@ -936,7 +1810,7 @@ function renderStops() {
       lbl.innerHTML = `
         <input type="checkbox" data-id="${it.id}" ${done ? 'checked' : ''}>
         <div class="wow-icon-wrap task-icon-sm q${q} ${done ? 'done-ring' : ''}">
-          <img class="wow-icon" src="${iconUrl(it.iconId)}" alt="" onerror="this.onerror=null;this.src='${FALLBACK_SVG}'">
+          <img class="wow-icon" width="26" height="26" decoding="async" src="${iconUrl(it.iconId)}" alt="" onerror="this.onerror=null;this.src='${FALLBACK_SVG}'">
         </div>
         <div class="task-body">
           <div class="task-top">
@@ -949,111 +1823,251 @@ function renderStops() {
         </div>
       `;
       list.appendChild(lbl);
-    });
-    container.appendChild(card);
-  });
+    }
+    frag.appendChild(card);
+  }
+  container.replaceChildren(frag);
+  dirtyTabs.route = false;
 }
 
-function updateMeters() {
-  const calc = (rows) => {
-    const bis = rows.reduce((a, r) => a + r.bisScore, 0);
-    const max = rows.reduce((a, r) => a + r.tgtScore, 0);
-    const live = rows.reduce((a, r) => a + slotLiveScore(r), 0);
-    return { bis, max, live, pct: (live / bis) * 100, maxPct: (max / bis) * 100 };
-  };
-  const b = calc(BEAR_SLOTS), r = calc(RESTO_SLOTS), c = calc(CAT_SLOTS);
-  const allStepIds = [...new Set(STOPS.flatMap(s => s.items.map(i => i.id)))];
-  const doneSteps = allStepIds.filter(id => state[id]).length;
-
-  document.getElementById('miniBear').textContent = `${b.pct.toFixed(1)}%`;
-  document.getElementById('miniBearBar').style.width = `${b.pct.toFixed(1)}%`;
-  document.getElementById('miniResto').textContent = `${r.pct.toFixed(1)}%`;
-  document.getElementById('miniRestoBar').style.width = `${r.pct.toFixed(1)}%`;
-  document.getElementById('miniCat').textContent = `${c.pct.toFixed(1)}%`;
-  document.getElementById('miniCatBar').style.width = `${c.pct.toFixed(1)}%`;
-  document.getElementById('miniSteps').textContent = `${doneSteps}/${allStepIds.length}`;
-
-  document.getElementById('mathBearText').innerHTML =
-    `True Pre-BiS: ${b.bis.toFixed(1)} pts (28.8h). Max-Eff: <strong>${b.max.toFixed(1)} (${b.maxPct.toFixed(1)}%)</strong> in 8.8h — only <strong>${(b.max - b.bis).toFixed(1)} pts (${(b.maxPct - 100).toFixed(1)}%)</strong>, saves <strong>20.0h (69%)</strong>.`;
-  document.getElementById('mathRestoText').innerHTML =
-    `True Pre-BiS: ${r.bis.toFixed(1)} pts (41.5h). Max-Eff: <strong>${r.max.toFixed(1)} (${r.maxPct.toFixed(1)}%)</strong> in 11.9h — only <strong>${(r.max - r.bis).toFixed(1)} pts (${(r.maxPct - 100).toFixed(1)}%)</strong>, saves <strong>29.6h (71%)</strong>.`;
-  document.getElementById('mathCatText').innerHTML =
-    `True Pre-BiS: ${c.bis.toFixed(1)} pts. Max-Eff: <strong>${c.max.toFixed(1)} (${c.maxPct.toFixed(1)}%)</strong> — almost all drops (Dawn Armor, Baron Cape, Doomsaw, Wyrmthalak, Assassin Waist) come from the exact same 4 L60 dungeons + Reals!`;
+function copyText(text, btn) {
+  navigator.clipboard?.writeText(text).catch(() => {});
+  const orig = btn.textContent;
+  btn.textContent = 'Copied!';
+  btn.classList.add('copied');
+  setTimeout(() => { btn.textContent = orig; btn.classList.remove('copied'); }, 1400);
 }
 
 function renderScripts() {
   const grid = document.getElementById('scriptsGrid');
-  grid.innerHTML = '';
-  SCRIPTS.forEach((sc) => {
+  const frag = document.createDocumentFragment();
+  for (let i = 0; i < SCRIPTS.length; i++) {
+    const sc = SCRIPTS[i];
     const div = document.createElement('div');
     div.className = 'script-box';
     div.innerHTML = `
       <div class="script-top">
         <span class="script-name">${sc.name} (${sc.code.length}/255)</span>
-        <button class="copy-btn">Copy</button>
+        <button class="copy-btn" type="button">Copy</button>
       </div>
       <div class="script-code"></div>
     `;
     div.querySelector('.script-code').textContent = sc.code;
     div.querySelector('.copy-btn').addEventListener('click', (e) => copyText(sc.code, e.currentTarget));
-    grid.appendChild(div);
-  });
+    frag.appendChild(div);
+  }
+  grid.replaceChildren(frag);
 }
 
-function renderTabs() {
-  ['sheet', 'density', 'route', 'scripts'].forEach((t) => {
-    document.getElementById('panel-' + t).classList.toggle('hidden', activeTab !== t);
-  });
-  document.querySelectorAll('.tab-btn').forEach((btn) => {
+function renderActiveTab(opts) {
+  if (activeTab === 'table' && dirtyTabs.table) renderTables(opts || { metrics: true, sources: true, sortMaster: true, sortSources: true });
+  else if (activeTab === 'sheet' && dirtyTabs.sheet) renderPaperDoll();
+  else if (activeTab === 'route' && dirtyTabs.route) renderStops();
+}
+
+function switchTab(tab) {
+  activeTab = tab;
+  const tabs = ['table', 'sheet', 'route', 'scripts'];
+  for (let i = 0; i < tabs.length; i++) {
+    document.getElementById('panel-' + tabs[i]).classList.toggle('hidden', activeTab !== tabs[i]);
+  }
+  document.querySelectorAll('.tab-btn').forEach(btn => {
     const isAct = btn.getAttribute('data-tab') === activeTab;
     btn.classList.toggle('active', isAct);
     btn.setAttribute('aria-selected', isAct ? 'true' : 'false');
   });
+  document.getElementById('remToggleBtn').classList.toggle('hidden', activeTab === 'table' || activeTab === 'scripts');
+  renderActiveTab();
 }
 
-function renderAll() {
-  renderPaperDoll();
-  renderDensity();
-  renderStops();
-  updateMeters();
-  renderTabs();
-}
-
-document.addEventListener('change', (e) => {
-  if (e.target.matches('input[type="checkbox"][data-id]')) {
-    const id = e.target.getAttribute('data-id');
-    state[id] = e.target.checked;
-    saveState();
-    renderAll();
+function updateSourceHighlightOnly() {
+  for (let i = 0; i < SOURCE_ROWS.length; i++) {
+    SOURCE_ROWS[i].tr.classList.toggle('src-selected', flt.sourceId === SOURCE_ROWS[i].id);
   }
+  srcActiveBadgeEl.textContent = flt.sourceId === -1 ? 'All 14 Sources' : `Filtered: ${SOURCES_DEF[flt.sourceId].name}`;
+}
+
+function clearAllFilters() {
+  const specChanged = flt.spec !== 'all';
+  const roleChanged = flt.role !== 'all';
+  flt.spec = 'all'; flt.specMask = 7;
+  flt.typeId = -1; flt.sourceId = -1;
+  flt.role = 'all'; flt.slotId = -1;
+  flt.status = 'all'; flt.search = '';
+
+  document.querySelectorAll('#fSpecGroup button').forEach(b => {
+    b.className = b.dataset.fspec === 'all' ? 'pill active' : 'pill';
+  });
+  document.querySelectorAll('#fTypeGroup button').forEach(b => {
+    b.classList.toggle('active', b.dataset.ftype === 'all');
+  });
+  document.getElementById('fSourceSelect').value = 'all';
+  document.getElementById('fRoleSelect').value = 'all';
+  document.getElementById('fSlotSelect').value = 'all';
+  document.getElementById('fStatusSelect').value = 'all';
+  document.getElementById('fSearchInput').value = '';
+  if (specChanged || roleChanged) {
+    renderTables({ metrics: specChanged, sources: true, sortMaster: specChanged, sortSources: true });
+  } else {
+    updateSourceHighlightOnly();
+    filterMasterOnly();
+  }
+}
+
+// SINGLE DELEGATED EVENT LISTENERS (ZERO PER-ROW LISTENERS!)
+document.addEventListener('change', (e) => {
+  const t = e.target;
+  if (t.matches('input[type="checkbox"][data-id]')) {
+    const id = t.dataset.id;
+    state[id] = t.checked;
+    scheduleSave();
+    dirtyTabs.table = true; dirtyTabs.sheet = true; dirtyTabs.route = true;
+    updateMeters();
+    const needSort = masterSort.col === 'gain' || masterSort.col === 'done';
+    const needSrcSort = sourceSort.col === 'left' || sourceSort.col === 'gain' || sourceSort.col === 'bear' || sourceSort.col === 'resto' || sourceSort.col === 'catSpec';
+    renderActiveTab({ metrics: true, sources: true, sortMaster: needSort, sortSources: needSrcSort });
+    return;
+  }
+  if (t.id === 'fSourceSelect') {
+    flt.sourceId = t.value === 'all' ? -1 : (SOURCE_BY_NAME[t.value]?.id ?? -1);
+    updateSourceHighlightOnly();
+    filterMasterOnly();
+    return;
+  }
+  if (t.id === 'fRoleSelect') {
+    flt.role = t.value;
+    renderTables({ metrics: false, sources: true, sortMaster: false, sortSources: true });
+    return;
+  }
+  if (t.id === 'fSlotSelect') {
+    flt.slotId = t.value === 'all' ? -1 : (SLOT_IDX[t.value] ?? -1);
+    filterMasterOnly();
+    return;
+  }
+  if (t.id === 'fStatusSelect') {
+    flt.status = t.value;
+    filterMasterOnly();
+  }
+});
+
+document.getElementById('fSearchInput').addEventListener('input', (e) => {
+  flt.search = e.target.value.trim().toLowerCase();
+  filterMasterOnly();
 });
 
 document.addEventListener('click', (e) => {
   if (e.target.closest('a')) return;
+
   const copyBtn = e.target.closest('button[data-copy]');
-  if (copyBtn) { copyText(copyBtn.getAttribute('data-copy'), copyBtn); return; }
+  if (copyBtn) { copyText(copyBtn.dataset.copy, copyBtn); return; }
+
   const tabBtn = e.target.closest('.tab-btn[data-tab]');
-  if (tabBtn) { activeTab = tabBtn.getAttribute('data-tab'); renderTabs(); return; }
+  if (tabBtn) { switchTab(tabBtn.dataset.tab); return; }
+
   const specBtn = e.target.closest('.spec-btn[data-spec]');
-  if (specBtn) { activeSpec = specBtn.getAttribute('data-spec'); renderPaperDoll(); return; }
-  const pill = e.target.closest('.pill[data-filter]');
-  if (pill) {
-    document.querySelectorAll('.pill[data-filter]').forEach(p => p.classList.remove('active'));
-    pill.classList.add('active');
-    activeFilter = pill.getAttribute('data-filter');
-    if (activeFilter === 'resto' || activeFilter === 'bear' || activeFilter === 'cat') activeSpec = activeFilter;
-    renderAll();
+  if (specBtn) { activeSpec = specBtn.dataset.spec; renderPaperDoll(); return; }
+
+  const fSpecBtn = e.target.closest('#fSpecGroup button[data-fspec]');
+  if (fSpecBtn) {
+    const sp = fSpecBtn.dataset.fspec;
+    if (flt.spec === sp) return;
+    flt.spec = sp;
+    flt.specMask = sp === 'all' ? 7 : SPEC_BIT[sp];
+    document.querySelectorAll('#fSpecGroup button').forEach(b => {
+      b.className = 'pill';
+      if (b.dataset.fspec === sp) b.classList.add(sp === 'all' ? 'active' : 'active-' + sp);
+    });
+    const needSort = masterSort.col === 'gain' || masterSort.col === 'score' || masterSort.col === 'diff';
+    renderTables({ metrics: true, sources: true, sortMaster: needSort, sortSources: true });
+    return;
+  }
+
+  const fTypeBtn = e.target.closest('#fTypeGroup button[data-ftype]');
+  if (fTypeBtn) {
+    const tp = fTypeBtn.dataset.ftype;
+    flt.typeId = tp === 'all' ? -1 : (TYPE_IDX[tp] ?? -1);
+    document.querySelectorAll('#fTypeGroup button').forEach(b => {
+      b.classList.toggle('active', b.dataset.ftype === tp);
+    });
+    filterMasterOnly();
+    return;
+  }
+
+  // Click sortable column header on Master Table
+  const mTh = e.target.closest('#masterTable thead th[data-sort]');
+  if (mTh) {
+    const col = mTh.dataset.sort;
+    if (masterSort.col === col) masterSort.dir = -masterSort.dir;
+    else {
+      masterSort.col = col;
+      masterSort.dir = (col === 'gain' || col === 'score' || col === 'diff') ? -1 : 1;
+    }
+    updateSortHeaders('masterTable', masterSort);
+    sortMasterOnly();
+    return;
+  }
+
+  // Click sortable column header on Source Breakdown Summary Table
+  const sTh = e.target.closest('#sourceTable thead th[data-sort]');
+  if (sTh) {
+    const col = sTh.dataset.sort;
+    if (sourceSort.col === col) sourceSort.dir = -sourceSort.dir;
+    else {
+      sourceSort.col = col;
+      sourceSort.dir = (col === 'name' || col === 'cat' || col === 'time' || col === 'rng') ? 1 : -1;
+    }
+    updateSortHeaders('sourceTable', sourceSort);
+    sortSourceOnly();
+    return;
+  }
+
+  // Click row in Source Breakdown Summary Table to filter Master Table
+  const srcTr = e.target.closest('#sourceTbody tr[data-source-id]');
+  if (srcTr) {
+    const sid = Number(srcTr.dataset.sourceId);
+    flt.sourceId = (flt.sourceId === sid) ? -1 : sid;
+    document.getElementById('fSourceSelect').value = flt.sourceId === -1 ? 'all' : SOURCES_DEF[flt.sourceId].name;
+    updateSourceHighlightOnly();
+    filterMasterOnly();
+    return;
+  }
+
+  if (e.target.closest('#clearFiltersBtn') || e.target.closest('[data-action="clear-filters"]')) {
+    clearAllFilters();
+    return;
+  }
+
+  if (e.target.closest('#toggleSummaryBtn')) {
+    summaryVisible = !summaryVisible;
+    document.getElementById('sourceTableWrap').classList.toggle('hidden', !summaryVisible);
+    document.getElementById('toggleSummaryBtn').textContent = summaryVisible ? 'Hide Summary' : 'Show Summary';
+    return;
+  }
+
+  if (e.target.closest('#remToggleBtn')) {
+    remOnlyOtherTabs = !remOnlyOtherTabs;
+    const b = document.getElementById('remToggleBtn');
+    b.classList.toggle('active', remOnlyOtherTabs);
+    dirtyTabs.sheet = true; dirtyTabs.route = true;
+    renderActiveTab();
+    return;
+  }
+
+  if (e.target.closest('#resetBtn')) {
+    state = defaultState();
+    scheduleSave();
+    dirtyTabs.table = true; dirtyTabs.sheet = true; dirtyTabs.route = true;
+    updateMeters();
+    renderActiveTab({ metrics: true, sources: true, sortMaster: true, sortSources: true });
   }
 });
 
-document.getElementById('resetBtn').addEventListener('click', () => {
-  state = defaultState();
-  saveState();
-  renderAll();
-});
-
+// INIT ONCE
+buildMasterRowPool();
 renderScripts();
-renderAll();
+initMathCards();
+updateMeters();
+renderTables({ metrics: true, sources: true, sortMaster: true, sortSources: true });
 </script>
 </body>
 </html>
