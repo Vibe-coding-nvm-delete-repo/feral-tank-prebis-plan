@@ -542,7 +542,7 @@
   <main>
     <!-- TAB 1 (DEFAULT): BROKEN-DOWN ALL-SOURCES SORTABLE MASTER TABLE -->
     <section id="panel-table">
-      <!-- Source Breakdown Summary Table (14 Separate Wings & Non-Dungeon Sources) -->
+      <!-- Source Breakdown Summary Table (19 Separate Wings & Non-Dungeon Sources) -->
       <div class="card" id="sourceSummaryCard">
         <div class="stop-header">
           <div>
@@ -632,13 +632,13 @@
           <button class="btn-ghost" id="clearFiltersBtn" type="button">Clear Filters</button>
 
           <div class="telemetry-pill" id="tableTelemetry">
-            <span id="rowCountText">83 / 83 items</span>
+            <span id="rowCountText">97 / 97 items</span>
             <span class="telemetry-ms" id="perfMsText">0.00 ms</span>
           </div>
         </div>
       </div>
 
-      <!-- Master Pre-BiS Items Table (All 83 Unique Items Across All Sources & Specs) -->
+      <!-- Master Pre-BiS Items Table (All 97 Unique Items Across All Sources & Specs) -->
       <div class="card" style="padding:12px 14px">
         <div class="table-scroll">
           <table class="data-table" id="masterTable">
@@ -876,8 +876,8 @@ const ITEM_SOURCE_MAP = {
   18531: { source: 'Dire Maul North', type: 'Dungeon Drop', boss: 'Gordok Tribute Chest' },
   18507: { source: 'Dire Maul North', type: 'Dungeon Drop', boss: 'Captain Kromcrush' },
   252483: { source: 'Dire Maul North', type: 'Dungeon Drop', boss: 'Gordok Ogre-Mage' },
-  18368: { source: 'Dire Maul North', type: 'Dungeon Quest', boss: 'Quest: Unfinished Gordok Business (100%)' },
-  18369: { source: 'Dire Maul North', type: 'Dungeon Quest', boss: 'Quest: Unfinished Gordok Business (100%)' },
+  18368: { source: 'Dire Maul North', type: 'Dungeon Quest', boss: 'Quest: Unfinished Gordok Business (DM North -> DM West)' },
+  18369: { source: 'Dire Maul North', type: 'Dungeon Quest', boss: 'Quest: Unfinished Gordok Business (DM North -> DM West)' },
   18525: { source: 'Dire Maul North', type: 'Dungeon Drop', boss: 'King Gordok' },
   // Dire Maul East (4)
   18327: { source: 'Dire Maul East', type: 'Dungeon Drop', boss: 'Alzzin the Wildshaper' },
@@ -994,7 +994,7 @@ const QUEST_ALTS = [
   { itemId: 12548, name: "Magni's Will", slot: 'Finger 2', stateId: 'q_brd_ring', uses: [{ spec: 'cat', score: 17.8, slotId: 'c_ring2' }, { spec: 'bear', score: 16.3, slotId: 'b_ring2' }] },
   { itemId: 18369, name: "Gordok's Handwraps", slot: 'Hands', stateId: 'q_dmn_wraps', uses: [{ spec: 'resto', score: 31.4, slotId: 'r_hands' }] },
   { itemId: 18420, name: 'Bonecrusher', slot: 'Weapon 2H', stateId: 'q_dmw_mace', uses: [{ spec: 'cat', score: 297.4, slotId: 'c_weapon' }, { spec: 'bear', score: 282.8, slotId: 'b_weapon' }] },
-  { itemId: 18491, name: 'Lorespinner', slot: 'Weapon 2H', stateId: 'q_dme_wep', uses: [{ spec: 'resto', score: 148.6, slotId: 'r_weapon' }] },
+  { itemId: 18491, name: 'Lorespinner', slot: 'Main Hand', stateId: 'q_dme_wep', uses: [{ spec: 'resto', score: 148.6, slotId: 'r_weapon' }] },
   { itemId: 18470, name: "Royal Seal of Eldre'Thalas", slot: 'Trinket 2', stateId: 'q_dmw_book', uses: [{ spec: 'resto', score: 24.6, slotId: 'r_trink2' }] },
   { itemId: 15861, name: 'Swiftfoot Treads', slot: 'Feet', stateId: 'q_lbrs_feet', uses: [{ spec: 'cat', score: 18.9, slotId: 'c_feet' }] },
   { itemId: 21319, name: 'Gloves of the Pathfinder', slot: 'Hands', stateId: 'q_ws_hands', uses: [{ spec: 'cat', score: 21.7, slotId: 'c_hands' }] },
@@ -1042,8 +1042,8 @@ const QUEST_LEGS = [
         id: 'q_deadliest', itemId: 260212, specs: ['resto', 'cat'], ahSkip: true,
         badge: '55.9 Resto Head OR 100% Cat BiS Hands (24.3)', saves: 'Skips AH Living Crown (Resto) OR AH Devilsaur Gauntlets (Cat)',
         title: `${whQuest(89015, 'Deadliest Catch')} -> ${whItem(260212, 'Bad Hat')} or ${whItem(260211, 'Panic Hands')}`,
-        chain: `<s>${whQuest(89001, 'Home on the Range')} (DONE!)</s> -> ${whQuest(89013, "Gettin' Buzzed")} -> ${whQuest(89228, 'Winter Frontier Fishery')} -> ${whQuest(89015, 'Deadliest Catch')}.`,
-        where: 'Start directly at Step 2 with Innkeeper Berdun Cliffbrew in Talrendis Point.',
+        chain: `<s>${whQuest(89001, 'Home on the Range')} (DONE!)</s> -> ${whQuest(89228, 'Winter Frontier Fishery')} -> ${whQuest(89015, 'Deadliest Catch')} (note: ${whQuest(89013, "Gettin' Buzzed")} is an optional side branch, not required!).`,
+        where: 'Start directly at Winter Frontier Fishery with Innkeeper Berdun Cliffbrew in Talrendis Point.',
         ways: [{ lbl: 'Berdun Cliffbrew', cmd: '/way Azshara 12.6 77.4 Berdun Cliffbrew' }],
         pick: 'CHOICE: Pick Bad Hat (55.9 Resto Head) to skip buying expensive AH Living Crown right now (and grab free Cat Hands in DM North), OR pick Panic Hands (24.3 = 100% True Cat BiS!) if you plan to buy Living Crown / farm Strat UD Crimson Felt Hat.',
         safe: false,
@@ -1052,11 +1052,11 @@ const QUEST_LEGS = [
         id: 'q_az_tablet', itemId: 260205, specs: ['cat'], ahSkip: true,
         badge: '#2 Cat Trinket (12.2, Beats Blackhand!)', saves: 'Frees UBRS for Mark of Tyranny with 0 Cat loss',
         title: `${whQuest(89053, 'Your Final Reward')} -> ${whItem(260205, 'Highborne Research Tablet')}`,
-        chain: `${whQuest(88821, 'Making Contact')} -> Slithering Looters -> Highborne Tablets -> Murloc Thieves -> A Monumental Task -> ${whQuest(89053, 'Your Final Reward')}.`,
-        where: 'Accept Making Contact from Commander Truesong (20 yds from Berdun), then follow east to Saria Fairmoon in central Azshara.',
+        chain: `${whQuest(88807, 'Slay the Spitelash')} -> ${whQuest(88821, 'Making Contact')} -> ${whQuest(88917, 'Slithering Looters')} -> ${whQuest(88884, 'Highborne Tablets')} -> ${whQuest(89037, 'Murloc Thieves')} -> ${whQuest(89038, 'A Monumental Task')} -> ${whQuest(89053, 'Your Final Reward')}.`,
+        where: 'Start at Slay the Spitelash with Commander Truesong (20 yds from Berdun), then follow Making Contact east to Saria Fairmoon in central Azshara.',
         ways: [
-          { lbl: 'Commander Truesong', cmd: '/way Azshara 11.8 78.3 Commander Truesong' },
-          { lbl: 'Saria Fairmoon', cmd: '/way Azshara 50.5 42.7 Saria Fairmoon' },
+          { lbl: 'Commander Truesong', cmd: '/way Azshara 11.8 78.4 Commander Truesong' },
+          { lbl: 'Saria Fairmoon', cmd: '/way Azshara 50.6 42.7 Saria Fairmoon' },
         ],
         pick: "PICK Highborne Research Tablet (12.2 Cat Trinket, beats UBRS Blackhand's Breadth 11.9 so Bear can take Mark of Tyranny guilt-free!).",
         safe: false,
@@ -1065,23 +1065,23 @@ const QUEST_LEGS = [
   },
   {
     num: 'Leg 3', continent: 'Kalimdor', title: 'Feralas & Dire Maul 3-Wing Quest Sweep', time: '~30-35m / wing · +Reals',
-    travel: 'Fly south from Talrendis Point to Feathermoon Stronghold (Feralas) to grab DM East quest first, then run DM East, DM North Tribute, and DM West.',
+    travel: 'Fly south from Talrendis Point to Feathermoon Stronghold (Feralas) to grab DM East quest first. Run wings in this exact order: (1) DM East -> (2) DM North Tribute (accept Unfinished Gordok Business from friendly Captain Kromcrush) -> (3) DM West (kill Prince Tortheldrin ONCE to finish BOTH Treasure of the Shen\'dralar and Gordok\'s Gauntlet together!) -> turn in to Kromcrush.',
     quests: [
       {
         id: 'q_dme_wep', itemId: 18491, specs: ['resto'], ahSkip: true,
-        badge: '88% Resto Wep (148.6)', saves: 'Free instant Resto weapon before Strat Live',
+        badge: '88% Resto 1H Main Hand (148.6 + Off-Hand!)', saves: 'Free instant Resto 1H Dagger before Strat Live',
         title: `[DM East] ${whQuest(7488, "Lethtendris's Web")} -> ${whItem(18491, 'Lorespinner')}`,
         chain: `Optional breadcrumb ${whQuest(7494, 'Feathermoon Stronghold')} -> ${whQuest(7488, "Lethtendris's Web")} (kill Lethtendris in DM East while farming Whipvine Cord + Gloves of Restoration).`,
         where: 'Pick up BEFORE entering Dire Maul from Latronicus Moonspear in Feathermoon Stronghold.',
         ways: [{ lbl: 'Latronicus (Feralas)', cmd: '/way Feralas 30.4 46.2 Latronicus Moonspear' }],
-        pick: '100% guaranteed weapon reward from the exact DM East run you already need.', safe: true,
+        pick: '100% guaranteed 1H Main-Hand Dagger from the exact DM East run you already need (pairs with any free Off-Hand!).', safe: true,
       },
       {
         id: 'alt_18368', itemId: 18368, specs: ['cat', 'bear', 'resto'], ahSkip: true,
         badge: '95% Cat BiS (23.0) OR Resto Hands (31.4)', saves: 'Saves ~150g vs AH Devilsaur Gauntlets (23.4, -0.4)',
-        title: `[DM North] ${whQuest(7703, 'Unfinished Gordok Business')} -> ${whItem(18368, "Gordok's Gloves")} or ${whItem(18369, "Gordok's Handwraps")}`,
-        chain: `Clear King Gordok Tribute run (same run as Unyielding Maul + Boots of the Full Moon) -> talk to friendly Captain Kromcrush inside DM North for ${whQuest(7703, 'Unfinished Gordok Business')}.`,
-        where: 'Inside Dire Maul North (accepted & turned in right inside the wing after Tribute!).',
+        title: `[DM North -> DM West] ${whQuest(7703, 'Unfinished Gordok Business')} -> ${whItem(18368, "Gordok's Gloves")} or ${whItem(18369, "Gordok's Handwraps")}`,
+        chain: `Clear King Gordok Tribute run (same run as Unyielding Maul + Boots of the Full Moon) -> accept ${whQuest(7703, 'Unfinished Gordok Business')} from friendly Captain Kromcrush -> loot Gauntlet of Gordok Might from Prince Tortheldrin in DM West (same kill as Treasure of the Shen'dralar!) -> turn in to Kromcrush.`,
+        where: 'Accept in Dire Maul North (friendly Captain Kromcrush after Tribute), complete on Prince Tortheldrin in Dire Maul West, turn in back to Kromcrush.',
         ways: [{ lbl: 'Dire Maul Entrance', cmd: '/way Feralas 62.5 24.9 Dire Maul North' }],
         pick: "CHOICE: Pick Gordok's Gloves (23.0 = 95% Cat BiS + 31.4 Bear upgrade) to skip AH Devilsaur, OR Gordok's Handwraps (31.4 Resto Hands) if you already took Panic Hands in Azshara.",
         safe: false,
@@ -1199,8 +1199,12 @@ const QUEST_LEGS = [
         badge: 'Optional: 72% Bear Shoulders (27.4)', saves: 'Skips AH Stormshroud Shoulders (37.8) until Strat Live',
         title: `[Optional] ${whQuest(95798, 'The Web of Magic')} -> ${whItem(279879, 'Rune-Etched Epaulets')}`,
         chain: `${whQuest(203, 'The Second Rebellion')} -> ${whQuest(204, 'Bad Medicine')} -> ${whQuest(207, "Kurzen's Mystery")} -> ${whQuest(205, 'Troll Witchery')} -> ${whQuest(95786, 'An Acquaintance in Southshore')} -> ${whQuest(95788, 'Magics of the Drowned City')} -> ${whQuest(95798, 'The Web of Magic')}.`,
-        where: 'Starts at Rebel Camp (North Stranglethorn Vale) -> leads to Southshore & Abra Cadabra in Dalaran.',
-        ways: [{ lbl: 'Rebel Camp (STV)', cmd: '/way Stranglethorn Vale 38.0 3.3 Rebel Camp' }],
+        where: 'Starts at Rebel Camp (Sergeant Yohwa / Brother Nimetz, North Stranglethorn Vale) -> Loremaster Dibbs (Southshore) -> Abra Cadabra (Dalaran).',
+        ways: [
+          { lbl: 'Rebel Camp (STV)', cmd: '/way Stranglethorn Vale 38.0 3.3 Sergeant Yohwa' },
+          { lbl: 'Dibbs (Southshore)', cmd: '/way Hillsbrad Foothills 50.6 57.1 Loremaster Dibbs' },
+          { lbl: 'Abra Cadabra (Dalaran)', cmd: '/way Alterac Mountains 12.0 70.5 Abra Cadabra' },
+        ],
         pick: 'Easy solo L40 chain giving 27.4 Bear Shoulders (fills empty Bear Shoulder slot for 0g until Strat Live Balnazzar drops Wyrmtongue Shoulders 33.0!).',
         safe: true,
       },
@@ -1217,7 +1221,7 @@ const QUEST_LEGS = [
         chain: `(${whQuest(5542, 'Demon Dogs')}, ${whQuest(5543, 'Blood Tinged Skies')}, ${whQuest(5544, 'Carrion Grubbage')} ->) ${whQuest(5742, 'Redemption')} -> ${whQuest(5781, 'Of Forgotten Memories')} -> ${whQuest(5845, 'Of Lost Honor')} -> ${whQuest(5846, 'Of Love and Family')} -> ${whQuest(5848, 'Of Love and Family')} (Strat Live painting!) -> ${whQuest(5861, 'Find Myranda')} -> ${whQuest(5862, 'Scarlet Subterfuge')} -> ${whQuest(5944, 'In Dreams')}.`,
         where: 'Start at Tirion Fordring on the EPL western river bank; overlaps Myranda the Hag (WPL) right next to Marlene Redpath, plus 1 Strat Live painting click.',
         ways: [
-          { lbl: 'Tirion (EPL)', cmd: '/way Eastern Plaguelands 7.6 43.6 Tirion Fordring' },
+          { lbl: 'Tirion (EPL 1.60.1)', cmd: '/way Eastern Plaguelands 5.2 35.6 Tirion Fordring' },
           { lbl: 'Myranda (WPL)', cmd: '/way Western Plaguelands 50.8 77.9 Myranda the Hag' },
         ],
         pick: "CRITICAL PICK: Choose Fordring's Seal (44.3 = 100% Resto BiS!). Do NOT pick Mark of Fordring or Shimmering Platinum Warhammer.",
@@ -1230,7 +1234,7 @@ const QUEST_LEGS = [
         chain: `${whQuest(5149, "Pamela's Doll")} -> ${whQuest(5152, 'Auntie Marlene')} -> ${whQuest(5153, 'A Strange Historian')} -> ${whQuest(5154, 'Annals of Darrowshire')} -> ${whQuest(5210, 'Brother Carlin')} -> ${whQuest(5168, 'Heroes')} / ${whQuest(5181, 'Villains')} / ${whQuest(5206, 'Marauders of Darrowshire')} -> ${whQuest(5941, 'Return to Chromie')} -> ${whQuest(5721, 'The Battle of Darrowshire')} -> ${whQuest(5942, 'Hidden Treasures')}.`,
         where: "Start at Pamela Redpath (Darrowshire) -> Marlene Redpath (WPL, next to Myranda!) -> Chromie (Andorhal Inn upstairs) -> Carlin Redpath (Light's Hope Chapel).",
         ways: [
-          { lbl: 'Pamela (Darrowshire)', cmd: '/way Eastern Plaguelands 36.5 90.9 Pamela Redpath' },
+          { lbl: 'Pamela (EPL 1.60.1)', cmd: '/way Eastern Plaguelands 31.2 78.0 Pamela Redpath' },
           { lbl: 'Marlene (WPL)', cmd: '/way Western Plaguelands 49.2 78.6 Marlene Redpath' },
           { lbl: 'Chromie (WPL)', cmd: '/way Western Plaguelands 39.5 66.8 Chromie' },
         ],
@@ -1243,7 +1247,7 @@ const QUEST_LEGS = [
         title: `[Strat Live] ${whQuest(5265, 'The Argent Hold')} -> ${whItem(13249, 'Argent Crusader')}`,
         chain: `${whQuest(5251, 'The Archivist')} (kill Archivist Galford in Strat Live, same boss as Bear Ash Covered Boots! + burn archives) -> loot Head of Balnazzar -> ${whQuest(5262, 'The Truth Comes Crashing Down')} -> ${whQuest(5263, 'Above and Beyond')} -> ${whQuest(5264, 'Lord Maxwell Tyrosus')} -> ${whQuest(5265, 'The Argent Hold')}.`,
         where: "Pick up at Light's Hope Chapel (Duke Nicholas Zverenhoff) while turning in Brother Carlin -> turn in to Lord Maxwell Tyrosus right beside him.",
-        ways: [{ lbl: "Light's Hope Chapel", cmd: "/way Eastern Plaguelands 81.4 59.8 Light's Hope Chapel" }],
+        ways: [{ lbl: "Light's Hope (EPL 1.60.1)", cmd: "/way Eastern Plaguelands 71.9 48.4 Light's Hope Chapel" }],
         pick: 'Guaranteed 169.5 Resto 2H Staff (within 1.0 pt / 0.11% kit of Scholomance 1H+OH!).',
         safe: true,
       },
@@ -1262,7 +1266,7 @@ const QUEST_LEGS = [
 ];
 
 const SCRIPTS = [
-  { name: 'Quests 1 (Azshara + EPL)', code: `/run local f=C_QuestLog.IsQuestFlaggedCompleted for k,v in pairs({[89001]='HomeRange',[89013]='Buzzed',[89228]='Fishery',[89015]='Deadliest',[92065]='Blackmaw',[5944]='InDreams',[5942]='HiddenTr'})do print((f(k)and'DONE 'or'NEED ')..v)end` },
+  { name: 'Quests 1 (Azshara + EPL)', code: `/run local f=C_QuestLog.IsQuestFlaggedCompleted for k,v in pairs({[89001]='HomeRange',[89228]='Fishery',[89015]='Deadliest',[88807]='Spitelash',[92065]='Blackmaw',[5944]='InDreams',[5942]='HiddenTr'})do print((f(k)and'DONE 'or'NEED ')..v)end` },
   { name: 'Quests 2 (Dungeons + AV)', code: `/run local f=C_QuestLog.IsQuestFlaggedCompleted for k,v in pairs({[5251]='Archivist',[5265]='ArgentHold',[5102]='DrakkDemise',[7141]='BattleAV',[8271]='HeroAV',[7506]='DM_Book'})do print((f(k)and'DONE 'or'NEED ')..v)end` },
   { name: 'Quests 3 (Kalimdor AH-Skippers)', code: `/run local f=C_QuestLog.IsQuestFlaggedCompleted for k,v in pairs({[8464]='WinFall',[4261]='AncSprt',[89053]='FinRew',[7488]='LethWeb',[7703]='Gordok',[7462]='ShenDr',[9053]='BetIngr'})do print((f(k)and'DONE 'or'NEED ')..v)end` },
   { name: 'Quests 4 (EK AH-Skippers)', code: `/run local f=C_QuestLog.IsQuestFlaggedCompleted for k,v in pairs({[4363]='PrincSur',[4765]='Ridgew',[2994]='Sharpbk',[5243]='Houses',[95798]='WebMag'})do print((f(k)and'DONE 'or'NEED ')..v)end` },
@@ -1274,7 +1278,7 @@ const SCRIPTS = [
 
 // INTEGER-INDEXED ENUMS FOR ZERO-ALLOCATION O(1) FILTERING & SORTING
 const SPEC_BIT = { bear: 1, resto: 2, cat: 4 };
-const SLOT_ORDER = ['Head', 'Neck', 'Shoulder', 'Back', 'Chest', 'Wrist', 'Hands', 'Waist', 'Legs', 'Feet', 'Finger', 'Trinket', 'Weapon 2H', 'Idol'];
+const SLOT_ORDER = ['Head', 'Neck', 'Shoulder', 'Back', 'Chest', 'Wrist', 'Hands', 'Waist', 'Legs', 'Feet', 'Finger', 'Trinket', 'Main Hand', 'Weapon 2H', 'Idol'];
 const SLOT_IDX = Object.fromEntries(SLOT_ORDER.map((s, i) => [s, i]));
 const TYPE_LIST = ['Dungeon Drop', 'Dungeon Quest', 'Vendor (Reals)', 'AH / BoE', 'Zone Quest', 'PvP Quest', 'Owned'];
 const TYPE_IDX = Object.fromEntries(TYPE_LIST.map((t, i) => [t, i]));
@@ -1304,7 +1308,7 @@ function normSlot(slot) {
   return slot;
 }
 
-// COMPILE ALL 83 UNIQUE PRE-BIS ITEMS FROM CANONICAL SLOT DATA (SINGLE SOURCE OF TRUTH)
+// COMPILE ALL 97 UNIQUE PRE-BIS ITEMS FROM CANONICAL SLOT DATA (SINGLE SOURCE OF TRUTH)
 const MASTER_ITEMS = [];
 (function compileMasterItems() {
   const byId = new Map();
