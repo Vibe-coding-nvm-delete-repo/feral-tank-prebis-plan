@@ -403,22 +403,47 @@
       border-radius: 8px; padding: 7px 9px; font-size: 11.5px; font-weight: 700;
     }
 
-    /* Route & Scripts */
-    .task-list { display: flex; flex-direction: column; gap: 8px; }
-    .task-item {
-      display: flex; align-items: flex-start; gap: 10px;
-      padding: 10px 12px; background: var(--panel); border-radius: 10px;
-      cursor: pointer; transition: background 0.12s ease;
+    /* Route & Quest Playbook */
+    .route-hero {
+      background: linear-gradient(135deg, #eaf4f0 0%, #f6f3ec 100%);
+      border-radius: var(--radius); padding: 16px 18px; box-shadow: var(--shadow-sm); margin-bottom: 14px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
     }
-    .task-item:hover { background: #f1f5f3; }
-    .task-item.is-done { background: var(--success-bg); opacity: 0.78; }
-    .task-item.is-done .task-main { text-decoration: line-through; color: var(--muted); }
-    .task-item input[type="checkbox"] { width: 18px; height: 18px; margin-top: 4px; accent-color: var(--success); cursor: pointer; flex-shrink: 0; }
-    .task-icon-sm { width: 30px; height: 30px; border-radius: 7px; padding: 2px; flex-shrink: 0; margin-top: 1px; }
-    .task-body { flex: 1; min-width: 0; }
-    .task-top { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-bottom: 3px; }
-    .task-main { font-size: 14px; font-weight: 600; }
-    .task-desc { font-size: 12.5px; color: var(--muted); }
+    .leg-card {
+      background: var(--card); border-radius: var(--radius);
+      padding: 16px 18px; box-shadow: var(--shadow-sm); margin-bottom: 14px;
+      contain: layout style;
+    }
+    .leg-travel {
+      font-size: 12.5px; color: var(--muted); background: var(--panel);
+      padding: 8px 12px; border-radius: 9px; margin-bottom: 12px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .quest-list { display: flex; flex-direction: column; gap: 10px; }
+    .quest-card {
+      display: flex; align-items: flex-start; gap: 11px;
+      padding: 12px 13px; background: var(--panel); border-radius: 11px;
+      transition: background 0.1s ease;
+    }
+    .quest-card:hover { background: #f1f6f4; }
+    .quest-card.is-done { background: var(--success-bg); opacity: 0.82; }
+    .quest-card.is-done .q-title { text-decoration: line-through; color: var(--muted); }
+    .quest-card input[type="checkbox"] { width: 18px; height: 18px; margin-top: 4px; accent-color: var(--success); cursor: pointer; flex-shrink: 0; }
+    .q-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px; }
+    .q-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; }
+    .q-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+    .q-badges .badge { white-space: normal; line-height: 1.3; }
+    .q-title { font-size: 14.5px; font-weight: 700; color: var(--ink); }
+    .q-chain { font-size: 12px; color: var(--muted); background: var(--card); padding: 6px 9px; border-radius: 8px; line-height: 1.5; }
+    .q-chain strong { color: var(--ink); }
+    .q-where { font-size: 12.5px; color: var(--ink); line-height: 1.45; }
+    .q-pick { font-size: 12px; color: #78350f; background: var(--amber-bg); padding: 5px 9px; border-radius: 7px; font-weight: 600; }
+    .q-pick.is-safe { color: var(--success); background: var(--wash); }
+    .q-ways { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+    .pill-gold { background: var(--amber-bg); color: #78350f; }
+    .pill-gold:hover { background: #fde68a; }
+    .pill-gold.active { background: var(--amber); color: #fff; }
+    .task-icon-sm { width: 32px; height: 32px; border-radius: 7px; padding: 2px; flex-shrink: 0; margin-top: 1px; }
 
     .copy-btn {
       border: 0; background: var(--wash); color: var(--success);
@@ -493,7 +518,7 @@
         <div class="mini-track"><div class="mini-fill bar-cat" id="miniCatBar"></div></div>
       </div>
       <div class="mini-m">
-        Route <strong id="miniSteps">2/30</strong>
+        Quests <strong id="miniSteps">0/18</strong>
       </div>
     </div>
   </div>
@@ -504,7 +529,7 @@
     <div class="tabs" role="tablist">
       <button class="tab-btn active" data-tab="table" role="tab" aria-selected="true">📊 All Sources Table</button>
       <button class="tab-btn" data-tab="sheet" role="tab" aria-selected="false">🛡️ Character Sheet [C]</button>
-      <button class="tab-btn" data-tab="route" role="tab" aria-selected="false">🗺️ Route (Stops 1-6)</button>
+      <button class="tab-btn" data-tab="route" role="tab" aria-selected="false">🗺️ Quest Route (7 Legs)</button>
       <button class="tab-btn" data-tab="scripts" role="tab" aria-selected="false">⚡ /run Scripts &amp; Math</button>
     </div>
 
@@ -526,7 +551,7 @@
           </div>
           <div class="stop-meta">
             <span class="mobile-scroll-hint">Swipe table -></span>
-            <span class="badge b-pts" id="srcActiveBadge">All 14 Sources</span>
+            <span class="badge b-pts" id="srcActiveBadge">All 19 Sources</span>
             <button class="btn-ghost" id="toggleSummaryBtn" type="button">Hide Summary</button>
           </div>
         </div>
@@ -574,17 +599,19 @@
             <button class="pill" data-ftype="Zone Quest" type="button">Zone Quest</button>
             <button class="pill" data-ftype="PvP Quest" type="button">PvP Quest</button>
             <button class="pill" data-ftype="Owned" type="button">Owned</button>
+            <button class="pill pill-gold" id="fFreeQuestsBtn" type="button">✨ Free Quests Only (Skip AH)</button>
           </div>
         </div>
 
         <div class="filter-line">
           <select class="f-select" id="fSourceSelect" aria-label="Filter by specific wing or source">
-            <option value="all">All 14 Sources / Wings</option>
+            <option value="all">All 19 Sources / Wings</option>
           </select>
 
           <select class="f-select" id="fRoleSelect" aria-label="Filter by item role">
             <option value="all">All Roles</option>
             <option value="primary">Primary Target</option>
+            <option value="quest">Quest Alt (Skip AH)</option>
             <option value="boe">BoE / AH Alt</option>
             <option value="drop">Dungeon Alt</option>
             <option value="interim">Interim Upgrade</option>
@@ -660,8 +687,21 @@
       </div>
     </section>
 
-    <!-- TAB 3: ROUTE (STOPS 1-6) -->
+    <!-- TAB 3: OPTIMIZED ZERO-GOLD QUEST ROUTE (7 GEOGRAPHIC LEGS) -->
     <section id="panel-route" class="hidden">
+      <div class="route-hero">
+        <div>
+          <h3>🗺️ Optimized Zero-Gold Quest Route (Kalimdor -> Eastern Kingdoms)</h3>
+          <div class="sub-note">Every near-BiS and ballpark Pre-BiS quest ordered by continent and flight path to save AH gold across Bear, Resto, and Cat. Checkboxes sync live with the Master Table &amp; Character Sheet.</div>
+        </div>
+        <div class="filter-line" id="routeFilterBar">
+          <button class="pill active" data-rspec="all" type="button">All Specs</button>
+          <button class="pill" data-rspec="bear" type="button">🐻 Bear</button>
+          <button class="pill" data-rspec="resto" type="button">🌿 Resto</button>
+          <button class="pill" data-rspec="cat" type="button">🐆 Cat</button>
+          <button class="pill pill-gold" id="routeAhOnlyBtn" type="button">💰 AH-Skippers Only</button>
+        </div>
+      </div>
       <div id="stopsContainer"></div>
     </section>
 
@@ -705,7 +745,7 @@
   </main>
 
   <footer class="footer">
-    Synced with <a href="https://github.com/Vibe-coding-nvm-delete-repo/feral-tank-prebis-plan/issues/8" target="_blank" rel="noopener">GitHub Epic #8</a> · WoW Forever 1.60.1 · 14 Separated Sources · 83 Pre-BiS Items · Zero-Realloc Sub-ms Table · Saved locally in your browser.
+    Synced with <a href="https://github.com/Vibe-coding-nvm-delete-repo/feral-tank-prebis-plan/issues/8" target="_blank" rel="noopener">GitHub Epic #8</a> · WoW Forever 1.60.1 · 19 Separated Sources · 97 Pre-BiS Items · 7-Leg Quest Route · Zero-Realloc Sub-ms Table · Saved locally in your browser.
   </footer>
 </div>
 
@@ -713,7 +753,7 @@
 'use strict';
 
 const STORAGE_KEY = 'aoe_ceo_prebis_v3';
-const ICONS = {"812":{"icon":"inv_staff_29","q":4},"943":{"icon":"inv_staff_29","q":4},"1443":{"icon":"inv_jewelry_amulet_01","q":4},"2246":{"icon":"inv_jewelry_ring_05","q":4},"10020":{"icon":"inv_chest_cloth_08","q":2},"10153":{"icon":"inv_shoulder_24","q":2},"11819":{"icon":"inv_jewelry_talisman_06","q":3},"11821":{"icon":"inv_pants_09","q":3},"12551":{"icon":"inv_misc_cape_21","q":3},"12554":{"icon":"inv_gauntlets_32","q":3},"13060":{"icon":"inv_spear_08","q":3},"13091":{"icon":"inv_jewelry_talisman_08","q":3},"13102":{"icon":"inv_jewelry_ring_03","q":3},"13249":{"icon":"inv_staff_13","q":3},"13346":{"icon":"inv_chest_cloth_08","q":3},"13358":{"icon":"inv_shoulder_24","q":3},"13966":{"icon":"inv_jewelry_talisman_09","q":3},"14139":{"icon":"inv_shoulder_02","q":3},"14140":{"icon":"inv_misc_bandana_01","q":3},"14553":{"icon":"inv_belt_09","q":4},"15058":{"icon":"inv_shoulder_05","q":3},"15064":{"icon":"inv_chest_leather_04","q":3},"15065":{"icon":"inv_pants_wolf","q":3},"15786":{"icon":"inv_chest_leather_06","q":2},"15802":{"icon":"inv_boots_05","q":3},"15855":{"icon":"inv_jewelry_ring_26","q":3},"16058":{"icon":"inv_jewelry_ring_19","q":3},"18043":{"icon":"inv_boots_08","q":3},"18327":{"icon":"inv_belt_17","q":3},"18386":{"icon":"inv_pants_06","q":3},"18409":{"icon":"inv_gauntlets_17","q":3},"18507":{"icon":"inv_boots_05","q":3},"18510":{"icon":"inv_misc_cape_01","q":4},"18511":{"icon":"inv_misc_cape_20","q":4},"18531":{"icon":"inv_hammer_22","q":3},"18700":{"icon":"inv_bracer_07","q":3},"18716":{"icon":"inv_boots_08","q":3},"18723":{"icon":"inv_jewelry_necklace_01","q":3},"18736":{"icon":"inv_pants_12","q":3},"18744":{"icon":"inv_gauntlets_18","q":3},"19106":{"icon":"inv_spear_04","q":3},"22234":{"icon":"inv_shoulder_09","q":3},"22321":{"icon":"inv_misc_gem_bloodstone_01","q":3},"22334":{"icon":"inv_jewelry_ring_05","q":3},"23198":{"icon":"inv_relics_idolofferocity","q":3},"252466":{"icon":"inv_boots_cloth_20","q":3},"252485":{"icon":"inv_helmet_31","q":4},"252549":{"icon":"inv_gauntlets_21","q":3},"252551":{"icon":"inv_gauntlets_29","q":3},"252561":{"icon":"inv_helmet_32","q":4},"254125":{"icon":"inv_pants_06","q":2},"254131":{"icon":"inv_bracer_13","q":2},"260212":{"icon":"inv_helmet_50","q":3},"260216":{"icon":"inv_jewelry_ring_40","q":3},"272395":{"icon":"inv_belt_26","q":4},"272407":{"icon":"inv_jewelry_ring_60","q":3},"272413":{"icon":"inv_misc_cape_06","q":3},"272415":{"icon":"inv_misc_cape_16","q":3},"272428":{"icon":"talentspec_druid_feral_bear","q":3},"272429":{"icon":"inv_elemental_primal_life","q":3},"272438":{"icon":"inv_misc_blizzcon09_graphicscard","q":3},"272439":{"icon":"inv_misc_enggizmos_36","q":3},"275736":{"icon":"inv_misc_horn_03","q":3},"275738":{"icon":"inv_jewelry_ring_16","q":3},"275983":{"icon":"inv_jewelry_ring_11","q":4},"275984":{"icon":"inv_jewelry_ring_10","q":4},"276337":{"icon":"inv_jewelry_talisman_09","q":2},"276884":{"icon":"inv_bracer_07","q":3},"280070":{"icon":"inv_belt_26","q":3},"280074":{"icon":"inv_misc_foot_centaur","q":3},"286428":{"icon":"inv_jewelry_ring_33","q":3},"287040":{"icon":"inv_belt_09","q":3},"8300":{"icon":"inv_pants_06","q":2},"11626":{"icon":"inv_misc_cape_18","q":3},"11735":{"icon":"inv_helmet_46","q":3},"12553":{"icon":"inv_boots_02","q":3},"12583":{"icon":"inv_weapon_halberd_04","q":3},"12587":{"icon":"inv_helmet_46","q":3},"12963":{"icon":"inv_pants_06","q":3},"13089":{"icon":"inv_jewelry_amulet_07","q":3},"13116":{"icon":"inv_shoulder_18","q":3},"13120":{"icon":"inv_bracer_07","q":3},"13252":{"icon":"inv_belt_10","q":3},"13340":{"icon":"inv_misc_cape_20","q":3},"13944":{"icon":"inv_chest_chain_17","q":3},"13957":{"icon":"inv_gauntlets_09","q":3},"13965":{"icon":"inv_misc_armorkit_09","q":3},"15062":{"icon":"inv_pants_wolf","q":3},"15063":{"icon":"inv_gauntlets_26","q":3},"15411":{"icon":"inv_jewelry_talisman_07","q":3},"15418":{"icon":"inv_hammer_07","q":3},"15789":{"icon":"inv_misc_cape_16","q":2},"18368":{"icon":"inv_gauntlets_01","q":3},"18375":{"icon":"inv_bracer_07","q":3},"18381":{"icon":"inv_misc_eye_01","q":3},"18506":{"icon":"inv_boots_08","q":3},"19052":{"icon":"inv_boots_cloth_08","q":3},"19058":{"icon":"inv_shoulder_26","q":3},"19323":{"icon":"inv_hammer_13","q":4},"19325":{"icon":"inv_jewelry_ring_35","q":4},"22204":{"icon":"inv_bracer_10","q":3},"22241":{"icon":"inv_shoulder_07","q":3},"250619":{"icon":"inv_spear_05","q":3},"252474":{"icon":"inv_belt_43","q":3},"252483":{"icon":"inv_chest_leather_08","q":4},"252484":{"icon":"inv_chest_fur","q":4},"260205":{"icon":"inv_misc_stonetablet_10","q":2},"260211":{"icon":"inv_gauntlets_19","q":3},"270080":{"icon":"inv_bracer_09","q":2},"270124":{"icon":"inv_bracer_16","q":3},"272396":{"icon":"inv_belt_16","q":4},"272408":{"icon":"inv_jewelry_ring_01","q":3},"272414":{"icon":"inv_misc_cape_10","q":3},"272430":{"icon":"trade_archaeology_insect-in-amber","q":3},"274759":{"icon":"inv_misc_enggizmos_16","q":3},"275976":{"icon":"inv_jewelry_ring_25","q":4},"275981":{"icon":"inv_jewelry_ring_25","q":4},"277202":{"icon":"trade_archaeology_pendant-of-the-aqir","q":3},"279251":{"icon":"inv_misc_idol_04","q":4},"279253":{"icon":"inv_misc_bandana_03","q":4},"280078":{"icon":"inv_boots_08","q":3},"287020":{"icon":"inv_chest_leather_08","q":3},"18309":{"icon":"inv_gauntlets_20","q":3},"18525":{"icon":"inv_bracer_12","q":3},"11841":{"icon":"inv_pants_09","q":3},"18311":{"icon":"inv_staff_14","q":3},"11755":{"icon":"inv_misc_bandage_14","q":3},"18377":{"icon":"inv_gauntlets_21","q":3},"21836":{"icon":"inv_jewelry_ring_34","q":4},"18727":{"icon":"inv_helmet_51","q":3},"18389":{"icon":"inv_misc_cape_01","q":3}};
+const ICONS = {"812":{"icon":"inv_staff_29","q":4},"943":{"icon":"inv_staff_29","q":4},"1443":{"icon":"inv_jewelry_amulet_01","q":4},"2246":{"icon":"inv_jewelry_ring_05","q":4},"10020":{"icon":"inv_chest_cloth_08","q":2},"10153":{"icon":"inv_shoulder_24","q":2},"11819":{"icon":"inv_jewelry_talisman_06","q":3},"11821":{"icon":"inv_pants_09","q":3},"12551":{"icon":"inv_misc_cape_21","q":3},"12554":{"icon":"inv_gauntlets_32","q":3},"13060":{"icon":"inv_spear_08","q":3},"13091":{"icon":"inv_jewelry_talisman_08","q":3},"13102":{"icon":"inv_jewelry_ring_03","q":3},"13249":{"icon":"inv_staff_13","q":3},"13346":{"icon":"inv_chest_cloth_08","q":3},"13358":{"icon":"inv_shoulder_24","q":3},"13966":{"icon":"inv_jewelry_talisman_09","q":3},"14139":{"icon":"inv_shoulder_02","q":3},"14140":{"icon":"inv_misc_bandana_01","q":3},"14553":{"icon":"inv_belt_09","q":4},"15058":{"icon":"inv_shoulder_05","q":3},"15064":{"icon":"inv_chest_leather_04","q":3},"15065":{"icon":"inv_pants_wolf","q":3},"15786":{"icon":"inv_chest_leather_06","q":2},"15802":{"icon":"inv_boots_05","q":3},"15855":{"icon":"inv_jewelry_ring_26","q":3},"16058":{"icon":"inv_jewelry_ring_19","q":3},"18043":{"icon":"inv_boots_08","q":3},"18327":{"icon":"inv_belt_17","q":3},"18386":{"icon":"inv_pants_06","q":3},"18409":{"icon":"inv_gauntlets_17","q":3},"18507":{"icon":"inv_boots_05","q":3},"18510":{"icon":"inv_misc_cape_01","q":4},"18511":{"icon":"inv_misc_cape_20","q":4},"18531":{"icon":"inv_hammer_22","q":3},"18700":{"icon":"inv_bracer_07","q":3},"18716":{"icon":"inv_boots_08","q":3},"18723":{"icon":"inv_jewelry_necklace_01","q":3},"18736":{"icon":"inv_pants_12","q":3},"18744":{"icon":"inv_gauntlets_18","q":3},"19106":{"icon":"inv_spear_04","q":3},"22234":{"icon":"inv_shoulder_09","q":3},"22321":{"icon":"inv_misc_gem_bloodstone_01","q":3},"22334":{"icon":"inv_jewelry_ring_05","q":3},"23198":{"icon":"inv_relics_idolofferocity","q":3},"252466":{"icon":"inv_boots_cloth_20","q":3},"252485":{"icon":"inv_helmet_31","q":4},"252549":{"icon":"inv_gauntlets_21","q":3},"252551":{"icon":"inv_gauntlets_29","q":3},"252561":{"icon":"inv_helmet_32","q":4},"254125":{"icon":"inv_pants_06","q":2},"254131":{"icon":"inv_bracer_13","q":2},"260212":{"icon":"inv_helmet_50","q":3},"260216":{"icon":"inv_jewelry_ring_40","q":3},"272395":{"icon":"inv_belt_26","q":4},"272407":{"icon":"inv_jewelry_ring_60","q":3},"272413":{"icon":"inv_misc_cape_06","q":3},"272415":{"icon":"inv_misc_cape_16","q":3},"272428":{"icon":"talentspec_druid_feral_bear","q":3},"272429":{"icon":"inv_elemental_primal_life","q":3},"272438":{"icon":"inv_misc_blizzcon09_graphicscard","q":3},"272439":{"icon":"inv_misc_enggizmos_36","q":3},"275736":{"icon":"inv_misc_horn_03","q":3},"275738":{"icon":"inv_jewelry_ring_16","q":3},"275983":{"icon":"inv_jewelry_ring_11","q":4},"275984":{"icon":"inv_jewelry_ring_10","q":4},"276337":{"icon":"inv_jewelry_talisman_09","q":2},"276884":{"icon":"inv_bracer_07","q":3},"280070":{"icon":"inv_belt_26","q":3},"280074":{"icon":"inv_misc_foot_centaur","q":3},"286428":{"icon":"inv_jewelry_ring_33","q":3},"287040":{"icon":"inv_belt_09","q":3},"8300":{"icon":"inv_pants_06","q":2},"11626":{"icon":"inv_misc_cape_18","q":3},"11735":{"icon":"inv_helmet_46","q":3},"12553":{"icon":"inv_boots_02","q":3},"12583":{"icon":"inv_weapon_halberd_04","q":3},"12587":{"icon":"inv_helmet_46","q":3},"12963":{"icon":"inv_pants_06","q":3},"13089":{"icon":"inv_jewelry_amulet_07","q":3},"13116":{"icon":"inv_shoulder_18","q":3},"13120":{"icon":"inv_bracer_07","q":3},"13252":{"icon":"inv_belt_10","q":3},"13340":{"icon":"inv_misc_cape_20","q":3},"13944":{"icon":"inv_chest_chain_17","q":3},"13957":{"icon":"inv_gauntlets_09","q":3},"13965":{"icon":"inv_misc_armorkit_09","q":3},"15062":{"icon":"inv_pants_wolf","q":3},"15063":{"icon":"inv_gauntlets_26","q":3},"15411":{"icon":"inv_jewelry_talisman_07","q":3},"15418":{"icon":"inv_hammer_07","q":3},"15789":{"icon":"inv_misc_cape_16","q":2},"18368":{"icon":"inv_gauntlets_01","q":3},"18375":{"icon":"inv_bracer_07","q":3},"18381":{"icon":"inv_misc_eye_01","q":3},"18506":{"icon":"inv_boots_08","q":3},"19052":{"icon":"inv_boots_cloth_08","q":3},"19058":{"icon":"inv_shoulder_26","q":3},"19323":{"icon":"inv_hammer_13","q":4},"19325":{"icon":"inv_jewelry_ring_35","q":4},"22204":{"icon":"inv_bracer_10","q":3},"22241":{"icon":"inv_shoulder_07","q":3},"250619":{"icon":"inv_spear_05","q":3},"252474":{"icon":"inv_belt_43","q":3},"252483":{"icon":"inv_chest_leather_08","q":4},"252484":{"icon":"inv_chest_fur","q":4},"260205":{"icon":"inv_misc_stonetablet_10","q":2},"260211":{"icon":"inv_gauntlets_19","q":3},"270080":{"icon":"inv_bracer_09","q":2},"270124":{"icon":"inv_bracer_16","q":3},"272396":{"icon":"inv_belt_16","q":4},"272408":{"icon":"inv_jewelry_ring_01","q":3},"272414":{"icon":"inv_misc_cape_10","q":3},"272430":{"icon":"trade_archaeology_insect-in-amber","q":3},"274759":{"icon":"inv_misc_enggizmos_16","q":3},"275976":{"icon":"inv_jewelry_ring_25","q":4},"275981":{"icon":"inv_jewelry_ring_25","q":4},"277202":{"icon":"trade_archaeology_pendant-of-the-aqir","q":3},"279251":{"icon":"inv_misc_idol_04","q":4},"279253":{"icon":"inv_misc_bandana_03","q":4},"280078":{"icon":"inv_boots_08","q":3},"287020":{"icon":"inv_chest_leather_08","q":3},"18309":{"icon":"inv_gauntlets_20","q":3},"18525":{"icon":"inv_bracer_12","q":3},"11841":{"icon":"inv_pants_09","q":3},"18311":{"icon":"inv_staff_14","q":3},"11755":{"icon":"inv_misc_bandage_14","q":3},"18377":{"icon":"inv_gauntlets_21","q":3},"21836":{"icon":"inv_jewelry_ring_34","q":4},"18727":{"icon":"inv_helmet_51","q":3},"18389":{"icon":"inv_misc_cape_01","q":3},"22272":{"icon":"inv_chest_leather_08","q":3},"12548":{"icon":"inv_jewelry_ring_05","q":3},"18369":{"icon":"inv_gauntlets_06","q":3},"18420":{"icon":"inv_mace_02","q":3},"18491":{"icon":"inv_weapon_shortblade_21","q":3},"18470":{"icon":"inv_jewelry_talisman_10","q":3},"15861":{"icon":"inv_boots_07","q":2},"21319":{"icon":"inv_gauntlets_21","q":2},"11874":{"icon":"inv_shoulder_30","q":2},"9652":{"icon":"inv_pants_13","q":2},"13217":{"icon":"inv_jewelry_ring_30","q":2},"279879":{"icon":"inv_shoulder_25","q":3}};
 
 const FALLBACK_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(
   '<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36"><rect width="36" height="36" rx="6" fill="#243530"/><text x="18" y="23" text-anchor="middle" fill="#a7f3d0" font-family="Georgia,serif" font-size="16" font-weight="bold">✦</text></svg>'
@@ -806,48 +846,58 @@ const CAT_SLOTS = [
   { id: 'b_idol', slot: 'Idol', curName: 'Empty', curId: 0, curScore: 0.0, tgtName: 'Enraged Idol', tgtId: 272428, tgtScore: 0.7, bisScore: 0.7, where: 'Pix Xizzix (Shared Bear+Cat!)', dropAlt: { id: 23198, name: 'Idol of Brutality', score: 0.7, where: 'Strat UD Barthilas' }, preDone: false },
 ];
 
-// 14 BROKEN-DOWN SOURCES (EVERY DUNGEON WING + ALL NON-DUNGEON SOURCES SEPARATED)
+// 19 BROKEN-DOWN SOURCES (EVERY DUNGEON WING + ALL NON-DUNGEON SOURCES & BALLPARK QUEST ZONES SEPARATED)
 const SOURCES_DEF = [
-  { id: 0, name: 'Dire Maul North', cat: 'Dungeon Wing', mins: 30, timeLabel: '~30m', rng: '+Reals' },
-  { id: 1, name: 'Dire Maul East', cat: 'Dungeon Wing', mins: 30, timeLabel: '~30m', rng: '+Reals' },
-  { id: 2, name: 'Dire Maul West', cat: 'Dungeon Wing', mins: 35, timeLabel: '~35m', rng: '+Reals' },
+  { id: 0, name: 'Dire Maul North', cat: 'Dungeon Wing', mins: 30, timeLabel: '~30m', rng: '+Reals / Quest' },
+  { id: 1, name: 'Dire Maul East', cat: 'Dungeon Wing', mins: 30, timeLabel: '~30m', rng: '+Reals / Quest' },
+  { id: 2, name: 'Dire Maul West', cat: 'Dungeon Wing', mins: 35, timeLabel: '~35m', rng: '+Reals / Quest' },
   { id: 3, name: 'Stratholme Live', cat: 'Dungeon Wing', mins: 50, timeLabel: '~50m', rng: '+Reals / Quest' },
   { id: 4, name: 'Stratholme Undead', cat: 'Dungeon Wing', mins: 50, timeLabel: '~50m', rng: '+Reals' },
   { id: 5, name: 'UBRS', cat: 'Dungeon Wing', mins: 50, timeLabel: '~50m', rng: '+Reals / Quest' },
-  { id: 6, name: 'LBRS', cat: 'Dungeon Wing', mins: 50, timeLabel: '~50m', rng: '+Reals' },
-  { id: 7, name: 'Blackrock Depths', cat: 'Dungeon Wing', mins: 45, timeLabel: '~45m', rng: '+Reals' },
+  { id: 6, name: 'LBRS', cat: 'Dungeon Wing', mins: 50, timeLabel: '~50m', rng: '+Reals / Quest' },
+  { id: 7, name: 'Blackrock Depths', cat: 'Dungeon Wing', mins: 45, timeLabel: '~45m', rng: '+Reals / Quest' },
   { id: 8, name: 'Pix Xizzix (Reals)', cat: 'Vendor (Reals)', mins: 5, timeLabel: '~5m', rng: '0 RNG' },
   { id: 9, name: 'Auction House / BoE', cat: 'AH / BoE', mins: 5, timeLabel: '~5m', rng: '0 RNG (Gold)' },
   { id: 10, name: 'Eastern Plaguelands', cat: 'Zone Quest', mins: 90, timeLabel: '~90m', rng: '100% Quest' },
-  { id: 11, name: 'Azshara', cat: 'Zone Quest', mins: 15, timeLabel: '~15m', rng: '100% Quest' },
+  { id: 11, name: 'Azshara', cat: 'Zone Quest', mins: 25, timeLabel: '~25m', rng: '100% Quest' },
   { id: 12, name: 'Alterac Valley', cat: 'PvP Quest', mins: 45, timeLabel: '~45m', rng: '100% (1 Win)' },
   { id: 13, name: 'Owned / Equipped', cat: 'Owned', mins: 0, timeLabel: '0m', rng: 'Already Owned' },
+  { id: 14, name: 'Winterspring', cat: 'Zone Quest', mins: 15, timeLabel: '~15m', rng: '100% Quest' },
+  { id: 15, name: 'Felwood', cat: 'Zone Quest', mins: 20, timeLabel: '~20m', rng: '100% Quest' },
+  { id: 16, name: 'Sunken Temple', cat: 'Dungeon Wing', mins: 45, timeLabel: '~45m', rng: '100% Quest' },
+  { id: 17, name: 'The Hinterlands', cat: 'Zone Quest', mins: 25, timeLabel: '~25m', rng: '100% Quest' },
+  { id: 18, name: 'Stranglethorn / Dalaran', cat: 'Zone Quest', mins: 30, timeLabel: '~30m', rng: '100% Quest' },
 ];
 const SOURCE_BY_NAME = Object.fromEntries(SOURCES_DEF.map(s => [s.name, s]));
 
-// VERIFIED PRIMARY-SOURCE MAP FOR ALL 83 UNIQUE PRE-BIS ITEMS
+// VERIFIED PRIMARY-SOURCE MAP FOR ALL 97 UNIQUE PRE-BIS ITEMS
 const ITEM_SOURCE_MAP = {
-  // Dire Maul North (5)
+  // Dire Maul North (6)
   18531: { source: 'Dire Maul North', type: 'Dungeon Drop', boss: 'Gordok Tribute Chest' },
   18507: { source: 'Dire Maul North', type: 'Dungeon Drop', boss: 'Captain Kromcrush' },
   252483: { source: 'Dire Maul North', type: 'Dungeon Drop', boss: 'Gordok Ogre-Mage' },
-  18368: { source: 'Dire Maul North', type: 'Dungeon Drop', boss: 'Gordok Tribute Chest' },
+  18368: { source: 'Dire Maul North', type: 'Dungeon Quest', boss: 'Quest: Unfinished Gordok Business (100%)' },
+  18369: { source: 'Dire Maul North', type: 'Dungeon Quest', boss: 'Quest: Unfinished Gordok Business (100%)' },
   18525: { source: 'Dire Maul North', type: 'Dungeon Drop', boss: 'King Gordok' },
-  // Dire Maul East (3)
+  // Dire Maul East (4)
   18327: { source: 'Dire Maul East', type: 'Dungeon Drop', boss: 'Alzzin the Wildshaper' },
   18309: { source: 'Dire Maul East', type: 'Dungeon Drop', boss: 'Alzzin the Wildshaper' },
   18311: { source: 'Dire Maul East', type: 'Dungeon Drop', boss: 'Lethtendris' },
-  // Dire Maul West (5)
+  18491: { source: 'Dire Maul East', type: 'Dungeon Quest', boss: "Quest: Lethtendris's Web (100%)" },
+  // Dire Maul West (7)
   18386: { source: 'Dire Maul West', type: 'Dungeon Drop', boss: 'Illyanna Ravenoak' },
   18375: { source: 'Dire Maul West', type: 'Dungeon Drop', boss: 'Prince Tortheldrin' },
   18381: { source: 'Dire Maul West', type: 'Dungeon Drop', boss: "Immol'thar" },
   18377: { source: 'Dire Maul West', type: 'Dungeon Drop', boss: "Immol'thar" },
   18389: { source: 'Dire Maul West', type: 'Dungeon Drop', boss: "Immol'thar" },
-  // Stratholme Live (4)
+  18420: { source: 'Dire Maul West', type: 'Dungeon Quest', boss: "Quest: Treasure of the Shen'dralar (100%)" },
+  18470: { source: 'Dire Maul West', type: 'Dungeon Quest', boss: 'Quest: The Emerald Dream... (DM Book)' },
+  // Stratholme Live (5)
   13249: { source: 'Stratholme Live', type: 'Dungeon Quest', boss: 'Quest: The Argent Hold (100%)' },
   18716: { source: 'Stratholme Live', type: 'Dungeon Drop', boss: 'Archivist Galford' },
   22334: { source: 'Stratholme Live', type: 'Dungeon Drop', boss: 'Grand Crusader Dathrohan' },
   13358: { source: 'Stratholme Live', type: 'Dungeon Drop', boss: 'Balnazzar' },
+  13217: { source: 'Stratholme Live', type: 'Dungeon Quest', boss: 'Quest: Houses of the Holy (100%)' },
   // Stratholme Undead (5)
   18723: { source: 'Stratholme Undead', type: 'Dungeon Drop', boss: 'Ramstein the Gorger' },
   13340: { source: 'Stratholme Undead', type: 'Dungeon Drop', boss: 'Baron Rivendare' },
@@ -860,10 +910,11 @@ const ITEM_SOURCE_MAP = {
   12583: { source: 'UBRS', type: 'Dungeon Drop', boss: 'Warchief Rend Blackhand' },
   12587: { source: 'UBRS', type: 'Dungeon Drop', boss: 'Warchief Rend Blackhand' },
   12963: { source: 'UBRS', type: 'Dungeon Drop', boss: 'The Beast' },
-  // LBRS (2)
+  // LBRS (3)
   22321: { source: 'LBRS', type: 'Dungeon Drop', boss: 'Overlord Wyrmthalak' },
   13252: { source: 'LBRS', type: 'Dungeon Drop', boss: 'Quartermaster Zigris' },
-  // Blackrock Depths (9)
+  15861: { source: 'LBRS', type: 'Dungeon Quest', boss: 'Quest: Delivery to Ridgewell (100%)' },
+  // Blackrock Depths (10)
   12554: { source: 'Blackrock Depths', type: 'Dungeon Drop', boss: 'Princess Moira Bronzebeard' },
   12553: { source: 'Blackrock Depths', type: 'Dungeon Drop', boss: 'Princess Moira Bronzebeard' },
   11821: { source: 'Blackrock Depths', type: 'Dungeon Drop', boss: 'General Angerforge' },
@@ -873,6 +924,7 @@ const ITEM_SOURCE_MAP = {
   11755: { source: 'Blackrock Depths', type: 'Dungeon Drop', boss: 'Verek' },
   11626: { source: 'Blackrock Depths', type: 'Dungeon Drop', boss: 'High Interrogator Gerstahn' },
   22204: { source: 'Blackrock Depths', type: 'Dungeon Drop', boss: 'Emperor Dagran Thaurissan' },
+  12548: { source: 'Blackrock Depths', type: 'Dungeon Quest', boss: "Quest: The Princess's Surprise (100%)" },
   // Pix Xizzix (Reals Vendor) (9)
   272439: { source: 'Pix Xizzix (Reals)', type: 'Vendor (Reals)', boss: 'Booty Bay Vendor (0 RNG)' },
   272438: { source: 'Pix Xizzix (Reals)', type: 'Vendor (Reals)', boss: 'Booty Bay Vendor (0 RNG)' },
@@ -912,10 +964,18 @@ const ITEM_SOURCE_MAP = {
   // Eastern Plaguelands Quests (2)
   16058: { source: 'Eastern Plaguelands', type: 'Zone Quest', boss: 'Quest: In Dreams (100%)' },
   15855: { source: 'Eastern Plaguelands', type: 'Zone Quest', boss: 'Quest: Hidden Treasures (100%)' },
-  // Azshara Quest (1)
+  // Azshara Quests (3)
   260212: { source: 'Azshara', type: 'Zone Quest', boss: 'Quest: Deadliest Catch (100%)' },
+  260211: { source: 'Azshara', type: 'Zone Quest', boss: 'Quest: Deadliest Catch (alt to Bad Hat)' },
+  260205: { source: 'Azshara', type: 'Zone Quest', boss: 'Quest: Your Final Reward (100%)' },
   // Alterac Valley PvP Quest (1)
   19106: { source: 'Alterac Valley', type: 'PvP Quest', boss: 'Quest: Hero of the Stormpike (1 Win)' },
+  // Additional Verified Ballpark / AH-Skipping Quests (5 Zones/Dungeons)
+  21319: { source: 'Winterspring', type: 'Zone Quest', boss: 'Quest: Winterfall Activity (100%)' },
+  11874: { source: 'Felwood', type: 'Zone Quest', boss: 'Quest: Ancient Spirit (100%)' },
+  22272: { source: 'Sunken Temple', type: 'Dungeon Quest', boss: 'Quest: A Better Ingredient (100% True BiS!)' },
+  9652: { source: 'The Hinterlands', type: 'Zone Quest', boss: 'Quest: Saving Sharpbeak (100%)' },
+  279879: { source: 'Stranglethorn / Dalaran', type: 'Zone Quest', boss: 'Quest: The Web of Magic (100%)' },
   // Owned / Equipped (7)
   252485: { source: 'Owned / Equipped', type: 'Owned', boss: 'Already Equipped (Bear BiS + Cat Base)' },
   15064: { source: 'Owned / Equipped', type: 'Owned', boss: 'Already Equipped (Bear BiS + Cat Base)' },
@@ -926,88 +986,287 @@ const ITEM_SOURCE_MAP = {
   276884: { source: 'Owned / Equipped', type: 'Owned', boss: 'Already Equipped (84% Resto BiS)' },
 };
 
-const STOPS = [
+// 14 ADDITIONAL VERIFIED BALLPARK / AH-SKIPPING QUEST REWARDS (WIRED INTO MASTER TABLE)
+const QUEST_ALTS = [
+  { itemId: 22272, name: "Forest's Embrace", slot: 'Chest', stateId: 'q_st_chest', uses: [{ spec: 'resto', score: 70.5, slotId: 'r_chest' }] },
+  { itemId: 260211, name: 'Panic Hands', slot: 'Hands', stateId: 'q_panic_hands', uses: [{ spec: 'cat', score: 24.3, slotId: 'c_hands' }, { spec: 'bear', score: 31.1, slotId: 'b_hands' }] },
+  { itemId: 260205, name: 'Highborne Research Tablet', slot: 'Trinket 2', stateId: 'q_az_tablet', uses: [{ spec: 'cat', score: 12.2, slotId: 'c_trink2' }] },
+  { itemId: 12548, name: "Magni's Will", slot: 'Finger 2', stateId: 'q_brd_ring', uses: [{ spec: 'cat', score: 17.8, slotId: 'c_ring2' }, { spec: 'bear', score: 16.3, slotId: 'b_ring2' }] },
+  { itemId: 18369, name: "Gordok's Handwraps", slot: 'Hands', stateId: 'q_dmn_wraps', uses: [{ spec: 'resto', score: 31.4, slotId: 'r_hands' }] },
+  { itemId: 18420, name: 'Bonecrusher', slot: 'Weapon 2H', stateId: 'q_dmw_mace', uses: [{ spec: 'cat', score: 297.4, slotId: 'c_weapon' }, { spec: 'bear', score: 282.8, slotId: 'b_weapon' }] },
+  { itemId: 18491, name: 'Lorespinner', slot: 'Weapon 2H', stateId: 'q_dme_wep', uses: [{ spec: 'resto', score: 148.6, slotId: 'r_weapon' }] },
+  { itemId: 18470, name: "Royal Seal of Eldre'Thalas", slot: 'Trinket 2', stateId: 'q_dmw_book', uses: [{ spec: 'resto', score: 24.6, slotId: 'r_trink2' }] },
+  { itemId: 15861, name: 'Swiftfoot Treads', slot: 'Feet', stateId: 'q_lbrs_feet', uses: [{ spec: 'cat', score: 18.9, slotId: 'c_feet' }] },
+  { itemId: 21319, name: 'Gloves of the Pathfinder', slot: 'Hands', stateId: 'q_ws_hands', uses: [{ spec: 'cat', score: 21.7, slotId: 'c_hands' }] },
+  { itemId: 11874, name: 'Clouddrift Mantle', slot: 'Shoulder', stateId: 'q_fw_shldr', uses: [{ spec: 'cat', score: 21.1, slotId: 'c_shoulder' }] },
+  { itemId: 9652, name: "Gryphon Rider's Leggings", slot: 'Legs', stateId: 'q_hl_legs', uses: [{ spec: 'cat', score: 26.2, slotId: 'c_legs' }] },
+  { itemId: 13217, name: 'Band of the Penitent', slot: 'Finger 2', stateId: 'q_str_ring', uses: [{ spec: 'bear', score: 15.8, slotId: 'b_ring2' }, { spec: 'cat', score: 13.6, slotId: 'c_ring2' }] },
+  { itemId: 279879, name: 'Rune-Etched Epaulets', slot: 'Shoulder', stateId: 'q_dal_shldr', uses: [{ spec: 'bear', score: 27.4, slotId: 'b_shoulder' }] },
+];
+
+// 7-LEG OPTIMIZED ZERO-GOLD QUEST ROUTE (KALIMDOR -> EASTERN KINGDOMS)
+const QUEST_LEGS = [
   {
-    num: '1', title: 'Stormwind Auction House Shortcuts (Optional, Dungeon Alts Listed)', time: '~5 min',
-    items: [
-      { id: 'b_shoulder', iconId: 15058, spec: 'bear', pts: '+37.8 pts', tag: '100% BiS', title: `Buy ${whItem(15058, 'Stormshroud Shoulders')}`, desc: 'Dungeon Alt: Strat Live Balnazzar -> Wyrmtongue Shoulders (33.0).' },
-      { id: 'r_shoulder', iconId: 14139, spec: 'resto', pts: '+45.4 pts', tag: '100% BiS', title: `Buy ${whItem(14139, 'Mooncloth Shoulders')}`, desc: 'Dungeon Alt: BRD Lord Roccor -> Mantle of Lost Hope (43.3).' },
-      { id: 'r_chest', iconId: 10020, spec: 'resto', pts: '+24.6 pts', tag: 'Skips ST', title: `Buy ${whItem(10020, 'Stormcloth Vest')}`, desc: 'Dungeon Alt: Strat UD Baron -> Robes of the Exalted (57.5).' },
-      { id: 'r_head', iconId: 252561, spec: 'resto', pts: '+96.6 pts', tag: '#1 BiS', title: `Buy ${whItem(252561, 'Living Crown')} or ${whItem(14140, 'Mooncloth Circlet')}`, desc: 'Quest Alt: Stop 2 Azshara -> Bad Hat (55.9). Dungeon Alt: Strat UD Barthilas -> Crimson Felt Hat (48.4).' },
-    ]
+    num: 'Leg 1', continent: 'Kalimdor', title: 'Winterspring -> Felwood (Solo AH-Skipper Loop)', time: '~35 min solo · 0 Gold',
+    travel: 'Start with Teleport: Moonglade -> fly to Everlook / Timbermaw Hold east exit -> ride south through Timbermaw Hold into Felwood -> end on Ashenvale/Azshara road.',
+    quests: [
+      {
+        id: 'q_ws_hands', itemId: 21319, specs: ['cat'], ahSkip: true,
+        badge: '89% Cat BiS (21.7)', saves: 'Saves ~150g vs AH Devilsaur Gauntlets (23.4, -1.7)',
+        title: `${whQuest(8464, 'Winterfall Activity')} -> ${whItem(21319, 'Gloves of the Pathfinder')}`,
+        chain: `Single 1-step quest (no prereqs): ${whQuest(8464, 'Winterfall Activity')} (kill 8 Shamans, 8 Den Watchers, 8 Ursa east of Everlook).`,
+        where: 'Accept & turn in at Salfa (Winterspring, right outside Timbermaw Hold east tunnel).',
+        ways: [{ lbl: 'Salfa (Winterspring)', cmd: '/way Winterspring 27.7 34.5 Salfa' }],
+        pick: 'Safe pick: only 1 glove reward. Skip ONLY if you pick Panic Hands in Leg 2 Azshara or Gordok Gloves in Leg 3 DM North.', safe: true,
+      },
+      {
+        id: 'q_fw_shldr', itemId: 11874, specs: ['cat'], ahSkip: true,
+        badge: '80% Cat BiS (21.1)', saves: 'Saves AH gold vs Spaulders of the Unseen (23.7)',
+        title: `${whQuest(4261, 'Ancient Spirit')} -> ${whItem(11874, 'Clouddrift Mantle')}`,
+        chain: `Loot Flute of Xavaric (Jadefire Satyrs, N Felwood) -> ${whQuest(939, 'Flute of Xavaric')} -> ${whQuest(4441, 'Felbound Ancients')} -> ${whQuest(4442, 'Purified!')} -> ${whQuest(4261, 'Ancient Spirit')} (escort Arei south to Ashenvale).`,
+        where: 'Turn in Felbound Ancients at Eridan Bluewind (Emerald Sanctuary), escort Arei from north Felwood, finish at Kayneth Stillwind (Forest Song, right beside the Azshara entrance!).',
+        ways: [
+          { lbl: 'Eridan (Felwood)', cmd: '/way Felwood 51.4 81.5 Eridan Bluewind' },
+          { lbl: 'Arei (Escort)', cmd: '/way Felwood 49.6 29.6 Arei' },
+          { lbl: 'Kayneth (Ashenvale)', cmd: '/way Ashenvale 85.2 44.7 Kayneth Stillwind' },
+        ],
+        pick: 'Ends right on the Azshara border so you ride straight into Leg 2 with zero flying!', safe: true,
+      },
+    ],
   },
   {
-    num: '2', title: 'Azshara: Finish Deadliest Catch Chain', time: '~15 min solo', way: '/way Azshara 12.6 77.4 Berdun Cliffbrew',
-    items: [
-      { id: 'q_blackmaw', iconId: 260216, spec: 'bear', preDone: true, pts: 'DONE', tag: 'Verified', title: `${whQuest(92065, 'Blackmaw Reclamation')} -> ${whItem(260216, 'Ouroboros Ring')}`, desc: 'Verified DONE in-game and equipped in your live Pawn snapshot.' },
-      { id: 'q_homerange', iconId: 260212, spec: 'resto', preDone: true, pts: 'DONE', tag: 'Verified', title: `Step 1: ${whQuest(89001, 'Home on the Range')}`, desc: 'Verified DONE in-game! Start directly at Step 2 below.' },
-      { id: 'q_deadliest', iconId: 260212, spec: 'resto', pts: '+55.9 pts', tag: 'Interim Helm', title: `Steps 2-4: ${whQuest(89013, "Gettin' Buzzed")} -> ${whQuest(89228, 'Winter Frontier Fishery')} -> ${whQuest(89015, 'Deadliest Catch')} -> ${whItem(260212, 'Bad Hat')}`, desc: 'Starts at Innkeeper Berdun Cliffbrew (Talrendis Point). Updates Resto Head live until Living Crown.' },
-    ]
+    num: 'Leg 2', continent: 'Kalimdor', title: 'Azshara Double-Quest Sweep (Talrendis Point)', time: '~25 min solo · 0 Gold',
+    travel: 'Ride 1 minute east from Kayneth Stillwind (Ashenvale 85.2, 44.7) straight into Talrendis Point. Both NPCs stand 20 yards apart!',
+    quests: [
+      {
+        id: 'q_deadliest', itemId: 260212, specs: ['resto', 'cat'], ahSkip: true,
+        badge: '55.9 Resto Head OR 100% Cat BiS Hands (24.3)', saves: 'Skips AH Living Crown (Resto) OR AH Devilsaur Gauntlets (Cat)',
+        title: `${whQuest(89015, 'Deadliest Catch')} -> ${whItem(260212, 'Bad Hat')} or ${whItem(260211, 'Panic Hands')}`,
+        chain: `<s>${whQuest(89001, 'Home on the Range')} (DONE!)</s> -> ${whQuest(89013, "Gettin' Buzzed")} -> ${whQuest(89228, 'Winter Frontier Fishery')} -> ${whQuest(89015, 'Deadliest Catch')}.`,
+        where: 'Start directly at Step 2 with Innkeeper Berdun Cliffbrew in Talrendis Point.',
+        ways: [{ lbl: 'Berdun Cliffbrew', cmd: '/way Azshara 12.6 77.4 Berdun Cliffbrew' }],
+        pick: 'CHOICE: Pick Bad Hat (55.9 Resto Head) to skip buying expensive AH Living Crown right now (and grab free Cat Hands in DM North), OR pick Panic Hands (24.3 = 100% True Cat BiS!) if you plan to buy Living Crown / farm Strat UD Crimson Felt Hat.',
+        safe: false,
+      },
+      {
+        id: 'q_az_tablet', itemId: 260205, specs: ['cat'], ahSkip: true,
+        badge: '#2 Cat Trinket (12.2, Beats Blackhand!)', saves: 'Frees UBRS for Mark of Tyranny with 0 Cat loss',
+        title: `${whQuest(89053, 'Your Final Reward')} -> ${whItem(260205, 'Highborne Research Tablet')}`,
+        chain: `${whQuest(88821, 'Making Contact')} -> Slithering Looters -> Highborne Tablets -> Murloc Thieves -> A Monumental Task -> ${whQuest(89053, 'Your Final Reward')}.`,
+        where: 'Accept Making Contact from Commander Truesong (20 yds from Berdun), then follow east to Saria Fairmoon in central Azshara.',
+        ways: [
+          { lbl: 'Commander Truesong', cmd: '/way Azshara 11.8 78.3 Commander Truesong' },
+          { lbl: 'Saria Fairmoon', cmd: '/way Azshara 50.5 42.7 Saria Fairmoon' },
+        ],
+        pick: "PICK Highborne Research Tablet (12.2 Cat Trinket, beats UBRS Blackhand's Breadth 11.9 so Bear can take Mark of Tyranny guilt-free!).",
+        safe: false,
+      },
+    ],
   },
   {
-    num: '3', title: 'Eastern Plaguelands Quest Session', time: '~1.5 hrs · Zero RNG', way: '/way Eastern Plaguelands 7.6 43.6 Tirion Fordring',
-    items: [
-      { id: 'r_ring1', iconId: 16058, spec: 'resto', pts: '+15.9 pts', tag: '#1 Ring', title: `${whQuest(5944, 'In Dreams')} (starts ${whQuest(5742, 'Redemption')}) -> PICK ${whItem(16058, "Fordring's Seal")}`, desc: "Do NOT pick Mark of Fordring or the mace; you already own Horn of Ve'han (95% Bear Neck)." },
-      { id: 'b_ring2', iconId: 15855, spec: 'bear', pts: '+21.5 pts', tag: 'Finishes Rings', title: `${whQuest(5942, 'Hidden Treasures')} (Pamela Redpath 36.5, 90.9) -> ${whItem(15855, 'Ring of Protection')}`, desc: 'Finishes BOTH Bear rings with zero dungeon RNG.' },
-      { id: 'q_archivist', iconId: 13249, spec: 'resto', pts: 'Prereq', tag: "Light's Hope", title: `Pick up ${whQuest(5251, 'The Archivist')} from Duke Nicholas Zverenhoff (81.4, 59.8)`, desc: 'Grab before leaving EPL to unlock the guaranteed Argent Crusader 2H staff in Stratholme Live.' },
-    ]
+    num: 'Leg 3', continent: 'Kalimdor', title: 'Feralas & Dire Maul 3-Wing Quest Sweep', time: '~30-35m / wing · +Reals',
+    travel: 'Fly south from Talrendis Point to Feathermoon Stronghold (Feralas) to grab DM East quest first, then run DM East, DM North Tribute, and DM West.',
+    quests: [
+      {
+        id: 'q_dme_wep', itemId: 18491, specs: ['resto'], ahSkip: true,
+        badge: '88% Resto Wep (148.6)', saves: 'Free instant Resto weapon before Strat Live',
+        title: `[DM East] ${whQuest(7488, "Lethtendris's Web")} -> ${whItem(18491, 'Lorespinner')}`,
+        chain: `Optional breadcrumb ${whQuest(7494, 'Feathermoon Stronghold')} -> ${whQuest(7488, "Lethtendris's Web")} (kill Lethtendris in DM East while farming Whipvine Cord + Gloves of Restoration).`,
+        where: 'Pick up BEFORE entering Dire Maul from Latronicus Moonspear in Feathermoon Stronghold.',
+        ways: [{ lbl: 'Latronicus (Feralas)', cmd: '/way Feralas 30.4 46.2 Latronicus Moonspear' }],
+        pick: '100% guaranteed weapon reward from the exact DM East run you already need.', safe: true,
+      },
+      {
+        id: 'alt_18368', itemId: 18368, specs: ['cat', 'bear', 'resto'], ahSkip: true,
+        badge: '95% Cat BiS (23.0) OR Resto Hands (31.4)', saves: 'Saves ~150g vs AH Devilsaur Gauntlets (23.4, -0.4)',
+        title: `[DM North] ${whQuest(7703, 'Unfinished Gordok Business')} -> ${whItem(18368, "Gordok's Gloves")} or ${whItem(18369, "Gordok's Handwraps")}`,
+        chain: `Clear King Gordok Tribute run (same run as Unyielding Maul + Boots of the Full Moon) -> talk to friendly Captain Kromcrush inside DM North for ${whQuest(7703, 'Unfinished Gordok Business')}.`,
+        where: 'Inside Dire Maul North (accepted & turned in right inside the wing after Tribute!).',
+        ways: [{ lbl: 'Dire Maul Entrance', cmd: '/way Feralas 62.5 24.9 Dire Maul North' }],
+        pick: "CHOICE: Pick Gordok's Gloves (23.0 = 95% Cat BiS + 31.4 Bear upgrade) to skip AH Devilsaur, OR Gordok's Handwraps (31.4 Resto Hands) if you already took Panic Hands in Azshara.",
+        safe: false,
+      },
+      {
+        id: 'q_dmw_mace', itemId: 18420, specs: ['cat', 'bear'], ahSkip: true,
+        badge: '88% Cat 2H (297.4, Beats AV Spear!)', saves: 'Skips AV PvP grind if you want pure PvE 2H',
+        title: `[DM West] ${whQuest(7462, "The Treasure of the Shen'dralar")} -> ${whItem(18420, 'Bonecrusher')}`,
+        chain: `Talk to Shen'dralar Ancient inside DM West Library -> ${whQuest(7461, 'The Madness Within')} (kill Immol'thar + Prince Tortheldrin, same bosses as Padre's Trousers & Bracers of the Eclipse!) -> ${whQuest(7462, "The Treasure of the Shen'dralar")}.`,
+        where: 'Inside Dire Maul West Athenaeum Library (loot reward chest right in the library).',
+        ways: [{ lbl: 'Dire Maul West', cmd: '/way Feralas 60.4 30.8 Dire Maul West' }],
+        pick: 'PICK Bonecrusher (297.4 Cat 2H / 282.8 Bear 2H). Beats Ice Barbed Spear for Cat with zero PvP!',
+        safe: false,
+      },
+      {
+        id: 'q_dmw_book', itemId: 18470, specs: ['resto'], ahSkip: true,
+        badge: 'Resto Trinket (24.6)', saves: 'Saves 50+ Reals vs Weakness Analyzer (28.6)',
+        title: `[DM West Library] ${whQuest(7506, 'The Emerald Dream...')} -> ${whItem(18470, "Royal Seal of Eldre'Thalas")}`,
+        chain: `Loot or buy cheap Druid book The Emerald Dream... (Item 18364) -> turn in to Lorekeeper Javon inside DM West Library during the same run as Treasure of the Shen'dralar.`,
+        where: 'Inside Dire Maul West Athenaeum Library (Lorekeeper Javon).',
+        ways: [],
+        pick: 'Check AH for cheap book price; if cheap or looted in DM, instant free Resto Trinket 2!', safe: true,
+      },
+    ],
   },
   {
-    num: '4', title: '1 Alterac Valley Win (Optional Fast 2H)', time: '~45 min', way: '/way Alterac Mountains 40.7 79.6 Prospector Stonehewer',
-    items: [
-      { id: 'q_av', iconId: 19106, spec: 'bear', pts: '+30.7 pts', tag: 'Bear + Cat 2H', title: `${whQuest(7141, 'The Battle of Alterac')} -> ${whQuest(8271, 'Hero of the Stormpike')} -> PICK ${whItem(19106, 'Ice Barbed Spear')}`, desc: 'Updates BOTH Bear & Cat 2H live until Unyielding Maul / Blackhand Doomsaw drops.' },
-    ]
+    num: 'Leg 4', continent: 'Kalimdor', title: "Un'Goro Crater -> Sunken Temple (100% True Resto BiS Chest)", time: '~45 min · 0 Gold',
+    travel: "Fly south from Feathermoon to Marshal's Refuge (Un'Goro Crater) -> ride to southeast ramp -> run 1 Sunken Temple (or Hearth to Swamp of Sorrows).",
+    quests: [
+      {
+        id: 'q_st_chest', itemId: 22272, specs: ['resto'], ahSkip: true,
+        badge: '100% TRUE RESTO BiS CHEST (70.5!)', saves: 'BEATS AH Stormcloth Vest (63.8) by +6.7 pts & saves 100% gold',
+        title: `${whQuest(9053, 'A Better Ingredient')} -> ${whItem(22272, "Forest's Embrace")}`,
+        chain: `Optional breadcrumb ${whQuest(9063, 'Torwa Pathfinder')} (Moonglade trainer) -> ${whQuest(9052, 'Bloodpetal Poison')} -> ${whQuest(9051, 'Toxic Test')} -> ${whQuest(9053, 'A Better Ingredient')} (kill Atal'alarion in Sunken Temple for Putrid Vine).`,
+        where: "Start & turn in at Torwa Pathfinder on the southeast Un'Goro ramp, then kill Atal'alarion in Sunken Temple (Swamp of Sorrows).",
+        ways: [
+          { lbl: "Torwa (Un'Goro)", cmd: "/way Un'Goro Crater 71.6 76.0 Torwa Pathfinder" },
+          { lbl: 'Sunken Temple', cmd: '/way Swamp of Sorrows 69.9 53.5 Sunken Temple' },
+        ],
+        pick: "True #1 Pre-BiS Resto Chest (70.5) for 0 gold! Completely replaces buying Stormcloth Vest on the AH.",
+        safe: true,
+      },
+    ],
   },
   {
-    num: '5A', title: 'Stratholme Live', time: '~50 min · +Reals',
-    items: [
-      { id: 'r_weapon', iconId: 13249, spec: 'resto', pts: '+169.5 pts', tag: 'Skips Scholo', title: `Finish ${whQuest(5265, 'The Argent Hold')} -> ${whItem(13249, 'Argent Crusader')}`, desc: 'Guaranteed 2H Resto Staff, within 1.0 pt (0.11% kit) of 1H+Off-Hand.' },
-      { id: 'b_feet', iconId: 18716, spec: 'bear', pts: '+8.3 pts', tag: '100% BiS', title: `Archivist Galford -> ${whItem(18716, 'Ash Covered Boots')}`, desc: 'Upgrades Coal Miner Boots in the same Live run.' },
-    ]
+    num: 'Leg 5', continent: 'Eastern Kingdoms', title: 'Ironforge -> Burning Steppes -> Blackrock Mountain (BRD + LBRS + UBRS)', time: '~10 min pickups + runs',
+    travel: "Hearthstone to Ironforge -> pick up BRD Princess chain -> fly to Morgan's Vigil (Burning Steppes) -> grab BOTH UBRS & LBRS quests from NPCs standing 5 yards apart!",
+    quests: [
+      {
+        id: 'q_brd_ring', itemId: 12548, specs: ['cat', 'bear'], ahSkip: true,
+        badge: '72% Cat BiS Ring (17.8, Beats AH!)', saves: "BEATS 200g AH Myrmidon's Signet (17.5)!",
+        title: `[BRD] ${whQuest(4363, "The Princess's Surprise")} -> ${whItem(12548, "Magni's Will")}`,
+        chain: `${whQuest(3702, 'The Smoldering Ruins of Thaurissan')} -> ${whQuest(3701, 'Smoldering Ruins Pt 2')} (Burning Steppes) -> ${whQuest(4341, 'Kharan Mighthammer')} (BRD Prison) -> ${whQuest(4342, "Kharan's Tale")} -> ${whQuest(4361, 'The Bearer of Bad News')} -> ${whQuest(4362, 'The Fate of the Kingdom')} (kill Emperor Thaurissan with Princess Moira alive, same run as Hands + Swiftwalker Boots!) -> ${whQuest(4363, "The Princess's Surprise")}.`,
+        where: 'Start in Ironforge Throne Room (Royal Historian Archesonus -> King Magni Bronzebeard).',
+        ways: [
+          { lbl: 'Archesonus (IF)', cmd: '/way Ironforge 38.4 55.3 Royal Historian Archesonus' },
+          { lbl: 'King Magni (IF)', cmd: '/way Ironforge 39.1 56.2 King Magni Bronzebeard' },
+        ],
+        pick: "CRITICAL PICK: Choose Magni's Will (17.8 Cat / 16.3 Bear Ring, beats expensive AH Myrmidon's Signet 17.5!). Do NOT pick Songstone of Ironforge (27.2 < owned Jereman's Bauble 28.4).",
+        safe: false,
+      },
+      {
+        id: 'b_trink1', itemId: 13966, specs: ['bear'], ahSkip: true,
+        badge: '100% TRUE BEAR BiS TRINKET (26.4)', saves: 'Zero BoE exists, 100% guaranteed',
+        title: `[UBRS] ${whQuest(5102, "General Drakkisath's Demise")} -> ${whItem(13966, 'Mark of Tyranny')}`,
+        chain: `Loot General Drakkisath's Command (LBRS Wyrmthalak / Scarshield Quartermaster -> ${whQuest(5089, "General Drakkisath's Command")}) -> ${whQuest(5102, "General Drakkisath's Demise")} (kill Drakkisath in UBRS, same run as Rend & The Beast).`,
+        where: "Turn in & accept at Marshal Maxwell in Morgan's Vigil (Burning Steppes).",
+        ways: [{ lbl: "Marshal Maxwell (BS)", cmd: '/way Burning Steppes 84.7 69.0 Marshal Maxwell' }],
+        pick: "PICK Mark of Tyranny (100% Bear BiS!). Do NOT take Blackhand's Breadth (11.9) because Azshara Highborne Research Tablet (12.2) is better for Cat.",
+        safe: false,
+      },
+      {
+        id: 'q_lbrs_feet', itemId: 15861, specs: ['cat'], ahSkip: true,
+        badge: '72% Cat Feet (18.9)', saves: 'Saves AH gold vs Mongoose Boots (24.8)',
+        title: `[LBRS] ${whQuest(4765, 'Delivery to Ridgewell')} -> ${whItem(15861, 'Swiftfoot Treads')}`,
+        chain: `${whQuest(4764, "Doomrigger's Clasp")} (loot chest in LBRS during your Heart of Wyrmthalak run!) -> ${whQuest(4765, 'Delivery to Ridgewell')} (deliver to Stormwind Old Town).`,
+        where: "Accept from Mayara Brightwing (5 yards from Marshal Maxwell in Morgan's Vigil!) -> turn in to Count Remington Ridgewell in Stormwind.",
+        ways: [
+          { lbl: 'Mayara (BS)', cmd: '/way Burning Steppes 84.8 69.1 Mayara Brightwing' },
+          { lbl: 'Ridgewell (SW)', cmd: '/way Stormwind City 76.9 47.8 Count Remington Ridgewell' },
+        ],
+        pick: 'Free instant Cat boots during your mandatory LBRS Heart of Wyrmthalak run until BRD Swiftwalker Boots drops.',
+        safe: true,
+      },
+    ],
   },
   {
-    num: '5B', title: 'Stratholme Undead', time: '~50 min · +Reals',
-    items: [
-      { id: 'r_neck', iconId: 18723, spec: 'resto', pts: '+39.7 pts', tag: '#1 BiS', title: `Ramstein the Gorger -> ${whItem(18723, 'Animated Chain Necklace')}`, desc: 'BoE Fallback: Jeweled Amulet of Cainwyn (33.7). Cat Bonus: Cape of the Black Baron (Baron Rivendare).' },
-    ]
+    num: 'Leg 6', continent: 'Eastern Kingdoms', title: 'Alterac Valley (1 Win) + Optional Solo AH-Skippers', time: '~45m AV · Optional extras',
+    travel: 'Queue Alterac Valley from Ironforge Battlemaster (or fly to Southshore -> Alterac Mountains). Optional: Hinterlands (Cat Legs) & STV/Dalaran (Bear Shoulders) if skipping AH.',
+    quests: [
+      {
+        id: 'q_av', itemId: 19106, specs: ['bear', 'cat'], ahSkip: true,
+        badge: '87% Bear (294.6) & 88% Cat (296.6) 2H', saves: 'Zero-RNG 2H upgrade (+30.7 Bear / +32.7 Cat)',
+        title: `${whQuest(8271, 'Hero of the Stormpike')} -> ${whItem(19106, 'Ice Barbed Spear')}`,
+        chain: `${whQuest(7141, 'The Battle of Alterac')} (win 1 Alterac Valley BG) -> ${whQuest(8271, 'Hero of the Stormpike')}.`,
+        where: 'Accept & turn in at Prospector Stonehewer outside AV entrance in Alterac Mountains (or inside AV base).',
+        ways: [{ lbl: 'Stonehewer (AV)', cmd: '/way Alterac Mountains 40.7 79.6 Prospector Stonehewer' }],
+        pick: 'PICK Ice Barbed Spear (instant +30.7 Bear / +32.7 Cat jump until Unyielding Maul / Blackhand Doomsaw).',
+        safe: false,
+      },
+      {
+        id: 'q_hl_legs', itemId: 9652, specs: ['cat'], ahSkip: true,
+        badge: 'Optional: 68% Cat Legs (26.2)', saves: 'Skips 200g AH Plaguehound / Devilsaur Legs',
+        title: `[Optional] ${whQuest(2994, 'Saving Sharpbeak')} -> ${whItem(9652, "Gryphon Rider's Leggings")}`,
+        chain: `${whQuest(2988, 'Witherbark Cages')} -> ${whQuest(2989, 'The Altar of Zul')} -> ${whQuest(2990, 'Thadius Grimshade')} -> ${whQuest(2991, "Nekrum's Medallion")} (ZF) -> ${whQuest(2992, 'The Divination')} -> ${whQuest(2993, 'Return to the Hinterlands')} -> ${whQuest(2994, 'Saving Sharpbeak')}.`,
+        where: 'Starts & ends at Gryphon Master Talonaxe in Aerie Peak (The Hinterlands). Skip if you already get Blademaster Leggings (30.1) in UBRS!',
+        ways: [
+          { lbl: 'Talonaxe (Hinterlands)', cmd: '/way The Hinterlands 9.8 44.5 Gryphon Master Talonaxe' },
+          { lbl: 'Grimshade (Blasted Lands)', cmd: '/way Blasted Lands 66.9 19.5 Thadius Grimshade' },
+        ],
+        pick: 'Only worth doing if you skip AH Plaguehound Leggings AND want free Cat legs before UBRS The Beast.', safe: true,
+      },
+      {
+        id: 'q_dal_shldr', itemId: 279879, specs: ['bear'], ahSkip: true,
+        badge: 'Optional: 72% Bear Shoulders (27.4)', saves: 'Skips AH Stormshroud Shoulders (37.8) until Strat Live',
+        title: `[Optional] ${whQuest(95798, 'The Web of Magic')} -> ${whItem(279879, 'Rune-Etched Epaulets')}`,
+        chain: `${whQuest(203, 'The Second Rebellion')} -> ${whQuest(204, 'Bad Medicine')} -> ${whQuest(207, "Kurzen's Mystery")} -> ${whQuest(205, 'Troll Witchery')} -> ${whQuest(95786, 'An Acquaintance in Southshore')} -> ${whQuest(95788, 'Magics of the Drowned City')} -> ${whQuest(95798, 'The Web of Magic')}.`,
+        where: 'Starts at Rebel Camp (North Stranglethorn Vale) -> leads to Southshore & Abra Cadabra in Dalaran.',
+        ways: [{ lbl: 'Rebel Camp (STV)', cmd: '/way Stranglethorn Vale 38.0 3.3 Rebel Camp' }],
+        pick: 'Easy solo L40 chain giving 27.4 Bear Shoulders (fills empty Bear Shoulder slot for 0g until Strat Live Balnazzar drops Wyrmtongue Shoulders 33.0!).',
+        safe: true,
+      },
+    ],
   },
   {
-    num: '5C', title: 'Dire Maul North, East & West (Run Individual Wings)', time: '~30-35m / wing · +Reals',
-    items: [
-      { id: 'b_weapon', iconId: 18531, spec: 'bear', pts: '+39.8 pts', tag: 'DM North', title: `[North Tribute] Gordok Chest -> ${whItem(18531, 'Unyielding Maul')}`, desc: 'Zero-RNG backup: Ice Barbed Spear (294.6). Cat Bonus: Dawn Armor (Ogre-Mage) & Gordok Gloves.' },
-      { id: 'r_feet', iconId: 18507, spec: 'resto', pts: '+40.1 pts', tag: 'DM North', title: `[North] Captain Kromcrush -> ${whItem(18507, 'Boots of the Full Moon')}`, desc: 'BoE Fallback: Mooncloth Boots (38.7, only -1.4 pts!).' },
-      { id: 'r_waist', iconId: 18327, spec: 'resto', pts: '+49.3 pts', tag: 'DM East', title: `[East] Alzzin -> ${whItem(18327, 'Whipvine Cord')}`, desc: 'BoE Upgrade: Sash of Mercy (64.7, True BiS!).' },
-      { id: 'r_legs', iconId: 18386, spec: 'resto', pts: '+66.0 pts', tag: 'DM West', title: `[West] Illyanna -> ${whItem(18386, "Padre's Trousers")}`, desc: 'BoE Fallback: Earthenweave Leggings (46.6). Cat Bonus: Bracers of the Eclipse (Tortheldrin).' },
-    ]
+    num: 'Leg 7', continent: 'Eastern Kingdoms', title: 'Plaguelands + Stratholme Live Cluster (4 Huge Rewards Together!)', time: '~1.5 hrs + 1 Strat Live',
+    travel: "Fly north to Chillwind Camp (WPL) / Light's Hope Chapel (EPL). Batch all 4 quests together because they share WPL (Chromie, Marlene, Myranda), EPL (Tirion, Pamela, Light's Hope), and ONE Stratholme Live run!",
+    quests: [
+      {
+        id: 'r_ring1', itemId: 16058, specs: ['resto'], ahSkip: true,
+        badge: '100% TRUE RESTO BiS RING (44.3!)', saves: 'Irreplaceable #1 Resto Ring (0 Gold)',
+        title: `${whQuest(5944, 'In Dreams')} -> ${whItem(16058, "Fordring's Seal")}`,
+        chain: `(${whQuest(5542, 'Demon Dogs')}, ${whQuest(5543, 'Blood Tinged Skies')}, ${whQuest(5544, 'Carrion Grubbage')} ->) ${whQuest(5742, 'Redemption')} -> ${whQuest(5781, 'Of Forgotten Memories')} -> ${whQuest(5845, 'Of Lost Honor')} -> ${whQuest(5846, 'Of Love and Family')} -> ${whQuest(5848, 'Of Love and Family')} (Strat Live painting!) -> ${whQuest(5861, 'Find Myranda')} -> ${whQuest(5862, 'Scarlet Subterfuge')} -> ${whQuest(5944, 'In Dreams')}.`,
+        where: 'Start at Tirion Fordring on the EPL western river bank; overlaps Myranda the Hag (WPL) right next to Marlene Redpath, plus 1 Strat Live painting click.',
+        ways: [
+          { lbl: 'Tirion (EPL)', cmd: '/way Eastern Plaguelands 7.6 43.6 Tirion Fordring' },
+          { lbl: 'Myranda (WPL)', cmd: '/way Western Plaguelands 50.8 77.9 Myranda the Hag' },
+        ],
+        pick: "CRITICAL PICK: Choose Fordring's Seal (44.3 = 100% Resto BiS!). Do NOT pick Mark of Fordring or Shimmering Platinum Warhammer.",
+        safe: false,
+      },
+      {
+        id: 'b_ring2', itemId: 15855, specs: ['bear'], ahSkip: true,
+        badge: '99% TRUE BEAR BiS RING (21.5!)', saves: "BEATS 200g AH Myrmidon's Signet (19.9)!",
+        title: `${whQuest(5942, 'Hidden Treasures')} -> ${whItem(15855, 'Ring of Protection')}`,
+        chain: `${whQuest(5149, "Pamela's Doll")} -> ${whQuest(5152, 'Auntie Marlene')} -> ${whQuest(5153, 'A Strange Historian')} -> ${whQuest(5154, 'Annals of Darrowshire')} -> ${whQuest(5210, 'Brother Carlin')} -> ${whQuest(5168, 'Heroes')} / ${whQuest(5181, 'Villains')} / ${whQuest(5206, 'Marauders of Darrowshire')} -> ${whQuest(5941, 'Return to Chromie')} -> ${whQuest(5721, 'The Battle of Darrowshire')} -> ${whQuest(5942, 'Hidden Treasures')}.`,
+        where: "Start at Pamela Redpath (Darrowshire) -> Marlene Redpath (WPL, next to Myranda!) -> Chromie (Andorhal Inn upstairs) -> Carlin Redpath (Light's Hope Chapel).",
+        ways: [
+          { lbl: 'Pamela (Darrowshire)', cmd: '/way Eastern Plaguelands 36.5 90.9 Pamela Redpath' },
+          { lbl: 'Marlene (WPL)', cmd: '/way Western Plaguelands 49.2 78.6 Marlene Redpath' },
+          { lbl: 'Chromie (WPL)', cmd: '/way Western Plaguelands 39.5 66.8 Chromie' },
+        ],
+        pick: "CRITICAL PICK: Choose Ring of Protection (21.5 Bear BiS, finishes both Bear rings!). Do NOT pick Archlight Talisman (21.7 Resto Neck << Strat UD Animated Chain Necklace 39.7).",
+        safe: false,
+      },
+      {
+        id: 'r_weapon', itemId: 13249, specs: ['resto'], ahSkip: true,
+        badge: '100% MAX-EFF RESTO 2H (169.5!)', saves: 'Skips 500g Epic BoE Glowing Brightwood Staff & Scholo!',
+        title: `[Strat Live] ${whQuest(5265, 'The Argent Hold')} -> ${whItem(13249, 'Argent Crusader')}`,
+        chain: `${whQuest(5251, 'The Archivist')} (kill Archivist Galford in Strat Live, same boss as Bear Ash Covered Boots! + burn archives) -> loot Head of Balnazzar -> ${whQuest(5262, 'The Truth Comes Crashing Down')} -> ${whQuest(5263, 'Above and Beyond')} -> ${whQuest(5264, 'Lord Maxwell Tyrosus')} -> ${whQuest(5265, 'The Argent Hold')}.`,
+        where: "Pick up at Light's Hope Chapel (Duke Nicholas Zverenhoff) while turning in Brother Carlin -> turn in to Lord Maxwell Tyrosus right beside him.",
+        ways: [{ lbl: "Light's Hope Chapel", cmd: "/way Eastern Plaguelands 81.4 59.8 Light's Hope Chapel" }],
+        pick: 'Guaranteed 169.5 Resto 2H Staff (within 1.0 pt / 0.11% kit of Scholomance 1H+OH!).',
+        safe: true,
+      },
+      {
+        id: 'q_str_ring', itemId: 13217, specs: ['bear', 'cat'], ahSkip: true,
+        badge: '72% Bear Ring (15.8) / Cat (13.6)', saves: 'Zero-effort bonus inside the same Strat Live run',
+        title: `[Strat Live] ${whQuest(5243, 'Houses of the Holy')} -> ${whItem(13217, 'Band of the Penitent')}`,
+        chain: `Single 1-step quest: ${whQuest(5243, 'Houses of the Holy')} (loot 5 Stratholme Holy Water crates during the exact same Strat Live run!).`,
+        where: "Accept & turn in at Leonid Barthalomew the Revered (standing right beside Duke Zverenhoff at Light's Hope Chapel).",
+        ways: [],
+        pick: 'Free bonus Bear/Cat ring with zero extra runs while finishing The Archivist & Of Love and Family.',
+        safe: true,
+      },
+    ],
   },
-  {
-    num: '5D', title: 'UBRS, LBRS & Blackrock Depths', time: '~45-50m / wing · +Reals',
-    items: [
-      { id: 'b_trink1', iconId: 13966, spec: 'bear', pts: '+19.6 pts', tag: 'UBRS', title: `[UBRS] ${whQuest(5102, "General Drakkisath's Demise")} -> ${whItem(13966, 'Mark of Tyranny')}`, desc: 'Cat Bonus in UBRS: Blackhand Doomsaw & Eye of Rend (Warchief Rend).' },
-      { id: 'b_trink2', iconId: 22321, spec: 'bear', pts: 'Bear + Cat', tag: 'LBRS', title: `[LBRS] Overlord Wyrmthalak -> ${whItem(22321, 'Heart of Wyrmthalak')}`, desc: '#1/2 Trinket for BOTH Bear (23.3) and Cat DPS (23.3)!' },
-      { id: 'r_hands', iconId: 12554, spec: 'resto', pts: '+45.2 pts', tag: 'BRD', title: `[BRD] Princess Moira -> ${whItem(12554, 'Hands of the Exalted Herald')}`, desc: 'BoE Fallback: Mooncloth Gloves (45.1, only -0.1 pts!). Cat Bonus: Swiftwalker Boots (same boss!).' },
-      { id: 'b_legs', iconId: 11821, spec: 'bear', pts: '+8.7 pts', tag: 'BRD', title: `[BRD] General Angerforge -> ${whItem(11821, 'Warstrife Leggings')}`, desc: 'Upgrades Warbear Woolies (42.5).' },
-    ]
-  },
-  {
-    num: '6', title: 'Booty Bay: Pix Xizzix (Passive Undermine Reals)', time: '~5 min · Zero RNG', way: '/way Stranglethorn Vale 28.4 75.8 Pix Xizzix',
-    items: [
-      { id: 'r_trink1', iconId: 272439, spec: 'resto', pts: '+49.1 pts*', tag: '#1 Priority', title: `1. ${whItem(272439, 'Serenity Field')}`, desc: 'Biggest Resto jump: automatically slides owned Second Wind (16.5) into Trinket 2!' },
-      { id: 'r_idol', iconId: 272429, spec: 'resto', pts: 'Relic', tag: '#1 BiS', title: `2a. ${whItem(272429, 'Idol of Synthesis')}`, desc: 'Fills empty Relic slot for Resto.' },
-      { id: 'b_idol', iconId: 272428, spec: 'bear', pts: 'Bear + Cat', tag: '#1 BiS', title: `2b. ${whItem(272428, 'Enraged Idol')}`, desc: 'Fills empty Relic slot for BOTH Bear and Cat DPS.' },
-      { id: 'r_back', iconId: 272413, spec: 'resto', pts: '+43.6 pts', tag: 'Saves Gold', title: `3. ${whItem(272413, 'Drape of Recovery')}`, desc: 'Saves hundreds of gold vs Hide of the Wild (52.5).' },
-      { id: 'b_waist', iconId: 272395, spec: 'bear', pts: 'Bear + Cat', tag: 'Double BiS', title: `4. ${whItem(272395, "Assassin's Waistguard")}`, desc: '98% Bear BiS (38.7) AND 100% Cat DPS BiS (35.9) in one purchase!' },
-      { id: 'r_ring2', iconId: 272407, spec: 'resto', pts: '+11.4 pts', tag: 'Ring 2', title: `5. ${whItem(272407, 'Blessed Band of Light')}`, desc: 'Skip if Band of Mending (40.8) already dropped in Strat Live.' },
-      { id: 'r_trink2', iconId: 272438, spec: 'resto', pts: '+12.1 pts', tag: 'Optional', title: `6a. ${whItem(272438, 'Weakness Analyzer')}`, desc: 'Optional upgrade over Second Wind.' },
-      { id: 'b_back', iconId: 272415, spec: 'bear', pts: '+3.8 pts', tag: 'Optional', title: `6b. ${whItem(272415, 'Stalwart Cloak')}`, desc: 'Optional upgrade over Stoneshield Cloak (23.3).' },
-    ]
-  }
 ];
 
 const SCRIPTS = [
   { name: 'Quests 1 (Azshara + EPL)', code: `/run local f=C_QuestLog.IsQuestFlaggedCompleted for k,v in pairs({[89001]='HomeRange',[89013]='Buzzed',[89228]='Fishery',[89015]='Deadliest',[92065]='Blackmaw',[5944]='InDreams',[5942]='HiddenTr'})do print((f(k)and'DONE 'or'NEED ')..v)end` },
   { name: 'Quests 2 (Dungeons + AV)', code: `/run local f=C_QuestLog.IsQuestFlaggedCompleted for k,v in pairs({[5251]='Archivist',[5265]='ArgentHold',[5102]='DrakkDemise',[7141]='BattleAV',[8271]='HeroAV',[7506]='DM_Book'})do print((f(k)and'DONE 'or'NEED ')..v)end` },
-  { name: 'Resto Gear (Part 1)', code: `/run local g=C_Item.GetItemCount for k,v in pairs({[260212]='BadHat',[252561]='LivingCrn',[18723]='AnimNeck',[14139]='MoonShldr',[272413]='DrapeRec',[10020]='StormVest',[13346]='RobesEx',[12554]='HandsEx'})do print((g(k,true)>0 and'HAVE 'or'NEED ')..v)end` },
+  { name: 'Quests 3 (Kalimdor AH-Skippers)', code: `/run local f=C_QuestLog.IsQuestFlaggedCompleted for k,v in pairs({[8464]='WinFall',[4261]='AncSprt',[89053]='FinRew',[7488]='LethWeb',[7703]='Gordok',[7462]='ShenDr',[9053]='BetIngr'})do print((f(k)and'DONE 'or'NEED ')..v)end` },
+  { name: 'Quests 4 (EK AH-Skippers)', code: `/run local f=C_QuestLog.IsQuestFlaggedCompleted for k,v in pairs({[4363]='PrincSur',[4765]='Ridgew',[2994]='Sharpbk',[5243]='Houses',[95798]='WebMag'})do print((f(k)and'DONE 'or'NEED ')..v)end` },
+  { name: 'Resto Gear (Part 1)', code: `/run local g=C_Item.GetItemCount for k,v in pairs({[260212]='BadHat',[252561]='LivingCrn',[18723]='AnimNeck',[14139]='MoonShldr',[272413]='DrapeRec',[10020]='StormVest',[22272]='ForEmb',[12554]='HandsEx'})do print((g(k,true)>0 and'HAVE 'or'NEED ')..v)end` },
   { name: 'Resto Gear (Part 2)', code: `/run local g=C_Item.GetItemCount for k,v in pairs({[18327]='Whipvine',[18386]='Padres',[18507]='FullMoon',[16058]='Fordring',[272407]='BlessBand',[272439]='Serenity',[13249]='ArgentCr',[272429]='IdolSyn'})do print((g(k,true)>0 and'HAVE 'or'NEED ')..v)end` },
   { name: 'Bear Gear (Part 1)', code: `/run local g=C_Item.GetItemCount for k,v in pairs({[15058]='StormShldr',[13358]='WyrmShldr',[272415]='Stalwart',[272395]='AssnWaist',[11821]='Warstrife',[18716]='AshBoots'})do print((g(k,true)>0 and'HAVE 'or'NEED ')..v)end` },
   { name: 'Bear Gear (Part 2)', code: `/run local g=C_Item.GetItemCount for k,v in pairs({[260216]='OuroRing',[15855]='RingProt',[13966]='MarkTyr',[22321]='HeartWyrm',[18531]='UnyieldMaul',[19106]='IceSpear',[272428]='EnrIdol'})do print((g(k,true)>0 and'HAVE 'or'NEED ')..v)end` },
@@ -1028,14 +1287,16 @@ const TYPE_BADGE = {
   'PvP Quest': 'b-pvp',
   'Owned': 'b-owned',
 };
-const ROLE_ORDER = { primary: 0, interim: 1, boe: 2, drop: 3, owned: 4 };
+const ROLE_ORDER = { primary: 0, interim: 1, quest: 2, boe: 3, drop: 4, owned: 5 };
 const ROLE_META = {
   primary: { label: '#1 Target', cls: 'b-pts' },
   interim: { label: 'Interim', cls: 'b-quest' },
+  quest: { label: 'Quest Alt', cls: 'b-quest' },
   boe: { label: 'BoE Alt', cls: 'b-boe' },
   drop: { label: 'Drop Alt', cls: 'b-drop' },
   owned: { label: 'Owned', cls: 'b-owned' },
 };
+const FREE_QUEST_TYPES = new Set([TYPE_IDX['Dungeon Quest'], TYPE_IDX['Zone Quest'], TYPE_IDX['PvP Quest']]);
 
 function normSlot(slot) {
   if (slot.startsWith('Finger')) return 'Finger';
@@ -1120,8 +1381,29 @@ const MASTER_ITEMS = [];
         addUse(r.boe.id, r.boe.name.replace(/\s*\(Owned!\)$/, ''), spec, r.slot, 'boe', null, r.boe.score, r);
       }
       if (r.dropAlt) {
-        addUse(r.dropAlt.id, r.dropAlt.name, spec, r.slot, 'drop', null, r.dropAlt.score, r);
+        const dMeta = ITEM_SOURCE_MAP[r.dropAlt.id];
+        const dRole = (dMeta && dMeta.type === 'Dungeon Quest') ? 'quest' : 'drop';
+        addUse(r.dropAlt.id, r.dropAlt.name, spec, r.slot, dRole, null, r.dropAlt.score, r);
       }
+    }
+  }
+
+  // Wire all 14 additional verified ballpark / AH-skipping quest rewards into Master Table
+  const slotById = {};
+  for (const r of [...RESTO_SLOTS, ...BEAR_SLOTS, ...CAT_SLOTS]) {
+    if (!slotById[r.id]) slotById[r.id] = r;
+  }
+  const specSlotMap = {
+    resto: Object.fromEntries(RESTO_SLOTS.map(r => [r.id, r])),
+    bear: Object.fromEntries(BEAR_SLOTS.map(r => [r.id, r])),
+    cat: Object.fromEntries(CAT_SLOTS.map(r => [r.id, r])),
+  };
+  for (let i = 0; i < QUEST_ALTS.length; i++) {
+    const qa = QUEST_ALTS[i];
+    for (let j = 0; j < qa.uses.length; j++) {
+      const u = qa.uses[j];
+      const sRef = (specSlotMap[u.spec] && specSlotMap[u.spec][u.slotId]) || slotById[u.slotId];
+      if (sRef) addUse(qa.itemId, qa.name, u.spec, qa.slot, 'quest', qa.stateId, u.score, sRef);
     }
   }
 
@@ -1130,7 +1412,9 @@ const MASTER_ITEMS = [];
     // Sort specs cleanly: Bear, Resto, Cat
     rec.specs.sort((a, b) => SPEC_BIT[a] - SPEC_BIT[b]);
     rec.specSortKey = (rec.specs.length * 10) + rec.specMask;
+    rec.isFreeQuest = FREE_QUEST_TYPES.has(rec.typeId);
     rec.isTrueBisBoe = rec.role === 'boe' && Object.values(rec.uses).some(u => u.score >= u.slotRef.bisScore - 0.05);
+    rec.isTrueBisQuest = rec.role === 'quest' && Object.values(rec.uses).some(u => u.score >= u.slotRef.bisScore - 0.05);
     rec.searchStr = (
       rec.name + ' ' + rec.slot + ' ' + rec.source + ' ' + rec.boss + ' ' +
       rec.type + ' ' + rec.role + ' ' + rec.specs.join(' ')
@@ -1143,7 +1427,7 @@ const MASTER_ITEMS = [];
 function defaultState() {
   const s = {};
   for (const r of [...RESTO_SLOTS, ...BEAR_SLOTS, ...CAT_SLOTS]) if (!(r.id in s)) s[r.id] = !!r.preDone;
-  for (const st of STOPS) for (const it of st.items) if (!(it.id in s)) s[it.id] = !!it.preDone;
+  for (const leg of QUEST_LEGS) for (const q of leg.quests) if (!(q.id in s)) s[q.id] = !!q.preDone;
   for (const it of MASTER_ITEMS) if (!(it.stateId in s)) s[it.stateId] = !!it.preDone;
   return s;
 }
@@ -1174,15 +1458,18 @@ const dirtyTabs = { table: false, sheet: true, route: true };
 
 // Table Filters & Sort State
 const flt = {
-  spec: 'all',       // 'all' | 'bear' | 'resto' | 'cat'
-  specMask: 7,       // bitmask
-  typeId: -1,        // -1 = all, else 0..6
-  sourceId: -1,      // -1 = all, else 0..13
-  role: 'all',       // 'all' | 'primary' | 'boe' | 'drop' | 'interim' | 'owned'
-  slotId: -1,        // -1 = all, else 0..13
-  status: 'all',     // 'all' | 'remaining' | 'done'
+  spec: 'all',          // 'all' | 'bear' | 'resto' | 'cat'
+  specMask: 7,          // bitmask
+  typeId: -1,           // -1 = all, else 0..6
+  freeQuestsOnly: false,// true = Dungeon Quest + Zone Quest + PvP Quest
+  sourceId: -1,         // -1 = all, else 0..18
+  role: 'all',          // 'all' | 'primary' | 'quest' | 'boe' | 'drop' | 'interim' | 'owned'
+  slotId: -1,           // -1 = all, else 0..13
+  status: 'all',        // 'all' | 'remaining' | 'done'
   search: '',
 };
+let routeSpecFilter = 'all';
+let routeAhOnly = false;
 const masterSort = { col: 'gain', dir: -1 }; // -1 = desc, 1 = asc
 const sourceSort = { col: 'left', dir: -1 };
 let summaryVisible = true;
@@ -1240,7 +1527,9 @@ function buildMasterRowPool() {
 
     const roleInfo = it.isTrueBisBoe
       ? { label: 'True BiS BoE', cls: 'b-boe' }
-      : (ROLE_META[it.role] || ROLE_META.primary);
+      : it.isTrueBisQuest
+        ? { label: 'Quest BiS!', cls: 'b-pts' }
+        : (ROLE_META[it.role] || ROLE_META.primary);
     const specBadges = it.specs.map(sp =>
       `<span class="badge b-${sp}">${sp === 'bear' ? '🐻 Bear' : sp === 'resto' ? '🌿 Resto' : '🐆 Cat'}</span>`
     ).join('');
@@ -1495,6 +1784,7 @@ function filterMasterOnly() {
   const t0 = performance.now();
   const specMask = flt.specMask;
   const typeId = flt.typeId;
+  const freeQ = flt.freeQuestsOnly;
   const sourceId = flt.sourceId;
   const role = flt.role;
   const slotId = flt.slotId;
@@ -1507,6 +1797,7 @@ function filterMasterOnly() {
     const match =
       (it.specMask & specMask) !== 0 &&
       (role === 'all' || it.role === role) &&
+      (!freeQ || it.isFreeQuest) &&
       (typeId === -1 || it.typeId === typeId) &&
       (sourceId === -1 || it.sourceId === sourceId) &&
       (slotId === -1 || it.slotId === slotId) &&
@@ -1540,6 +1831,7 @@ function renderTables(opts) {
   const specMask = flt.specMask;
   const specFilter = flt.spec;
   const typeId = flt.typeId;
+  const freeQ = flt.freeQuestsOnly;
   const sourceId = flt.sourceId;
   const role = flt.role;
   const slotId = flt.slotId;
@@ -1571,6 +1863,7 @@ function renderTables(opts) {
 
     const match =
       passSpec && passRole &&
+      (!freeQ || it.isFreeQuest) &&
       (typeId === -1 || it.typeId === typeId) &&
       (sourceId === -1 || it.sourceId === sourceId) &&
       (slotId === -1 || it.slotId === slotId) &&
@@ -1613,7 +1906,7 @@ function renderTables(opts) {
       sr.tr.classList.toggle('src-selected', flt.sourceId === sr.id);
     }
     if (needSourceSort) reorderSourceDom();
-    srcActiveBadgeEl.textContent = flt.sourceId === -1 ? 'All 14 Sources' : `Filtered: ${SOURCES_DEF[flt.sourceId].name}`;
+    srcActiveBadgeEl.textContent = flt.sourceId === -1 ? `All ${SOURCES_DEF.length} Sources` : `Filtered: ${SOURCES_DEF[flt.sourceId].name}`;
   }
 
   dirtyTabs.table = false;
@@ -1628,7 +1921,7 @@ const elMiniRestoBar = document.getElementById('miniRestoBar');
 const elMiniCat = document.getElementById('miniCat');
 const elMiniCatBar = document.getElementById('miniCatBar');
 const elMiniSteps = document.getElementById('miniSteps');
-const ALL_STEP_IDS = [...new Set(STOPS.flatMap(s => s.items.map(i => i.id)))];
+const ALL_STEP_IDS = [...new Set(QUEST_LEGS.flatMap(l => l.quests.map(q => q.id)))];
 
 function calcSpecSummary(rows) {
   let bis = 0, max = 0, live = 0;
@@ -1772,57 +2065,76 @@ function renderPaperDoll() {
   dirtyTabs.sheet = false;
 }
 
-// ROUTE TAB (LAZY RENDERED ONLY WHEN VISIBLE)
+// OPTIMIZED 7-LEG QUEST ROUTE TAB (LAZY RENDERED ONLY WHEN VISIBLE)
 function renderStops() {
   const container = document.getElementById('stopsContainer');
   const frag = document.createDocumentFragment();
-  for (let s = 0; s < STOPS.length; s++) {
-    const st = STOPS[s];
-    const visibleItems = st.items.filter(it => !(remOnlyOtherTabs && state[it.id]));
-    if (!visibleItems.length) continue;
+  for (let l = 0; l < QUEST_LEGS.length; l++) {
+    const leg = QUEST_LEGS[l];
+    const visibleQuests = leg.quests.filter(q => {
+      if (remOnlyOtherTabs && state[q.id]) return false;
+      if (routeSpecFilter !== 'all' && !q.specs.includes(routeSpecFilter)) return false;
+      if (routeAhOnly && !q.ahSkip) return false;
+      return true;
+    });
+    if (!visibleQuests.length) continue;
 
-    let doneInStop = 0;
-    for (let i = 0; i < st.items.length; i++) if (state[st.items[i].id]) doneInStop++;
+    let doneInLeg = 0;
+    for (let i = 0; i < leg.quests.length; i++) if (state[leg.quests[i].id]) doneInLeg++;
 
     const card = document.createElement('div');
-    card.className = 'card';
+    card.className = 'leg-card';
+    const contCls = leg.continent === 'Kalimdor' ? 'b-resto' : 'b-bear';
     card.innerHTML = `
       <div class="stop-header">
         <div class="stop-title-wrap">
-          <span class="stop-num">${st.num}</span>
-          <h3>${st.title}</h3>
+          <span class="stop-num">${leg.num}</span>
+          <h3>${leg.title}</h3>
         </div>
         <div class="stop-meta">
-          <span class="badge b-time">${st.time}</span>
-          <span class="badge b-done">${doneInStop} / ${st.items.length} done</span>
-          ${st.way ? `<button class="copy-btn" type="button" data-copy="${st.way}">🧭 Copy /way</button>` : ''}
+          <span class="badge ${contCls}">${leg.continent}</span>
+          <span class="badge b-time">${leg.time}</span>
+          <span class="badge b-done">${doneInLeg} / ${leg.quests.length} done</span>
         </div>
       </div>
-      <div class="task-list"></div>
+      <div class="leg-travel"><span>🧭 <strong>Travel:</strong> ${leg.travel}</span></div>
+      <div class="quest-list"></div>
     `;
-    const list = card.querySelector('.task-list');
-    for (let i = 0; i < visibleItems.length; i++) {
-      const it = visibleItems[i];
-      const done = !!state[it.id];
-      const q = itemQuality(it.iconId);
-      const lbl = document.createElement('label');
-      lbl.className = 'task-item' + (done ? ' is-done' : '');
-      lbl.innerHTML = `
-        <input type="checkbox" data-id="${it.id}" ${done ? 'checked' : ''}>
-        <div class="wow-icon-wrap task-icon-sm q${q} ${done ? 'done-ring' : ''}">
-          <img class="wow-icon" width="26" height="26" decoding="async" src="${iconUrl(it.iconId)}" alt="" onerror="this.onerror=null;this.src='${FALLBACK_SVG}'">
+    const list = card.querySelector('.quest-list');
+    for (let i = 0; i < visibleQuests.length; i++) {
+      const q = visibleQuests[i];
+      const done = !!state[q.id];
+      const qual = itemQuality(q.itemId);
+      const specBadges = q.specs.map(sp =>
+        `<span class="badge b-${sp}">${sp === 'bear' ? '🐻 Bear' : sp === 'resto' ? '🌿 Resto' : '🐆 Cat'}</span>`
+      ).join('');
+      const waysHtml = q.ways && q.ways.length
+        ? `<div class="q-ways">${q.ways.map(w => `<button class="copy-btn" type="button" data-copy="${w.cmd}">🧭 Copy /way ${w.lbl}</button>`).join('')}</div>`
+        : '';
+
+      const row = document.createElement('div');
+      row.className = 'quest-card' + (done ? ' is-done' : '');
+      row.innerHTML = `
+        <input type="checkbox" data-id="${q.id}" ${done ? 'checked' : ''} aria-label="Mark quest done">
+        <div class="wow-icon-wrap task-icon-sm q${qual} ${done ? 'done-ring' : ''}">
+          <img class="wow-icon" width="28" height="28" decoding="async" src="${iconUrl(q.itemId)}" alt="" onerror="this.onerror=null;this.src='${FALLBACK_SVG}'">
         </div>
-        <div class="task-body">
-          <div class="task-top">
-            <span class="badge ${it.spec === 'bear' ? 'b-bear' : 'b-resto'}">${it.spec === 'bear' ? '🐻 Bear' : '🌿 Resto'}</span>
-            <span class="badge b-pts">${it.pts}</span>
-            <span class="badge b-time">${it.tag}</span>
+        <div class="q-body">
+          <div class="q-head">
+            <div class="q-badges">
+              ${specBadges}
+              <span class="badge b-pts">${q.badge}</span>
+              <span class="badge b-boe">💰 ${q.saves}</span>
+            </div>
           </div>
-          <div class="task-main">${it.title}</div>
-          <div class="task-desc">${it.desc}</div>
+          <div class="q-title">${q.title}</div>
+          <div class="q-chain"><strong>Quest Chain:</strong> ${q.chain}</div>
+          <div class="q-where"><strong>Where to Go:</strong> ${q.where}</div>
+          <div class="q-pick ${q.safe ? 'is-safe' : ''}">${q.pick}</div>
+          ${waysHtml}
         </div>
       `;
-      list.appendChild(lbl);
+      list.appendChild(row);
     }
     frag.appendChild(card);
   }
@@ -1884,23 +2196,24 @@ function updateSourceHighlightOnly() {
   for (let i = 0; i < SOURCE_ROWS.length; i++) {
     SOURCE_ROWS[i].tr.classList.toggle('src-selected', flt.sourceId === SOURCE_ROWS[i].id);
   }
-  srcActiveBadgeEl.textContent = flt.sourceId === -1 ? 'All 14 Sources' : `Filtered: ${SOURCES_DEF[flt.sourceId].name}`;
+  srcActiveBadgeEl.textContent = flt.sourceId === -1 ? `All ${SOURCES_DEF.length} Sources` : `Filtered: ${SOURCES_DEF[flt.sourceId].name}`;
 }
 
 function clearAllFilters() {
   const specChanged = flt.spec !== 'all';
   const roleChanged = flt.role !== 'all';
   flt.spec = 'all'; flt.specMask = 7;
-  flt.typeId = -1; flt.sourceId = -1;
+  flt.typeId = -1; flt.freeQuestsOnly = false; flt.sourceId = -1;
   flt.role = 'all'; flt.slotId = -1;
   flt.status = 'all'; flt.search = '';
 
   document.querySelectorAll('#fSpecGroup button').forEach(b => {
     b.className = b.dataset.fspec === 'all' ? 'pill active' : 'pill';
   });
-  document.querySelectorAll('#fTypeGroup button').forEach(b => {
+  document.querySelectorAll('#fTypeGroup button[data-ftype]').forEach(b => {
     b.classList.toggle('active', b.dataset.ftype === 'all');
   });
+  document.getElementById('fFreeQuestsBtn').classList.remove('active');
   document.getElementById('fSourceSelect').value = 'all';
   document.getElementById('fRoleSelect').value = 'all';
   document.getElementById('fSlotSelect').value = 'all';
@@ -1985,11 +2298,42 @@ document.addEventListener('click', (e) => {
   const fTypeBtn = e.target.closest('#fTypeGroup button[data-ftype]');
   if (fTypeBtn) {
     const tp = fTypeBtn.dataset.ftype;
+    flt.freeQuestsOnly = false;
+    document.getElementById('fFreeQuestsBtn').classList.remove('active');
     flt.typeId = tp === 'all' ? -1 : (TYPE_IDX[tp] ?? -1);
-    document.querySelectorAll('#fTypeGroup button').forEach(b => {
+    document.querySelectorAll('#fTypeGroup button[data-ftype]').forEach(b => {
       b.classList.toggle('active', b.dataset.ftype === tp);
     });
     filterMasterOnly();
+    return;
+  }
+
+  if (e.target.closest('#fFreeQuestsBtn')) {
+    flt.freeQuestsOnly = !flt.freeQuestsOnly;
+    flt.typeId = -1;
+    document.getElementById('fFreeQuestsBtn').classList.toggle('active', flt.freeQuestsOnly);
+    document.querySelectorAll('#fTypeGroup button[data-ftype]').forEach(b => {
+      b.classList.toggle('active', !flt.freeQuestsOnly && b.dataset.ftype === 'all');
+    });
+    filterMasterOnly();
+    return;
+  }
+
+  const rSpecBtn = e.target.closest('#routeFilterBar button[data-rspec]');
+  if (rSpecBtn) {
+    routeSpecFilter = rSpecBtn.dataset.rspec;
+    document.querySelectorAll('#routeFilterBar button[data-rspec]').forEach(b => {
+      b.className = 'pill';
+      if (b.dataset.rspec === routeSpecFilter) b.classList.add(routeSpecFilter === 'all' ? 'active' : 'active-' + routeSpecFilter);
+    });
+    renderStops();
+    return;
+  }
+
+  if (e.target.closest('#routeAhOnlyBtn')) {
+    routeAhOnly = !routeAhOnly;
+    document.getElementById('routeAhOnlyBtn').classList.toggle('active', routeAhOnly);
+    renderStops();
     return;
   }
 
