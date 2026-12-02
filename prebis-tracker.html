@@ -752,8 +752,8 @@
 <script>
 'use strict';
 
-const STORAGE_KEY = 'aoe_ceo_prebis_v3';
-const ICONS = {"812":{"icon":"inv_staff_29","q":4},"943":{"icon":"inv_staff_29","q":4},"1443":{"icon":"inv_jewelry_amulet_01","q":4},"2246":{"icon":"inv_jewelry_ring_05","q":4},"10020":{"icon":"inv_chest_cloth_08","q":2},"10153":{"icon":"inv_shoulder_24","q":2},"11819":{"icon":"inv_jewelry_talisman_06","q":3},"11821":{"icon":"inv_pants_09","q":3},"12551":{"icon":"inv_misc_cape_21","q":3},"12554":{"icon":"inv_gauntlets_32","q":3},"13060":{"icon":"inv_spear_08","q":3},"13091":{"icon":"inv_jewelry_talisman_08","q":3},"13102":{"icon":"inv_jewelry_ring_03","q":3},"13249":{"icon":"inv_staff_13","q":3},"13346":{"icon":"inv_chest_cloth_08","q":3},"13358":{"icon":"inv_shoulder_24","q":3},"13966":{"icon":"inv_jewelry_talisman_09","q":3},"14139":{"icon":"inv_shoulder_02","q":3},"14140":{"icon":"inv_misc_bandana_01","q":3},"14553":{"icon":"inv_belt_09","q":4},"15058":{"icon":"inv_shoulder_05","q":3},"15064":{"icon":"inv_chest_leather_04","q":3},"15065":{"icon":"inv_pants_wolf","q":3},"15786":{"icon":"inv_chest_leather_06","q":2},"15802":{"icon":"inv_boots_05","q":3},"15855":{"icon":"inv_jewelry_ring_26","q":3},"16058":{"icon":"inv_jewelry_ring_19","q":3},"18043":{"icon":"inv_boots_08","q":3},"18327":{"icon":"inv_belt_17","q":3},"18386":{"icon":"inv_pants_06","q":3},"18409":{"icon":"inv_gauntlets_17","q":3},"18507":{"icon":"inv_boots_05","q":3},"18510":{"icon":"inv_misc_cape_01","q":4},"18511":{"icon":"inv_misc_cape_20","q":4},"18531":{"icon":"inv_hammer_22","q":3},"18700":{"icon":"inv_bracer_07","q":3},"18716":{"icon":"inv_boots_08","q":3},"18723":{"icon":"inv_jewelry_necklace_01","q":3},"18736":{"icon":"inv_pants_12","q":3},"18744":{"icon":"inv_gauntlets_18","q":3},"19106":{"icon":"inv_spear_04","q":3},"22234":{"icon":"inv_shoulder_09","q":3},"22321":{"icon":"inv_misc_gem_bloodstone_01","q":3},"22334":{"icon":"inv_jewelry_ring_05","q":3},"23198":{"icon":"inv_relics_idolofferocity","q":3},"252466":{"icon":"inv_boots_cloth_20","q":3},"252485":{"icon":"inv_helmet_31","q":4},"252549":{"icon":"inv_gauntlets_21","q":3},"252551":{"icon":"inv_gauntlets_29","q":3},"252561":{"icon":"inv_helmet_32","q":4},"254125":{"icon":"inv_pants_06","q":2},"254131":{"icon":"inv_bracer_13","q":2},"260212":{"icon":"inv_helmet_50","q":3},"260216":{"icon":"inv_jewelry_ring_40","q":3},"272395":{"icon":"inv_belt_26","q":4},"272407":{"icon":"inv_jewelry_ring_60","q":3},"272413":{"icon":"inv_misc_cape_06","q":3},"272415":{"icon":"inv_misc_cape_16","q":3},"272428":{"icon":"talentspec_druid_feral_bear","q":3},"272429":{"icon":"inv_elemental_primal_life","q":3},"272438":{"icon":"inv_misc_blizzcon09_graphicscard","q":3},"272439":{"icon":"inv_misc_enggizmos_36","q":3},"275736":{"icon":"inv_misc_horn_03","q":3},"275738":{"icon":"inv_jewelry_ring_16","q":3},"275983":{"icon":"inv_jewelry_ring_11","q":4},"275984":{"icon":"inv_jewelry_ring_10","q":4},"276337":{"icon":"inv_jewelry_talisman_09","q":2},"276884":{"icon":"inv_bracer_07","q":3},"280070":{"icon":"inv_belt_26","q":3},"280074":{"icon":"inv_misc_foot_centaur","q":3},"286428":{"icon":"inv_jewelry_ring_33","q":3},"287040":{"icon":"inv_belt_09","q":3},"8300":{"icon":"inv_pants_06","q":2},"11626":{"icon":"inv_misc_cape_18","q":3},"11735":{"icon":"inv_helmet_46","q":3},"12553":{"icon":"inv_boots_02","q":3},"12583":{"icon":"inv_weapon_halberd_04","q":3},"12587":{"icon":"inv_helmet_46","q":3},"12963":{"icon":"inv_pants_06","q":3},"13089":{"icon":"inv_jewelry_amulet_07","q":3},"13116":{"icon":"inv_shoulder_18","q":3},"13120":{"icon":"inv_bracer_07","q":3},"13252":{"icon":"inv_belt_10","q":3},"13340":{"icon":"inv_misc_cape_20","q":3},"13944":{"icon":"inv_chest_chain_17","q":3},"13957":{"icon":"inv_gauntlets_09","q":3},"13965":{"icon":"inv_misc_armorkit_09","q":3},"15062":{"icon":"inv_pants_wolf","q":3},"15063":{"icon":"inv_gauntlets_26","q":3},"15411":{"icon":"inv_jewelry_talisman_07","q":3},"15418":{"icon":"inv_hammer_07","q":3},"15789":{"icon":"inv_misc_cape_16","q":2},"18368":{"icon":"inv_gauntlets_01","q":3},"18375":{"icon":"inv_bracer_07","q":3},"18381":{"icon":"inv_misc_eye_01","q":3},"18506":{"icon":"inv_boots_08","q":3},"19052":{"icon":"inv_boots_cloth_08","q":3},"19058":{"icon":"inv_shoulder_26","q":3},"19323":{"icon":"inv_hammer_13","q":4},"19325":{"icon":"inv_jewelry_ring_35","q":4},"22204":{"icon":"inv_bracer_10","q":3},"22241":{"icon":"inv_shoulder_07","q":3},"250619":{"icon":"inv_spear_05","q":3},"252474":{"icon":"inv_belt_43","q":3},"252483":{"icon":"inv_chest_leather_08","q":4},"252484":{"icon":"inv_chest_fur","q":4},"260205":{"icon":"inv_misc_stonetablet_10","q":2},"260211":{"icon":"inv_gauntlets_19","q":3},"270080":{"icon":"inv_bracer_09","q":2},"270124":{"icon":"inv_bracer_16","q":3},"272396":{"icon":"inv_belt_16","q":4},"272408":{"icon":"inv_jewelry_ring_01","q":3},"272414":{"icon":"inv_misc_cape_10","q":3},"272430":{"icon":"trade_archaeology_insect-in-amber","q":3},"274759":{"icon":"inv_misc_enggizmos_16","q":3},"275976":{"icon":"inv_jewelry_ring_25","q":4},"275981":{"icon":"inv_jewelry_ring_25","q":4},"277202":{"icon":"trade_archaeology_pendant-of-the-aqir","q":3},"279251":{"icon":"inv_misc_idol_04","q":4},"279253":{"icon":"inv_misc_bandana_03","q":4},"280078":{"icon":"inv_boots_08","q":3},"287020":{"icon":"inv_chest_leather_08","q":3},"18309":{"icon":"inv_gauntlets_20","q":3},"18525":{"icon":"inv_bracer_12","q":3},"11841":{"icon":"inv_pants_09","q":3},"18311":{"icon":"inv_staff_14","q":3},"11755":{"icon":"inv_misc_bandage_14","q":3},"18377":{"icon":"inv_gauntlets_21","q":3},"21836":{"icon":"inv_jewelry_ring_34","q":4},"18727":{"icon":"inv_helmet_51","q":3},"18389":{"icon":"inv_misc_cape_01","q":3},"22272":{"icon":"inv_chest_leather_08","q":3},"12548":{"icon":"inv_jewelry_ring_05","q":3},"18369":{"icon":"inv_gauntlets_06","q":3},"18420":{"icon":"inv_mace_02","q":3},"18491":{"icon":"inv_weapon_shortblade_21","q":3},"18470":{"icon":"inv_jewelry_talisman_10","q":3},"15861":{"icon":"inv_boots_07","q":2},"21319":{"icon":"inv_gauntlets_21","q":2},"11874":{"icon":"inv_shoulder_30","q":2},"9652":{"icon":"inv_pants_13","q":2},"13217":{"icon":"inv_jewelry_ring_30","q":2},"279879":{"icon":"inv_shoulder_25","q":3}};
+const STORAGE_KEY = 'aoe_ceo_prebis_v4';
+const ICONS = {"812":{"icon":"inv_staff_29","q":4},"943":{"icon":"inv_staff_29","q":4},"1443":{"icon":"inv_jewelry_amulet_01","q":4},"2246":{"icon":"inv_jewelry_ring_05","q":4},"10020":{"icon":"inv_chest_cloth_08","q":2},"10153":{"icon":"inv_shoulder_24","q":2},"11819":{"icon":"inv_jewelry_talisman_06","q":3},"11821":{"icon":"inv_pants_09","q":3},"12551":{"icon":"inv_misc_cape_21","q":3},"12554":{"icon":"inv_gauntlets_32","q":3},"13060":{"icon":"inv_spear_08","q":3},"13091":{"icon":"inv_jewelry_talisman_08","q":3},"13102":{"icon":"inv_jewelry_ring_03","q":3},"13249":{"icon":"inv_staff_13","q":3},"13346":{"icon":"inv_chest_cloth_08","q":3},"13358":{"icon":"inv_shoulder_24","q":3},"13966":{"icon":"inv_jewelry_talisman_09","q":3},"14139":{"icon":"inv_shoulder_02","q":3},"14140":{"icon":"inv_misc_bandana_01","q":3},"14553":{"icon":"inv_belt_09","q":4},"15058":{"icon":"inv_shoulder_05","q":3},"15064":{"icon":"inv_chest_leather_04","q":3},"15065":{"icon":"inv_pants_wolf","q":3},"15786":{"icon":"inv_chest_leather_06","q":2},"15802":{"icon":"inv_boots_05","q":3},"15855":{"icon":"inv_jewelry_ring_26","q":3},"16058":{"icon":"inv_jewelry_ring_19","q":3},"18043":{"icon":"inv_boots_08","q":3},"18298":{"icon":"inv_pants_11","q":3},"18327":{"icon":"inv_belt_17","q":3},"18386":{"icon":"inv_pants_06","q":3},"18409":{"icon":"inv_gauntlets_17","q":3},"18507":{"icon":"inv_boots_05","q":3},"18510":{"icon":"inv_misc_cape_01","q":4},"18511":{"icon":"inv_misc_cape_20","q":4},"18531":{"icon":"inv_hammer_22","q":3},"18700":{"icon":"inv_bracer_07","q":3},"18716":{"icon":"inv_boots_08","q":3},"18723":{"icon":"inv_jewelry_necklace_01","q":3},"18736":{"icon":"inv_pants_12","q":3},"18744":{"icon":"inv_gauntlets_18","q":3},"19106":{"icon":"inv_spear_04","q":3},"22234":{"icon":"inv_shoulder_09","q":3},"22321":{"icon":"inv_misc_gem_bloodstone_01","q":3},"22334":{"icon":"inv_jewelry_ring_05","q":3},"23198":{"icon":"inv_relics_idolofferocity","q":3},"252466":{"icon":"inv_boots_cloth_20","q":3},"252485":{"icon":"inv_helmet_31","q":4},"252549":{"icon":"inv_gauntlets_21","q":3},"252551":{"icon":"inv_gauntlets_29","q":3},"252561":{"icon":"inv_helmet_32","q":4},"254125":{"icon":"inv_pants_06","q":2},"254131":{"icon":"inv_bracer_13","q":2},"260212":{"icon":"inv_helmet_50","q":3},"260216":{"icon":"inv_jewelry_ring_40","q":3},"263411":{"icon":"inv_relics_idolofrejuvenation","q":3},"272395":{"icon":"inv_belt_26","q":4},"272407":{"icon":"inv_jewelry_ring_60","q":3},"272413":{"icon":"inv_misc_cape_06","q":3},"272415":{"icon":"inv_misc_cape_16","q":3},"272428":{"icon":"talentspec_druid_feral_bear","q":3},"272429":{"icon":"inv_elemental_primal_life","q":3},"272438":{"icon":"inv_misc_blizzcon09_graphicscard","q":3},"272439":{"icon":"inv_misc_enggizmos_36","q":3},"275736":{"icon":"inv_misc_horn_03","q":3},"275738":{"icon":"inv_jewelry_ring_16","q":3},"275983":{"icon":"inv_jewelry_ring_11","q":4},"275984":{"icon":"inv_jewelry_ring_10","q":4},"276337":{"icon":"inv_jewelry_talisman_09","q":2},"276734":{"icon":"inv_jewelry_ring_64","q":3},"276743":{"icon":"inv_misc_armorkit_02","q":3},"276884":{"icon":"inv_bracer_07","q":3},"280070":{"icon":"inv_belt_26","q":3},"280074":{"icon":"inv_misc_foot_centaur","q":3},"286428":{"icon":"inv_jewelry_ring_33","q":3},"287040":{"icon":"inv_belt_09","q":3},"8300":{"icon":"inv_pants_06","q":2},"11626":{"icon":"inv_misc_cape_18","q":3},"11735":{"icon":"inv_helmet_46","q":3},"12553":{"icon":"inv_boots_02","q":3},"12583":{"icon":"inv_weapon_halberd_04","q":3},"12587":{"icon":"inv_helmet_46","q":3},"12963":{"icon":"inv_pants_06","q":3},"13089":{"icon":"inv_jewelry_amulet_07","q":3},"13116":{"icon":"inv_shoulder_18","q":3},"13120":{"icon":"inv_bracer_07","q":3},"13252":{"icon":"inv_belt_10","q":3},"13340":{"icon":"inv_misc_cape_20","q":3},"13944":{"icon":"inv_chest_chain_17","q":3},"13957":{"icon":"inv_gauntlets_09","q":3},"13965":{"icon":"inv_misc_armorkit_09","q":3},"15062":{"icon":"inv_pants_wolf","q":3},"15063":{"icon":"inv_gauntlets_26","q":3},"15411":{"icon":"inv_jewelry_talisman_07","q":3},"15418":{"icon":"inv_hammer_07","q":3},"15789":{"icon":"inv_misc_cape_16","q":2},"18368":{"icon":"inv_gauntlets_01","q":3},"18375":{"icon":"inv_bracer_07","q":3},"18381":{"icon":"inv_misc_eye_01","q":3},"18506":{"icon":"inv_boots_08","q":3},"19052":{"icon":"inv_boots_cloth_08","q":3},"19058":{"icon":"inv_shoulder_26","q":3},"19323":{"icon":"inv_hammer_13","q":4},"19325":{"icon":"inv_jewelry_ring_35","q":4},"22204":{"icon":"inv_bracer_10","q":3},"22241":{"icon":"inv_shoulder_07","q":3},"250619":{"icon":"inv_spear_05","q":3},"252474":{"icon":"inv_belt_43","q":3},"252483":{"icon":"inv_chest_leather_08","q":4},"252484":{"icon":"inv_chest_fur","q":4},"260205":{"icon":"inv_misc_stonetablet_10","q":2},"260211":{"icon":"inv_gauntlets_19","q":3},"270080":{"icon":"inv_bracer_09","q":2},"270124":{"icon":"inv_bracer_16","q":3},"272396":{"icon":"inv_belt_16","q":4},"272408":{"icon":"inv_jewelry_ring_01","q":3},"272414":{"icon":"inv_misc_cape_10","q":3},"272430":{"icon":"trade_archaeology_insect-in-amber","q":3},"274759":{"icon":"inv_misc_enggizmos_16","q":3},"275976":{"icon":"inv_jewelry_ring_25","q":4},"275981":{"icon":"inv_jewelry_ring_25","q":4},"277202":{"icon":"trade_archaeology_pendant-of-the-aqir","q":3},"279251":{"icon":"inv_misc_idol_04","q":4},"279253":{"icon":"inv_misc_bandana_03","q":4},"280078":{"icon":"inv_boots_08","q":3},"287020":{"icon":"inv_chest_leather_08","q":3},"18309":{"icon":"inv_gauntlets_20","q":3},"18525":{"icon":"inv_bracer_12","q":3},"11841":{"icon":"inv_pants_09","q":3},"18311":{"icon":"inv_staff_14","q":3},"11755":{"icon":"inv_misc_bandage_14","q":3},"18377":{"icon":"inv_gauntlets_21","q":3},"21836":{"icon":"inv_jewelry_ring_34","q":4},"18727":{"icon":"inv_helmet_51","q":3},"18389":{"icon":"inv_misc_cape_01","q":3},"22272":{"icon":"inv_chest_leather_08","q":3},"12548":{"icon":"inv_jewelry_ring_05","q":3},"18369":{"icon":"inv_gauntlets_06","q":3},"18420":{"icon":"inv_mace_02","q":3},"18491":{"icon":"inv_weapon_shortblade_21","q":3},"18470":{"icon":"inv_jewelry_talisman_10","q":3},"15861":{"icon":"inv_boots_07","q":2},"21319":{"icon":"inv_gauntlets_21","q":2},"11874":{"icon":"inv_shoulder_30","q":2},"9652":{"icon":"inv_pants_13","q":2},"13217":{"icon":"inv_jewelry_ring_30","q":2},"279879":{"icon":"inv_shoulder_25","q":3}};
 
 const FALLBACK_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(
   '<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36"><rect width="36" height="36" rx="6" fill="#243530"/><text x="18" y="23" text-anchor="middle" fill="#a7f3d0" font-family="Georgia,serif" font-size="16" font-weight="bold">✦</text></svg>'
@@ -803,47 +803,47 @@ const RESTO_SLOTS = [
   { id: 'r_trink1', slot: 'Trinket 1', curName: 'Second Wind', curId: 11819, curScore: 16.5, tgtName: 'Serenity Field', tgtId: 272439, tgtScore: 53.4, bisScore: 53.4, where: 'Pix Xizzix (Reals, 0 RNG)', preDone: false },
   { id: 'r_trink2', slot: 'Trinket 2', curName: 'Scalding Flamehoof', curId: 280074, curScore: 4.3, slideFrom: 'r_trink1', slideScore: 16.5, tgtName: 'Weakness Analyzer', tgtId: 272438, tgtScore: 28.6, bisScore: 28.6, where: 'Pix Xizzix (Second Wind slides)', preDone: false },
   { id: 'r_weapon', slot: 'Weapon 2H', curName: 'None', curId: 0, curScore: 0.0, tgtName: 'Argent Crusader', tgtId: 13249, tgtScore: 169.5, bisScore: 169.5, where: 'Strat Live Quest (100%)', boe: { id: 812, name: 'Glowing Brightwood Staff', score: 186.2, note: 'Epic BoE!' }, dropAlt: { id: 18311, name: "Quel'dorai Channeling Rod", score: 167.6, where: 'DM East Lethtendris' }, preDone: false },
-  { id: 'r_idol', slot: 'Idol', curName: 'Empty', curId: 0, curScore: 0.0, tgtName: 'Idol of Synthesis', tgtId: 272429, tgtScore: 0.7, bisScore: 0.7, where: 'Pix Xizzix (Reals, 0 RNG)', preDone: false },
+  { id: 'r_idol', slot: 'Idol', curName: 'Idol of Shifting Tides', curId: 263411, curScore: 0.2, tgtName: 'Idol of Synthesis', tgtId: 272429, tgtScore: 0.7, bisScore: 0.7, where: 'Pix Xizzix (Reals, 0 RNG)', preDone: false },
 ];
 
-// 16 BEAR SLOTS
+// 16 BEAR SLOTS (SYNCED TO LIVE EQUIPPED GEAR 2026-12-01)
 const BEAR_SLOTS = [
   { id: 'b_head', slot: 'Head', curName: 'Warbear Helm', curId: 252485, curScore: 53.0, tgtName: 'Warbear Helm', tgtId: 252485, tgtScore: 53.0, bisScore: 53.0, where: 'Owned (100% Easy BiS)', preDone: true },
   { id: 'b_neck', slot: 'Neck', curName: "Horn of Ve'han", curId: 275736, curScore: 17.2, tgtName: "Horn of Ve'han", tgtId: 275736, tgtScore: 17.2, bisScore: 18.1, where: 'Owned (95% BiS)', dropAlt: { id: 11755, name: "Verek's Collar", score: 18.1, where: 'BRD Verek' }, preDone: true },
-  { id: 'b_shoulder', slot: 'Shoulder', curName: 'None', curId: 0, curScore: 0.0, tgtName: 'Stormshroud Shoulders', tgtId: 15058, tgtScore: 37.8, bisScore: 37.8, where: 'AH BoE (Zero RNG)', dropAlt: { id: 13358, name: 'Wyrmtongue Shoulders', score: 33.0, where: 'Strat Live Balnazzar' }, preDone: false },
+  { id: 'b_shoulder', slot: 'Shoulder', curName: 'Spaulders of the Unseen', curId: 13116, curScore: 30.2, tgtName: 'Stormshroud Shoulders', tgtId: 15058, tgtScore: 37.8, bisScore: 37.8, where: 'AH BoE (Zero RNG)', dropAlt: { id: 13358, name: 'Wyrmtongue Shoulders', score: 33.0, where: 'Strat Live Balnazzar' }, preDone: false },
   { id: 'b_back', slot: 'Back', curName: 'Stoneshield Cloak', curId: 12551, curScore: 23.3, tgtName: 'Stalwart Cloak', tgtId: 272415, tgtScore: 27.1, bisScore: 28.3, where: 'Pix Xizzix (Reals)', boe: { id: 18511, name: 'Shifting Cloak', score: 28.3, note: 'True BiS BoE' }, preDone: false },
   { id: 'b_chest', slot: 'Chest', curName: 'Warbear Harness', curId: 15064, curScore: 49.0, tgtName: 'Warbear Harness', tgtId: 15064, tgtScore: 49.0, bisScore: 49.0, where: 'Owned (100% Easy BiS)', preDone: true },
   { id: 'b_wrist', slot: 'Wrist', curName: 'Malefic Bracers', curId: 18700, curScore: 23.7, tgtName: 'Malefic Bracers', tgtId: 18700, tgtScore: 23.7, bisScore: 23.7, where: 'Owned (99% BiS)', preDone: true },
   { id: 'b_hands', slot: 'Hands', curName: 'Plaguebat Fur Gloves', curId: 18744, curScore: 31.2, tgtName: 'Plaguebat Fur Gloves', tgtId: 18744, tgtScore: 31.2, bisScore: 35.5, where: 'Owned (88% BiS)', boe: { id: 252549, name: "Warden's Leather Gauntlets", score: 34.3 }, dropAlt: { id: 18377, name: 'Quickdraw Gloves', score: 35.5, where: "DM West Immol'thar" }, preDone: true },
   { id: 'b_waist', slot: 'Waist', curName: 'Veilpiercer Girdle', curId: 280070, curScore: 31.3, tgtName: "Assassin's Waistguard", tgtId: 272395, tgtScore: 38.7, bisScore: 39.3, where: 'Pix Xizzix (Reals)', boe: { id: 287040, name: 'Dinosaur Hide Belt', score: 39.3, note: 'True BiS BoE' }, dropAlt: { id: 13252, name: 'Cloudrunner Girdle', score: 33.8, where: 'LBRS Zigris' }, preDone: false },
-  { id: 'b_legs', slot: 'Legs', curName: 'Warbear Woolies', curId: 15065, curScore: 42.5, tgtName: 'Warstrife Leggings', tgtId: 11821, tgtScore: 51.2, bisScore: 51.2, where: 'BRD Angerforge (drop)', boe: { id: 18736, name: 'Plaguehound Leggings', score: 42.6, note: 'Keep Woolies (42.5)' }, dropAlt: { id: 12963, name: 'Blademaster Leggings', score: 49.0, where: 'UBRS The Beast' }, preDone: false },
+  { id: 'b_legs', slot: 'Legs', curName: 'Unbridled Leggings', curId: 18298, curScore: 39.2, tgtName: 'Warstrife Leggings', tgtId: 11821, tgtScore: 51.2, bisScore: 51.2, where: 'BRD Angerforge (drop)', boe: { id: 18736, name: 'Plaguehound Leggings', score: 42.6, note: '+3.4 over Unbridled (39.2)' }, dropAlt: { id: 12963, name: 'Blademaster Leggings', score: 49.0, where: 'UBRS The Beast' }, preDone: false },
   { id: 'b_feet', slot: 'Feet', curName: 'Coal Miner Boots', curId: 18043, curScore: 31.0, tgtName: 'Ash Covered Boots', tgtId: 18716, tgtScore: 39.3, bisScore: 39.3, where: 'Strat Live Galford (drop)', boe: { id: 252466, name: "Warden's Leather Shoes", score: 28.3, note: 'Keep Coal Miner (31.0)' }, preDone: false },
   { id: 'b_ring1', slot: 'Finger 1', curName: 'Ouroboros Ring', curId: 260216, curScore: 21.8, tgtName: 'Ouroboros Ring', tgtId: 260216, tgtScore: 21.8, bisScore: 21.8, where: 'Owned (Azshara)', preDone: true },
-  { id: 'b_ring2', slot: 'Finger 2', curName: 'None', curId: 0, curScore: 0.0, tgtName: 'Ring of Protection', tgtId: 15855, tgtScore: 21.5, bisScore: 21.5, where: 'EPL Quest: Hidden Treasures', boe: { id: 2246, name: "Myrmidon's Signet", score: 19.9 }, preDone: false },
+  { id: 'b_ring2', slot: 'Finger 2', curName: "Wrex's Pinky Ring", curId: 276734, curScore: 13.0, tgtName: 'Ring of Protection', tgtId: 15855, tgtScore: 21.5, bisScore: 21.5, where: 'EPL Quest: Hidden Treasures', boe: { id: 2246, name: "Myrmidon's Signet", score: 19.9 }, preDone: false },
   { id: 'b_trink1', slot: 'Trinket 1', curName: 'Scalding Flamehoof', curId: 280074, curScore: 6.8, tgtName: 'Mark of Tyranny', tgtId: 13966, tgtScore: 26.4, bisScore: 26.4, where: 'UBRS Quest (100%)', preDone: false },
-  { id: 'b_trink2', slot: 'Trinket 2', curName: "Thaelemaches' Talisman", curId: 276337, curScore: 3.4, tgtName: 'Heart of Wyrmthalak', tgtId: 22321, tgtScore: 23.3, bisScore: 23.3, where: 'LBRS Wyrmthalak (drop)', noBoe: 'No BoE Trinket (0-RNG backup: Pix Xizzix Defender Grip 11.1)', preDone: false },
-  { id: 'b_weapon', slot: 'Weapon 2H', curName: 'The Needler (1H)', curId: 13060, curScore: 263.9, midId: 'q_av', midName: 'Ice Barbed Spear', midItemId: 19106, midScore: 294.6, tgtName: 'Unyielding Maul', tgtId: 18531, tgtScore: 303.7, bisScore: 337.8, where: 'DM North Tribute (drop)', noBoe: '0-RNG backup: 1 AV Win Ice Barbed Spear (294.6)', dropAlt: { id: 12583, name: 'Blackhand Doomsaw', score: 337.8, where: 'UBRS Rend' }, preDone: false },
-  { id: 'b_idol', slot: 'Idol', curName: 'Empty', curId: 0, curScore: 0.0, tgtName: 'Enraged Idol', tgtId: 272428, tgtScore: 0.7, bisScore: 0.7, where: 'Pix Xizzix (Reals, 0 RNG)', dropAlt: { id: 23198, name: 'Idol of Brutality', score: 0.7, where: 'Strat UD Barthilas' }, preDone: false },
+  { id: 'b_trink2', slot: 'Trinket 2', curName: 'Fingerbreaker Stamp', curId: 276743, curScore: 5.1, tgtName: 'Heart of Wyrmthalak', tgtId: 22321, tgtScore: 23.3, bisScore: 23.3, where: 'LBRS Wyrmthalak (drop)', noBoe: 'No BoE Trinket (0-RNG backup: Pix Xizzix Defender Grip 11.1)', preDone: false },
+  { id: 'b_weapon', slot: 'Weapon 2H', curName: 'Ice Barbed Spear (Crusader)', curId: 19106, curScore: 294.6, tgtName: 'Unyielding Maul', tgtId: 18531, tgtScore: 303.7, bisScore: 337.8, where: 'DM North Tribute (drop)', noBoe: 'Owned: Crusader Ice Barbed Spear (294.6)! Next: DM North Maul (303.7) or UBRS Doomsaw (337.8)', dropAlt: { id: 12583, name: 'Blackhand Doomsaw', score: 337.8, where: 'UBRS Rend' }, preDone: false },
+  { id: 'b_idol', slot: 'Idol', curName: 'Idol of Shifting Tides', curId: 263411, curScore: 0.2, tgtName: 'Enraged Idol', tgtId: 272428, tgtScore: 0.7, bisScore: 0.7, where: 'Pix Xizzix (Reals, 0 RNG)', dropAlt: { id: 23198, name: 'Idol of Brutality', score: 0.7, where: 'Strat UD Barthilas' }, preDone: false },
 ];
 
-// 16 FERAL CAT (LEATHER DPS) SLOTS
+// 16 FERAL CAT (LEATHER DPS) SLOTS (SYNCED TO LIVE EQUIPPED GEAR 2026-12-01)
 const CAT_SLOTS = [
   { id: 'c_head', slot: 'Head', curName: 'Warbear Helm', curId: 252485, curScore: 31.5, tgtName: 'Eye of Rend', tgtId: 12587, tgtScore: 34.5, bisScore: 43.5, where: 'UBRS Rend (drop)', boe: { id: 252485, name: 'Warbear Helm (Owned!)', score: 31.5 }, preDone: false },
   { id: 'c_neck', slot: 'Neck', curName: "Horn of Ve'han", curId: 275736, curScore: 9.8, tgtName: 'Evil Eye Pendant', tgtId: 18381, tgtScore: 15.1, bisScore: 21.0, where: "DM West Immol'thar (drop)", boe: { id: 13089, name: "Skibi's Pendant", score: 16.5 }, preDone: false },
-  { id: 'c_shoulder', slot: 'Shoulder', curName: 'None', curId: 0, curScore: 0.0, tgtName: "Dark Warder's Pauldrons", tgtId: 22241, tgtScore: 26.3, bisScore: 26.3, where: 'BRD Warder Stilgiss (drop)', boe: { id: 13116, name: 'Spaulders of the Unseen', score: 23.7 }, dropAlt: { id: 13358, name: 'Wyrmtongue Shoulders', score: 25.0, where: 'Strat Live Balnazzar' }, preDone: false },
+  { id: 'c_shoulder', slot: 'Shoulder', curName: 'Spaulders of the Unseen', curId: 13116, curScore: 23.7, tgtName: "Dark Warder's Pauldrons", tgtId: 22241, tgtScore: 26.3, bisScore: 26.3, where: 'BRD Warder Stilgiss (drop)', boe: { id: 13116, name: 'Spaulders of the Unseen (Owned!)', score: 23.7 }, dropAlt: { id: 13358, name: 'Wyrmtongue Shoulders', score: 25.0, where: 'Strat Live Balnazzar' }, preDone: false },
   { id: 'c_back', slot: 'Back', curName: 'Deep River Cloak', curId: 15789, curScore: 12.1, tgtName: 'Cape of the Black Baron', tgtId: 13340, tgtScore: 22.3, bisScore: 22.3, where: 'Strat UD Baron (drop)', boe: { id: 18511, name: 'Shifting Cloak', score: 19.4 }, dropAlt: { id: 11626, name: 'Blackveil Cape', score: 18.5, where: 'BRD High Interrogator Gerstahn' }, preDone: false },
   { id: 'c_chest', slot: 'Chest', curName: 'Warbear Harness', curId: 15064, curScore: 29.9, tgtName: 'Dawn Armor', tgtId: 252483, tgtScore: 56.5, bisScore: 56.5, where: 'DM North Ogre-Mage (drop)', boe: { id: 15064, name: 'Warbear Harness (Owned!)', score: 29.9 }, preDone: false },
   { id: 'c_wrist', slot: 'Wrist', curName: 'Arathi Armbands', curId: 270080, curScore: 10.2, tgtName: 'Bracers of the Eclipse', tgtId: 18375, tgtScore: 19.9, bisScore: 19.9, where: 'DM West Tortheldrin (drop)', boe: { id: 13120, name: 'Deepfury Bracers', score: 18.7 }, dropAlt: { id: 22204, name: 'Wristguards of Renown', score: 17.9, where: 'BRD Emperor Thaurissan' }, preDone: false },
-  { id: 'c_hands', slot: 'Hands', curName: 'None', curId: 0, curScore: 0.0, tgtName: 'Devilsaur Gauntlets', tgtId: 15063, tgtScore: 23.4, bisScore: 24.3, where: 'AH BoE (LW)', dropAlt: { id: 18368, name: "Gordok's Gloves", score: 23.0, where: 'DM North Tribute' }, preDone: false },
+  { id: 'c_hands', slot: 'Hands', curName: 'Plaguebat Fur Gloves', curId: 18744, curScore: 15.7, tgtName: 'Devilsaur Gauntlets', tgtId: 15063, tgtScore: 23.4, bisScore: 24.3, where: 'AH BoE (LW)', dropAlt: { id: 18368, name: "Gordok's Gloves", score: 23.0, where: 'DM North Tribute' }, preDone: false },
   { id: 'b_waist', slot: 'Waist', curName: 'Veilpiercer Girdle', curId: 280070, curScore: 10.4, tgtName: "Assassin's Waistguard", tgtId: 272395, tgtScore: 35.9, bisScore: 35.9, where: 'Pix Xizzix (Shared Bear+Cat!)', dropAlt: { id: 13252, name: 'Cloudrunner Girdle', score: 24.4, where: 'LBRS Zigris' }, preDone: false },
-  { id: 'c_legs', slot: 'Legs', curName: 'None', curId: 0, curScore: 0.0, tgtName: 'Plaguehound Leggings', tgtId: 18736, tgtScore: 38.5, bisScore: 38.5, where: 'AH BoE (Zero RNG)', boe: { id: 15062, name: 'Devilsaur Leggings', score: 30.3 }, dropAlt: { id: 12963, name: 'Blademaster Leggings', score: 30.1, where: 'UBRS The Beast' }, preDone: false },
-  { id: 'c_feet', slot: 'Feet', curName: 'None', curId: 0, curScore: 0.0, tgtName: 'Swiftwalker Boots', tgtId: 12553, tgtScore: 26.1, bisScore: 26.1, where: 'BRD Princess (drop)', boe: { id: 18506, name: 'Mongoose Boots', score: 24.8 }, preDone: false },
-  { id: 'c_ring1', slot: 'Finger 1', curName: 'Ouroboros Ring', curId: 260216, curScore: 7.1, tgtName: "Cutthroat's Signet", tgtId: 272408, tgtScore: 21.5, bisScore: 24.5, where: 'Pix Xizzix (Reals)', boe: { id: 2246, name: "Myrmidon's Signet", score: 17.5 }, preDone: false },
-  { id: 'c_ring2', slot: 'Finger 2', curName: 'None', curId: 0, curScore: 0.0, tgtName: "Myrmidon's Signet", tgtId: 2246, tgtScore: 17.5, bisScore: 20.1, where: 'AH BoE', preDone: false },
+  { id: 'c_legs', slot: 'Legs', curName: 'Unbridled Leggings', curId: 18298, curScore: 11.6, tgtName: 'Plaguehound Leggings', tgtId: 18736, tgtScore: 38.5, bisScore: 38.5, where: 'AH BoE (Zero RNG)', boe: { id: 15062, name: 'Devilsaur Leggings', score: 30.3 }, dropAlt: { id: 12963, name: 'Blademaster Leggings', score: 30.1, where: 'UBRS The Beast' }, preDone: false },
+  { id: 'c_feet', slot: 'Feet', curName: 'Coal Miner Boots', curId: 18043, curScore: 9.3, tgtName: 'Swiftwalker Boots', tgtId: 12553, tgtScore: 26.1, bisScore: 26.1, where: 'BRD Princess (drop)', boe: { id: 18506, name: 'Mongoose Boots', score: 24.8 }, preDone: false },
+  { id: 'c_ring1', slot: 'Finger 1', curName: "Wrex's Pinky Ring", curId: 276734, curScore: 12.5, tgtName: "Cutthroat's Signet", tgtId: 272408, tgtScore: 21.5, bisScore: 24.5, where: 'Pix Xizzix (Reals)', boe: { id: 2246, name: "Myrmidon's Signet", score: 17.5 }, preDone: false },
+  { id: 'c_ring2', slot: 'Finger 2', curName: 'Ouroboros Ring', curId: 260216, curScore: 7.1, tgtName: "Myrmidon's Signet", tgtId: 2246, tgtScore: 17.5, bisScore: 20.1, where: 'AH BoE', preDone: false },
   { id: 'b_trink2', slot: 'Trinket 1', curName: 'Scalding Flamehoof', curId: 280074, curScore: 7.4, tgtName: 'Heart of Wyrmthalak', tgtId: 22321, tgtScore: 23.3, bisScore: 23.3, where: 'LBRS Wyrmthalak (Shared Bear+Cat!)', preDone: false },
-  { id: 'c_trink2', slot: 'Trinket 2', curName: 'None', curId: 0, curScore: 0.0, tgtName: "Blackhand's Breadth", tgtId: 13965, tgtScore: 11.9, bisScore: 13.5, where: 'UBRS Quest (alt to Mark of Tyranny)', noBoe: 'Note: Pick Mark of Tyranny for Bear; use Flamehoof/Everlook for Cat', preDone: false },
-  { id: 'c_weapon', slot: 'Weapon 2H', curName: 'The Needler (1H)', curId: 13060, curScore: 263.9, midId: 'q_av', midName: 'Ice Barbed Spear', midItemId: 19106, midScore: 294.6, tgtName: 'Blackhand Doomsaw', tgtId: 12583, tgtScore: 337.8, bisScore: 337.8, where: 'UBRS Rend (drop)', noBoe: '0-RNG backup: 1 AV Win Ice Barbed Spear (294.6)', preDone: false },
-  { id: 'b_idol', slot: 'Idol', curName: 'Empty', curId: 0, curScore: 0.0, tgtName: 'Enraged Idol', tgtId: 272428, tgtScore: 0.7, bisScore: 0.7, where: 'Pix Xizzix (Shared Bear+Cat!)', dropAlt: { id: 23198, name: 'Idol of Brutality', score: 0.7, where: 'Strat UD Barthilas' }, preDone: false },
+  { id: 'c_trink2', slot: 'Trinket 2', curName: 'Fingerbreaker Stamp', curId: 276743, curScore: 0.1, tgtName: "Blackhand's Breadth", tgtId: 13965, tgtScore: 11.9, bisScore: 13.5, where: 'UBRS Quest (alt to Mark of Tyranny)', noBoe: 'Note: Pick Mark of Tyranny for Bear; use Azshara Tablet (12.2) for Cat', preDone: false },
+  { id: 'c_weapon', slot: 'Weapon 2H', curName: 'Ice Barbed Spear (Crusader)', curId: 19106, curScore: 296.6, tgtName: 'Blackhand Doomsaw', tgtId: 12583, tgtScore: 337.8, bisScore: 337.8, where: 'UBRS Rend (drop)', noBoe: 'Owned: Crusader Ice Barbed Spear (296.6)! Next: UBRS Blackhand Doomsaw (337.8)', preDone: false },
+  { id: 'b_idol', slot: 'Idol', curName: 'Idol of Shifting Tides', curId: 263411, curScore: 0.2, tgtName: 'Enraged Idol', tgtId: 272428, tgtScore: 0.7, bisScore: 0.7, where: 'Pix Xizzix (Shared Bear+Cat!)', dropAlt: { id: 23198, name: 'Idol of Brutality', score: 0.7, where: 'Strat UD Barthilas' }, preDone: false },
 ];
 
 // 19 BROKEN-DOWN SOURCES (EVERY DUNGEON WING + ALL NON-DUNGEON SOURCES & BALLPARK QUEST ZONES SEPARATED)
@@ -946,7 +946,6 @@ const ITEM_SOURCE_MAP = {
   812: { source: 'Auction House / BoE', type: 'AH / BoE', boss: 'World Epic BoE on AH (True BiS!)' },
   1443: { source: 'Auction House / BoE', type: 'AH / BoE', boss: 'World Epic BoE on AH' },
   13089: { source: 'Auction House / BoE', type: 'AH / BoE', boss: 'World Rare BoE on AH' },
-  13116: { source: 'Auction House / BoE', type: 'AH / BoE', boss: 'World Rare BoE on AH' },
   13120: { source: 'Auction House / BoE', type: 'AH / BoE', boss: 'World Rare BoE on AH' },
   14140: { source: 'Auction House / BoE', type: 'AH / BoE', boss: 'Tailoring Crafted / AH (Cheaper)' },
   14553: { source: 'Auction House / BoE', type: 'AH / BoE', boss: 'World Epic BoE on AH (True BiS!)' },
@@ -968,26 +967,28 @@ const ITEM_SOURCE_MAP = {
   260212: { source: 'Azshara', type: 'Zone Quest', boss: 'Quest: Deadliest Catch (100%)' },
   260211: { source: 'Azshara', type: 'Zone Quest', boss: 'Quest: Deadliest Catch (alt to Bad Hat)' },
   260205: { source: 'Azshara', type: 'Zone Quest', boss: 'Quest: Your Final Reward (100%)' },
-  // Alterac Valley PvP Quest (1)
-  19106: { source: 'Alterac Valley', type: 'PvP Quest', boss: 'Quest: Hero of the Stormpike (1 Win)' },
+  // Alterac Valley PvP Quest (1 - DONE! Equipped w/ Crusader)
+  19106: { source: 'Alterac Valley', type: 'PvP Quest', boss: 'Quest: Hero of the Stormpike (DONE! Equipped w/ Crusader)' },
   // Additional Verified Ballpark / AH-Skipping Quests (5 Zones/Dungeons)
   21319: { source: 'Winterspring', type: 'Zone Quest', boss: 'Quest: Winterfall Activity (100%)' },
-  11874: { source: 'Felwood', type: 'Zone Quest', boss: 'Quest: Ancient Spirit (100%)' },
+  11874: { source: 'Felwood', type: 'Zone Quest', boss: 'Quest: Ancient Spirit (SKIP - beaten by your Spaulders)' },
   22272: { source: 'Sunken Temple', type: 'Dungeon Quest', boss: 'Quest: A Better Ingredient (100% True BiS!)' },
   9652: { source: 'The Hinterlands', type: 'Zone Quest', boss: 'Quest: Saving Sharpbeak (100%)' },
-  279879: { source: 'Stranglethorn / Dalaran', type: 'Zone Quest', boss: 'Quest: The Web of Magic (100%)' },
-  // Owned / Equipped (7)
+  279879: { source: 'Stranglethorn / Dalaran', type: 'Zone Quest', boss: 'Quest: The Web of Magic (SKIP - beaten by your Spaulders)' },
+  // Owned / Equipped (8)
   252485: { source: 'Owned / Equipped', type: 'Owned', boss: 'Already Equipped (Bear BiS + Cat Base)' },
   15064: { source: 'Owned / Equipped', type: 'Owned', boss: 'Already Equipped (Bear BiS + Cat Base)' },
   275736: { source: 'Owned / Equipped', type: 'Owned', boss: 'Already Equipped (95% Bear BiS)' },
+  13116: { source: 'Owned / Equipped', type: 'Owned', boss: 'Already Equipped (90% Cat / 80% Bear BiS)' },
   18700: { source: 'Owned / Equipped', type: 'Owned', boss: 'Already Equipped (99% Bear BiS)' },
   18744: { source: 'Owned / Equipped', type: 'Owned', boss: 'Already Equipped (88% Bear BiS)' },
   260216: { source: 'Owned / Equipped', type: 'Owned', boss: 'Already Equipped (Azshara Quest Done)' },
   276884: { source: 'Owned / Equipped', type: 'Owned', boss: 'Already Equipped (84% Resto BiS)' },
 };
 
-// 14 ADDITIONAL VERIFIED BALLPARK / AH-SKIPPING QUEST REWARDS (WIRED INTO MASTER TABLE)
+// 15 ADDITIONAL VERIFIED BALLPARK / AH-SKIPPING QUEST REWARDS (WIRED INTO MASTER TABLE)
 const QUEST_ALTS = [
+  { itemId: 19106, name: 'Ice Barbed Spear', slot: 'Weapon 2H', stateId: 'q_av', preDone: true, uses: [{ spec: 'cat', score: 296.6, slotId: 'c_weapon' }, { spec: 'bear', score: 294.6, slotId: 'b_weapon' }] },
   { itemId: 22272, name: "Forest's Embrace", slot: 'Chest', stateId: 'q_st_chest', uses: [{ spec: 'resto', score: 70.5, slotId: 'r_chest' }] },
   { itemId: 260211, name: 'Panic Hands', slot: 'Hands', stateId: 'q_panic_hands', uses: [{ spec: 'cat', score: 24.3, slotId: 'c_hands' }, { spec: 'bear', score: 31.1, slotId: 'b_hands' }] },
   { itemId: 260205, name: 'Highborne Research Tablet', slot: 'Trinket 2', stateId: 'q_az_tablet', uses: [{ spec: 'cat', score: 12.2, slotId: 'c_trink2' }] },
@@ -1021,16 +1022,16 @@ const QUEST_LEGS = [
       },
       {
         id: 'q_fw_shldr', itemId: 11874, specs: ['cat'], ahSkip: true,
-        badge: '80% Cat BiS (21.1)', saves: 'Saves AH gold vs Spaulders of the Unseen (23.7)',
-        title: `${whQuest(4261, 'Ancient Spirit')} -> ${whItem(11874, 'Clouddrift Mantle')}`,
+        badge: 'SKIP: Beaten by Your Spaulders (21.1 vs 23.7)', saves: 'Already own Spaulders of the Unseen (23.7 Cat / 30.2 Bear)',
+        title: `[SKIP] ${whQuest(4261, 'Ancient Spirit')} -> ${whItem(11874, 'Clouddrift Mantle')}`,
         chain: `Loot Flute of Xavaric (Jadefire Satyrs, N Felwood) -> ${whQuest(939, 'Flute of Xavaric')} -> ${whQuest(4441, 'Felbound Ancients')} -> ${whQuest(4442, 'Purified!')} -> ${whQuest(4261, 'Ancient Spirit')} (escort Arei south to Ashenvale).`,
-        where: 'Turn in Felbound Ancients at Eridan Bluewind (Emerald Sanctuary), escort Arei from north Felwood, finish at Kayneth Stillwind (Forest Song, right beside the Azshara entrance!).',
+        where: 'Skip this whole Felwood escort! Your equipped Spaulders of the Unseen (23.7 Cat) already beat Clouddrift Mantle (21.1) by +2.6.',
         ways: [
           { lbl: 'Eridan (Felwood)', cmd: '/way Felwood 51.4 81.5 Eridan Bluewind' },
           { lbl: 'Arei (Escort)', cmd: '/way Felwood 49.6 29.6 Arei' },
           { lbl: 'Kayneth (Ashenvale)', cmd: '/way Ashenvale 85.2 44.7 Kayneth Stillwind' },
         ],
-        pick: 'Ends right on the Azshara border so you ride straight into Leg 2 with zero flying!', safe: true,
+        pick: 'SKIP! You already wear Spaulders of the Unseen (23.7 Cat / 30.2 Bear). Fly straight from Winterspring to Azshara (Leg 2) and save 20 minutes.', safe: true,
       },
     ],
   },
@@ -1088,13 +1089,13 @@ const QUEST_LEGS = [
       },
       {
         id: 'q_dmw_mace', itemId: 18420, specs: ['cat', 'bear'], ahSkip: true,
-        badge: '88% Cat 2H (297.4, Beats AV Spear!)', saves: 'Skips AV PvP grind if you want pure PvE 2H',
+        badge: 'Optional: +0.8 Cat Only (297.4 vs Owned Spear 296.6)', saves: 'Free bonus on same Tortheldrin kill, NOT worth re-enchanting',
         title: `[DM West] ${whQuest(7462, "The Treasure of the Shen'dralar")} -> ${whItem(18420, 'Bonecrusher')}`,
-        chain: `Talk to Shen'dralar Ancient inside DM West Library -> ${whQuest(7461, 'The Madness Within')} (kill Immol'thar + Prince Tortheldrin, same bosses as Padre's Trousers & Bracers of the Eclipse!) -> ${whQuest(7462, "The Treasure of the Shen'dralar")}.`,
+        chain: `Talk to Shen'dralar Ancient inside DM West Library -> ${whQuest(7461, 'The Madness Within')} (kill Immol'thar + Prince Tortheldrin, same bosses as Padre's Trousers, Bracers of the Eclipse & Q7703!) -> ${whQuest(7462, "The Treasure of the Shen'dralar")}.`,
         where: 'Inside Dire Maul West Athenaeum Library (loot reward chest right in the library).',
         ways: [{ lbl: 'Dire Maul West', cmd: '/way Feralas 60.4 30.8 Dire Maul West' }],
-        pick: 'PICK Bonecrusher (297.4 Cat 2H / 282.8 Bear 2H). Beats Ice Barbed Spear for Cat with zero PvP!',
-        safe: false,
+        pick: 'Optional: Your Crusader-enchanted Ice Barbed Spear (294.6 Bear / 296.6 Cat) ALREADY beats Bonecrusher for Bear (-11.8) and is within 0.8 pts for Cat. Keep your Spear until DM North Unyielding Maul / UBRS Doomsaw!',
+        safe: true,
       },
       {
         id: 'q_dmw_book', itemId: 18470, specs: ['resto'], ahSkip: true,
@@ -1173,14 +1174,14 @@ const QUEST_LEGS = [
     travel: 'Queue Alterac Valley from Ironforge Battlemaster (or fly to Southshore -> Alterac Mountains). Optional: Hinterlands (Cat Legs) & STV/Dalaran (Bear Shoulders) if skipping AH.',
     quests: [
       {
-        id: 'q_av', itemId: 19106, specs: ['bear', 'cat'], ahSkip: true,
-        badge: '87% Bear (294.6) & 88% Cat (296.6) 2H', saves: 'Zero-RNG 2H upgrade (+30.7 Bear / +32.7 Cat)',
-        title: `${whQuest(8271, 'Hero of the Stormpike')} -> ${whItem(19106, 'Ice Barbed Spear')}`,
+        id: 'q_av', itemId: 19106, specs: ['bear', 'cat'], ahSkip: true, preDone: true,
+        badge: 'DONE! Equipped w/ Crusader (294.6 Bear / 296.6 Cat)', saves: 'Already completed and equipped!',
+        title: `[DONE] ${whQuest(8271, 'Hero of the Stormpike')} -> ${whItem(19106, 'Ice Barbed Spear')}`,
         chain: `${whQuest(7141, 'The Battle of Alterac')} (win 1 Alterac Valley BG) -> ${whQuest(8271, 'Hero of the Stormpike')}.`,
-        where: 'Accept & turn in at Prospector Stonehewer outside AV entrance in Alterac Mountains (or inside AV base).',
+        where: 'Already completed! Equipped with Crusader enchant.',
         ways: [{ lbl: 'Stonehewer (AV)', cmd: '/way Alterac Mountains 40.7 79.6 Prospector Stonehewer' }],
-        pick: 'PICK Ice Barbed Spear (instant +30.7 Bear / +32.7 Cat jump until Unyielding Maul / Blackhand Doomsaw).',
-        safe: false,
+        pick: 'DONE! You already have Crusader Ice Barbed Spear equipped. Next real weapon upgrades are DM North Unyielding Maul (303.7 Bear) and UBRS Blackhand Doomsaw (337.8 Cat/Bear).',
+        safe: true,
       },
       {
         id: 'q_hl_legs', itemId: 9652, specs: ['cat'], ahSkip: true,
@@ -1196,8 +1197,8 @@ const QUEST_LEGS = [
       },
       {
         id: 'q_dal_shldr', itemId: 279879, specs: ['bear'], ahSkip: true,
-        badge: 'Optional: 72% Bear Shoulders (27.4)', saves: 'Skips AH Stormshroud Shoulders (37.8) until Strat Live',
-        title: `[Optional] ${whQuest(95798, 'The Web of Magic')} -> ${whItem(279879, 'Rune-Etched Epaulets')}`,
+        badge: 'SKIP: Beaten by Your Spaulders (27.4 vs 30.2 Bear)', saves: 'Already own Spaulders of the Unseen (30.2 Bear)!',
+        title: `[SKIP] ${whQuest(95798, 'The Web of Magic')} -> ${whItem(279879, 'Rune-Etched Epaulets')}`,
         chain: `${whQuest(203, 'The Second Rebellion')} -> ${whQuest(204, 'Bad Medicine')} -> ${whQuest(207, "Kurzen's Mystery")} -> ${whQuest(205, 'Troll Witchery')} -> ${whQuest(95786, 'An Acquaintance in Southshore')} -> ${whQuest(95788, 'Magics of the Drowned City')} -> ${whQuest(95798, 'The Web of Magic')}.`,
         where: 'Starts at Rebel Camp (Sergeant Yohwa / Brother Nimetz, North Stranglethorn Vale) -> Loremaster Dibbs (Southshore) -> Abra Cadabra (Dalaran).',
         ways: [
@@ -1205,7 +1206,7 @@ const QUEST_LEGS = [
           { lbl: 'Dibbs (Southshore)', cmd: '/way Hillsbrad Foothills 50.6 57.1 Loremaster Dibbs' },
           { lbl: 'Abra Cadabra (Dalaran)', cmd: '/way Alterac Mountains 12.0 70.5 Abra Cadabra' },
         ],
-        pick: 'Easy solo L40 chain giving 27.4 Bear Shoulders (fills empty Bear Shoulder slot for 0g until Strat Live Balnazzar drops Wyrmtongue Shoulders 33.0!).',
+        pick: 'SKIP! Your equipped Spaulders of the Unseen (30.2 Bear) already beat Rune-Etched Epaulets (27.4) by +2.8. Next free Bear shoulder upgrade is Strat Live Balnazzar (Wyrmtongue Shoulders, 33.0).',
         safe: true,
       },
     ],
@@ -1409,6 +1410,7 @@ const MASTER_ITEMS = [];
       const sRef = (specSlotMap[u.spec] && specSlotMap[u.spec][u.slotId]) || slotById[u.slotId];
       if (sRef) addUse(qa.itemId, qa.name, u.spec, qa.slot, 'quest', qa.stateId, u.score, sRef);
     }
+    if (qa.preDone && byId.has(qa.itemId)) byId.get(qa.itemId).preDone = true;
   }
 
   for (const rec of byId.values()) {
@@ -1427,7 +1429,7 @@ const MASTER_ITEMS = [];
   }
 })();
 
-// STATE MANAGEMENT (100% compatible with existing aoe_ceo_prebis_v3 localStorage!)
+// STATE MANAGEMENT (migrates v3 manual checks cleanly into v4 while auto-applying newly equipped gear!)
 function defaultState() {
   const s = {};
   for (const r of [...RESTO_SLOTS, ...BEAR_SLOTS, ...CAT_SLOTS]) if (!(r.id in s)) s[r.id] = !!r.preDone;
@@ -1436,11 +1438,18 @@ function defaultState() {
   return s;
 }
 function loadState() {
+  const defs = defaultState();
   try {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
-    if (saved && typeof saved === 'object') return { ...defaultState(), ...saved };
+    if (saved && typeof saved === 'object') return { ...defs, ...saved };
+    const prev = JSON.parse(localStorage.getItem('aoe_ceo_prebis_v3') || 'null');
+    if (prev && typeof prev === 'object') {
+      const merged = { ...defs };
+      for (const [k, v] of Object.entries(prev)) if (v === true) merged[k] = true;
+      return merged;
+    }
   } catch {}
-  return defaultState();
+  return defs;
 }
 
 let state = loadState();
