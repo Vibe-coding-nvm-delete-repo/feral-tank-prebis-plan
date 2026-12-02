@@ -517,15 +517,87 @@
       .mobile-scroll-hint { display: inline-flex; }
       table.data-table thead th, table.data-table tbody td { padding: 6px 7px; }
     }
+    /* Multi-Character Profile Controls & Hero Banners */
+    .profile-controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .profile-select {
+      border: 0; background: var(--panel); color: var(--ink);
+      font-family: var(--font-sans); font-size: 12.5px; font-weight: 700;
+      padding: 6px 10px; border-radius: 9px; box-shadow: var(--shadow-sm); cursor: pointer;
+    }
+    .hero-banner {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px; margin-bottom: 14px;
+    }
+    .hero-block {
+      background: var(--card); border-radius: var(--radius); padding: 14px 16px;
+      box-shadow: var(--shadow-sm); display: flex; flex-direction: column; gap: 4px;
+    }
+    .hero-block.hero-highlight {
+      background: linear-gradient(135deg, #e4f4ee, #d6efe5);
+    }
+    .hero-label {
+      font-size: 11px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.06em; color: var(--muted);
+    }
+    .hero-block.hero-highlight .hero-label { color: var(--success); }
+    .hero-val {
+      font-family: var(--font-serif); font-size: 21px; font-weight: 700;
+      color: var(--ink); line-height: 1.2;
+    }
+    .hero-block.hero-highlight .hero-val { color: var(--success); }
+    .hero-sub { font-size: 12.5px; color: var(--muted); font-weight: 600; }
+
+    .step-badge {
+      display: inline-flex; align-items: center; justify-content: center;
+      background: var(--success); color: #fff; font-size: 11px; font-weight: 700;
+      padding: 3px 9px; border-radius: 999px; letter-spacing: 0.04em; text-transform: uppercase;
+    }
+    .step-badge.b-skip { background: var(--amber-bg); color: var(--amber); }
+
+    /* Import / Onboarding Panel */
+    .import-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 14px; }
+    .import-card {
+      background: var(--panel); border-radius: 12px; padding: 14px 16px;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .import-textarea {
+      width: 100%; min-height: 92px; border: 0; border-radius: 10px;
+      background: var(--panel); color: var(--ink); padding: 11px 13px;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 12.5px;
+      box-shadow: inset 0 1px 4px rgba(20, 31, 27, 0.08); resize: vertical;
+    }
+    .import-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }
+    .btn-primary {
+      border: 0; background: var(--success); color: #fff;
+      font-family: var(--font-sans); font-size: 13px; font-weight: 700;
+      padding: 8px 16px; border-radius: 9px; cursor: pointer;
+      box-shadow: 0 2px 8px rgba(29, 107, 84, 0.25);
+    }
+    .btn-primary:hover { filter: brightness(1.06); }
+    .import-status {
+      margin-top: 10px; padding: 10px 13px; border-radius: 10px;
+      font-size: 13px; font-weight: 600;
+    }
+    .import-status.is-ok { background: var(--success-bg); color: var(--success); }
+    .import-status.is-err { background: var(--warn-bg); color: var(--warn); }
+
+    @media (max-width: 820px) {
+      .hero-banner, .import-grid { grid-template-columns: minmax(0, 1fr); }
+    }
   </style>
 </head>
 <body>
 
 <div class="sticky-bar">
-  <div class="sticky-inner">
+  <div class="sticky-inner header-inner">
     <div class="brand">
       <span class="brand-icon" aria-hidden="true">🐾</span>
-      Aoe-Ceo Pre-BiS <span class="brand-tag">WoW Forever 1.60.1</span>
+      <span id="brandCharTitle">Aoe-Ceo Pre-BiS</span> <span class="brand-tag">WoW Forever 1.60.1</span>
+    </div>
+    <div class="profile-controls">
+      <select id="profileSelect" class="profile-select" aria-label="Active character profile"></select>
+      <button class="btn-ghost" id="addCharBtn" type="button">+ Add Character</button>
+      <button class="btn-ghost" id="shareCharBtn" type="button">Share</button>
     </div>
     <div class="mini-meters">
       <div class="mini-m">
@@ -550,11 +622,11 @@
 <div class="wrap">
   <div class="toolbar">
     <div class="tabs" role="tablist">
-      <button class="tab-btn active" data-tab="dungeons" role="tab" aria-selected="true">⚔️ Feral Raid Prep (MT + Cat)</button>
-      <button class="tab-btn" data-tab="table" role="tab" aria-selected="false">📊 All Sources Table</button>
+      <button class="tab-btn active" data-tab="dungeons" role="tab" aria-selected="true">⚔️ Feral Raid Track (Bear MT + Cat)</button>
+      <button class="tab-btn" data-tab="resto" role="tab" aria-selected="false">🌿 Resto Healer Track</button>
       <button class="tab-btn" data-tab="sheet" role="tab" aria-selected="false">🛡️ Character Sheet [C]</button>
-      <button class="tab-btn" data-tab="route" role="tab" aria-selected="false">🗺️ Quest Route (7 Legs)</button>
-      <button class="tab-btn" data-tab="scripts" role="tab" aria-selected="false">⚡ /run Scripts &amp; Math</button>
+      <button class="tab-btn" data-tab="table" role="tab" aria-selected="false">📊 All Items</button>
+      <button class="tab-btn" data-tab="import" role="tab" aria-selected="false">📥 Import / Macros</button>
     </div>
 
     <div class="toolbar-right">
@@ -689,19 +761,9 @@
       </div>
     </section>
 
-    <!-- TAB 1 (DEFAULT): FERAL RAID PREP (MT + CAT) -->
+    <!-- TAB 1 (DEFAULT): FERAL RAID TRACK (BEAR MT + CAT) -->
     <section id="panel-dungeons">
-      <div class="route-hero">
-        <div>
-          <h3>⚔️ Feral Raid Prep (Bear Main-Tank + Feral Cat DPS · Synced to Your Live Gear)</h3>
-          <div class="sub-note">Every dungeon wing you still need for Feral, ranked in exact priority order around your current LBRS UBRS-Key grind and equipped Crusader Ice Barbed Spear + Spaulders of the Unseen. Checkboxes sync live across all tabs.</div>
-        </div>
-        <div class="filter-line" id="dngFilterBar">
-          <button class="pill active" data-dspec="all" type="button">All Feral (Bear + Cat)</button>
-          <button class="pill" data-dspec="bear" type="button">🐻 Bear Only</button>
-          <button class="pill" data-dspec="cat" type="button">🐆 Cat Only</button>
-        </div>
-      </div>
+      <div class="hero-banner" id="feralHeroBanner"></div>
 
       <!-- Main Tank Raid-Readiness & Dual-Spec Cap Panel -->
       <div class="card" style="padding:14px 16px;margin-bottom:14px">
@@ -709,7 +771,7 @@
           <h3 style="margin:0;font-size:15px">🛡️ Main Tank Raid-Readiness &amp; Dual-Spec Caps</h3>
           <span class="badge b-pts">Bear MT + Cat DPS</span>
         </div>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin-bottom:12px">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px">
           <div style="background:var(--panel);padding:10px 12px;border-radius:10px">
             <div style="font-weight:700;font-size:13px;margin-bottom:4px">🐻 Bear Main-Tank Caps</div>
             <div class="sub-note" style="margin:0;line-height:1.5">
@@ -726,31 +788,35 @@
             </div>
           </div>
         </div>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px">
-          <div style="background:var(--panel);padding:10px 12px;border-radius:10px">
-            <div style="font-weight:700;font-size:12.5px;margin-bottom:4px">1. Fastest 0-RNG Upgrades</div>
-            <div class="sub-note" style="margin:0;line-height:1.45">
-              <strong>Quests:</strong> <em>Mark of Tyranny</em> (UBRS), <em>Ring of Protection</em> (EPL).<br>
-              <strong>Pix Xizzix Reals:</strong> <em>Assassin's Waistguard</em>, <em>Stalwart Cloak</em>, <em>Cutthroat's Signet</em>, <em>Enraged Idol</em>.
-            </div>
-          </div>
-          <div style="background:var(--panel);padding:10px 12px;border-radius:10px">
-            <div style="font-weight:700;font-size:12.5px;margin-bottom:4px">2. Top Shared Bear + Cat Drops</div>
-            <div class="sub-note" style="margin:0;line-height:1.45">
-              <em>Blackhand Doomsaw</em> (UBRS), <em>Heart of Wyrmthalak</em> (LBRS), <em>Assassin's Waistguard</em> (Reals), <em>Dawn Armor</em> (DM North), <em>Bracers of the Eclipse</em> (DM West), <em>Enraged Idol</em> / <em>Idol of Brutality</em> (Strat UD).
-            </div>
-          </div>
-          <div style="background:var(--panel);padding:10px 12px;border-radius:10px">
-            <div style="font-weight:700;font-size:12.5px;margin-bottom:4px">3. Smart AH Buy-or-Skip (Feral)</div>
-            <div class="sub-note" style="margin:0;line-height:1.45">
-              <strong>Buy:</strong> <em>Stormshroud Shoulders</em>, <em>Plaguehound Leggings</em>, <em>Devilsaur Gauntlets</em>.<br>
-              <strong>Skip:</strong> <em>Warden's Leather Shoes</em> (keep Coal Miner), <em>Warbear</em> chest/helm (already owned).
-            </div>
-          </div>
-        </div>
       </div>
 
+      <!-- Step 1: Fast 0-RNG Wins (Quests + Reals) -->
+      <div id="feralStep1Container"></div>
+
+      <!-- Step 2: Priority Feral Dungeon Wings -->
+      <div class="route-hero">
+        <div>
+          <h3><span class="step-badge">Step 2</span> Priority Feral Dungeon Wings</h3>
+          <div class="sub-note">7 core wings + Blackmaw optional, ranked in priority order. Checkboxes sync live across all tabs.</div>
+        </div>
+        <div class="filter-line" id="dngFilterBar">
+          <button class="pill active" data-dspec="all" type="button">All Feral (Bear + Cat)</button>
+          <button class="pill" data-dspec="bear" type="button">🐻 Bear Only</button>
+          <button class="pill" data-dspec="cat" type="button">🐆 Cat Only</button>
+        </div>
+      </div>
       <div id="dungeonsContainer"></div>
+
+      <!-- Step 3: Feral Skips & Smart AH Calls -->
+      <div id="feralStep3Container"></div>
+    </section>
+
+    <!-- TAB 2: RESTO HEALER TRACK -->
+    <section id="panel-resto" class="hidden">
+      <div class="hero-banner" id="restoHeroBanner"></div>
+      <div id="restoStep1Container"></div>
+      <div id="restoStep2Container"></div>
+      <div id="restoStep3Container"></div>
     </section>
 
     <!-- TAB 3: WoW C-KEY CHARACTER SHEET -->
@@ -776,26 +842,42 @@
       </div>
     </section>
 
-    <!-- TAB 3: OPTIMIZED ZERO-GOLD QUEST ROUTE (7 GEOGRAPHIC LEGS) -->
-    <section id="panel-route" class="hidden">
-      <div class="route-hero">
-        <div>
-          <h3>🗺️ Optimized Zero-Gold Quest Route (Kalimdor -> Eastern Kingdoms)</h3>
-          <div class="sub-note">Every near-BiS and ballpark Pre-BiS quest ordered by continent and flight path to save AH gold across Bear, Resto, and Cat. Checkboxes sync live with the Master Table &amp; Character Sheet.</div>
+    <!-- TAB 5: IMPORT / MACROS -->
+    <section id="panel-import" class="hidden">
+      <div class="card">
+        <div class="stop-header">
+          <div>
+            <h3>📥 Import Any WoW Forever 1.60.1 Druid</h3>
+            <div class="sub-note">Paste your character export string below to score all equipped &amp; bag items against 2,048 Druid items in real time.</div>
+          </div>
+          <span class="badge b-pts">DGE1 &amp; DGE2 Supported</span>
         </div>
-        <div class="filter-line" id="routeFilterBar">
-          <button class="pill active" data-rspec="all" type="button">All Specs</button>
-          <button class="pill" data-rspec="bear" type="button">🐻 Bear</button>
-          <button class="pill" data-rspec="resto" type="button">🌿 Resto</button>
-          <button class="pill" data-rspec="cat" type="button">🐆 Cat</button>
-          <button class="pill pill-gold" id="routeAhOnlyBtn" type="button">💰 AH-Skippers Only</button>
-        </div>
-      </div>
-      <div id="stopsContainer"></div>
-    </section>
 
-    <!-- TAB 4: /run SCRIPTS & MATH PROOF -->
-    <section id="panel-scripts" class="hidden">
+        <div class="import-grid">
+          <div class="import-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+              <strong>Option 1: 10-Second /run Paste (No Addon)</strong>
+              <button class="copy-btn" id="copyQuickExportBtn" type="button">Copy Macro</button>
+            </div>
+            <div class="sub-note" style="margin:0">Paste this single-line macro into WoW chat, press Enter, and copy the printed <code>DGE2;...</code> line from your chat log.</div>
+          </div>
+          <div class="import-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+              <strong>Option 2: /dge Addon (Bags + Quests + Reals)</strong>
+              <a class="badge b-quest" href="./addon/DruidGearExport/DruidGearExport.lua" target="_blank" rel="noopener">DruidGearExport.lua</a>
+            </div>
+            <div class="sub-note" style="margin:0">Install <code>addon/DruidGearExport</code> and type <code>/dge</code> in-game to export equipped gear, all bags, Undermine Reals, and completed Pre-BiS quests.</div>
+          </div>
+        </div>
+
+        <textarea id="importInput" class="import-textarea" placeholder="Paste DGE1;name=... or DGE2;n=...;eq=...;bag=...;q=... here"></textarea>
+        <div class="import-actions">
+          <button class="btn-primary" id="analyzeBtn" type="button">Analyze Character</button>
+          <button class="btn-ghost" id="loadFreshBtn" type="button">Load Fresh 60 Demo</button>
+        </div>
+        <div id="importStatus" class="import-status hidden"></div>
+      </div>
+
       <div class="card">
         <div class="stop-header">
           <h3>In-Game <code>/run</code> Verification Scripts (All &le; 255 Chars)</h3>
@@ -834,14 +916,15 @@
   </main>
 
   <footer class="footer">
-    Synced with <a href="https://github.com/Vibe-coding-nvm-delete-repo/feral-tank-prebis-plan/issues/8" target="_blank" rel="noopener">GitHub Epic #8</a> · WoW Forever 1.60.1 · 20 Separated Sources · 107 Pre-BiS Items · 7-Wing Feral Dungeon Plan · 7-Leg Quest Route · Zero-Realloc Sub-ms Table · Saved locally in your browser.
+    Synced with <a href="https://github.com/Vibe-coding-nvm-delete-repo/feral-tank-prebis-plan/issues/8" target="_blank" rel="noopener">GitHub Epic #8</a> · WoW Forever 1.60.1 · 20 Separated Sources · 107 Pre-BiS Items · 2-Track Planner (Feral + Resto) · Multi-Character Analyzer · Saved locally in your browser.
   </footer>
 </div>
 
+<script src="./druid-catalog.js"></script>
 <script>
 'use strict';
 
-const STORAGE_KEY = 'aoe_ceo_prebis_v5';
+const STORAGE_KEY = 'aoe_ceo_prebis_v6';
 const ICONS = {"812":{"icon":"inv_staff_29","q":4},"943":{"icon":"inv_staff_29","q":4},"1443":{"icon":"inv_jewelry_amulet_01","q":4},"2246":{"icon":"inv_jewelry_ring_05","q":4},"10020":{"icon":"inv_chest_cloth_08","q":2},"10153":{"icon":"inv_shoulder_24","q":2},"11819":{"icon":"inv_jewelry_talisman_06","q":3},"11821":{"icon":"inv_pants_09","q":3},"12551":{"icon":"inv_misc_cape_21","q":3},"12554":{"icon":"inv_gauntlets_32","q":3},"13060":{"icon":"inv_spear_08","q":3},"13091":{"icon":"inv_jewelry_talisman_08","q":3},"13102":{"icon":"inv_jewelry_ring_03","q":3},"13249":{"icon":"inv_staff_13","q":3},"13346":{"icon":"inv_chest_cloth_08","q":3},"13358":{"icon":"inv_shoulder_24","q":3},"13966":{"icon":"inv_jewelry_talisman_09","q":3},"14139":{"icon":"inv_shoulder_02","q":3},"14140":{"icon":"inv_misc_bandana_01","q":3},"14553":{"icon":"inv_belt_09","q":4},"15058":{"icon":"inv_shoulder_05","q":3},"15064":{"icon":"inv_chest_leather_04","q":3},"15065":{"icon":"inv_pants_wolf","q":3},"15786":{"icon":"inv_chest_leather_06","q":2},"15802":{"icon":"inv_boots_05","q":3},"15855":{"icon":"inv_jewelry_ring_26","q":3},"16058":{"icon":"inv_jewelry_ring_19","q":3},"16706":{"icon":"inv_chest_plate06","q":3},"16714":{"icon":"inv_bracer_09","q":3},"18043":{"icon":"inv_boots_08","q":3},"18298":{"icon":"inv_pants_11","q":3},"18327":{"icon":"inv_belt_17","q":3},"18386":{"icon":"inv_pants_06","q":3},"18409":{"icon":"inv_gauntlets_17","q":3},"18507":{"icon":"inv_boots_05","q":3},"18510":{"icon":"inv_misc_cape_01","q":4},"18511":{"icon":"inv_misc_cape_20","q":4},"18531":{"icon":"inv_hammer_22","q":3},"18700":{"icon":"inv_bracer_07","q":3},"18716":{"icon":"inv_boots_08","q":3},"18723":{"icon":"inv_jewelry_necklace_01","q":3},"18736":{"icon":"inv_pants_12","q":3},"18744":{"icon":"inv_gauntlets_18","q":3},"19106":{"icon":"inv_spear_04","q":3},"20717":{"icon":"inv_gauntlets_17","q":3},"22234":{"icon":"inv_shoulder_09","q":3},"22321":{"icon":"inv_misc_gem_bloodstone_01","q":3},"22327":{"icon":"inv_jewelry_necklace_08","q":3},"22334":{"icon":"inv_jewelry_ring_05","q":3},"23198":{"icon":"inv_relics_idolofferocity","q":3},"252466":{"icon":"inv_boots_cloth_20","q":3},"252485":{"icon":"inv_helmet_31","q":4},"252549":{"icon":"inv_gauntlets_21","q":3},"252551":{"icon":"inv_gauntlets_29","q":3},"252561":{"icon":"inv_helmet_32","q":4},"254125":{"icon":"inv_pants_06","q":2},"254131":{"icon":"inv_bracer_13","q":2},"260212":{"icon":"inv_helmet_50","q":3},"260216":{"icon":"inv_jewelry_ring_40","q":3},"263411":{"icon":"inv_relics_idolofrejuvenation","q":3},"272395":{"icon":"inv_belt_26","q":4},"272407":{"icon":"inv_jewelry_ring_60","q":3},"272413":{"icon":"inv_misc_cape_06","q":3},"272415":{"icon":"inv_misc_cape_16","q":3},"272428":{"icon":"talentspec_druid_feral_bear","q":3},"272429":{"icon":"inv_elemental_primal_life","q":3},"272438":{"icon":"inv_misc_blizzcon09_graphicscard","q":3},"272439":{"icon":"inv_misc_enggizmos_36","q":3},"275736":{"icon":"inv_misc_horn_03","q":3},"275738":{"icon":"inv_jewelry_ring_16","q":3},"275983":{"icon":"inv_jewelry_ring_11","q":4},"275984":{"icon":"inv_jewelry_ring_10","q":4},"276337":{"icon":"inv_jewelry_talisman_09","q":2},"276734":{"icon":"inv_jewelry_ring_64","q":3},"276743":{"icon":"inv_misc_armorkit_02","q":3},"276884":{"icon":"inv_bracer_07","q":3},"280070":{"icon":"inv_belt_26","q":3},"280074":{"icon":"inv_misc_foot_centaur","q":3},"286428":{"icon":"inv_jewelry_ring_33","q":3},"287040":{"icon":"inv_belt_09","q":3},"8300":{"icon":"inv_pants_06","q":2},"11626":{"icon":"inv_misc_cape_18","q":3},"11735":{"icon":"inv_helmet_46","q":3},"12553":{"icon":"inv_boots_02","q":3},"12583":{"icon":"inv_weapon_halberd_04","q":3},"12587":{"icon":"inv_helmet_46","q":3},"12963":{"icon":"inv_pants_06","q":3},"13089":{"icon":"inv_jewelry_amulet_07","q":3},"13116":{"icon":"inv_shoulder_18","q":3},"13120":{"icon":"inv_bracer_07","q":3},"13252":{"icon":"inv_belt_10","q":3},"13340":{"icon":"inv_misc_cape_20","q":3},"13944":{"icon":"inv_chest_chain_17","q":3},"13957":{"icon":"inv_gauntlets_09","q":3},"13965":{"icon":"inv_misc_armorkit_09","q":3},"15062":{"icon":"inv_pants_wolf","q":3},"15063":{"icon":"inv_gauntlets_26","q":3},"15411":{"icon":"inv_jewelry_talisman_07","q":3},"15418":{"icon":"inv_hammer_07","q":3},"15789":{"icon":"inv_misc_cape_16","q":2},"18368":{"icon":"inv_gauntlets_01","q":3},"18375":{"icon":"inv_bracer_07","q":3},"18381":{"icon":"inv_misc_eye_01","q":3},"18506":{"icon":"inv_boots_08","q":3},"19052":{"icon":"inv_boots_cloth_08","q":3},"19058":{"icon":"inv_shoulder_26","q":3},"19323":{"icon":"inv_hammer_13","q":4},"19325":{"icon":"inv_jewelry_ring_35","q":4},"22204":{"icon":"inv_bracer_10","q":3},"22241":{"icon":"inv_shoulder_07","q":3},"250619":{"icon":"inv_spear_05","q":3},"252474":{"icon":"inv_belt_43","q":3},"252483":{"icon":"inv_chest_leather_08","q":4},"252484":{"icon":"inv_chest_fur","q":4},"260205":{"icon":"inv_misc_stonetablet_10","q":2},"260211":{"icon":"inv_gauntlets_19","q":3},"270080":{"icon":"inv_bracer_09","q":2},"270124":{"icon":"inv_bracer_16","q":3},"272396":{"icon":"inv_belt_16","q":4},"272408":{"icon":"inv_jewelry_ring_01","q":3},"272414":{"icon":"inv_misc_cape_10","q":3},"272430":{"icon":"trade_archaeology_insect-in-amber","q":3},"274759":{"icon":"inv_misc_enggizmos_16","q":3},"275976":{"icon":"inv_jewelry_ring_25","q":4},"275981":{"icon":"inv_jewelry_ring_25","q":4},"277202":{"icon":"trade_archaeology_pendant-of-the-aqir","q":3},"279251":{"icon":"inv_misc_idol_04","q":4},"279253":{"icon":"inv_misc_bandana_03","q":4},"280078":{"icon":"inv_boots_08","q":3},"287020":{"icon":"inv_chest_leather_08","q":3},"18309":{"icon":"inv_gauntlets_20","q":3},"18525":{"icon":"inv_bracer_12","q":3},"11841":{"icon":"inv_pants_09","q":3},"18311":{"icon":"inv_staff_14","q":3},"11755":{"icon":"inv_misc_bandage_14","q":3},"18377":{"icon":"inv_gauntlets_21","q":3},"21836":{"icon":"inv_jewelry_ring_34","q":4},"18727":{"icon":"inv_helmet_51","q":3},"18389":{"icon":"inv_misc_cape_01","q":3},"22272":{"icon":"inv_chest_leather_08","q":3},"12548":{"icon":"inv_jewelry_ring_05","q":3},"18369":{"icon":"inv_gauntlets_06","q":3},"18420":{"icon":"inv_mace_02","q":3},"18491":{"icon":"inv_weapon_shortblade_21","q":3},"18470":{"icon":"inv_jewelry_talisman_10","q":3},"15861":{"icon":"inv_boots_07","q":2},"21319":{"icon":"inv_gauntlets_21","q":2},"11874":{"icon":"inv_shoulder_30","q":2},"9652":{"icon":"inv_pants_13","q":2},"13217":{"icon":"inv_jewelry_ring_30","q":2},"279879":{"icon":"inv_shoulder_25","q":3},"13098":{"icon":"inv_jewelry_ring_18","q":3},"13373":{"icon":"inv_misc_bone_04","q":3},"13397":{"icon":"inv_misc_cape_19","q":3},"13177":{"icon":"inv_jewelry_amulet_04","q":3},"22269":{"icon":"inv_misc_cape_20","q":3},"280065":{"icon":"inv_misc_bone_01","q":3},"22397":{"icon":"inv_relics_idolofferocity","q":3},"18726":{"icon":"inv_bracer_11","q":3}};
 
 const FALLBACK_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(
@@ -1210,11 +1293,99 @@ const FERAL_DUNGEONS = [
 ];
 
 const FERAL_SKIP_DUNGEONS = [
-  { name: 'SKIP Dire Maul East (Feral)', reason: 'Zero Bear or Cat upgrades. Only run DM East when farming Resto gear (Whipvine Cord, Gloves of Restoration, Lorespinner).' },
-  { name: 'SKIP Scholomance', reason: 'Zero #1 Feral upgrades. Gargoyle Slashers (23.1 Cat) are matched by free DM North Gordok\'s Gloves (23.0) and beaten by Azshara Panic Hands (24.3); Tombstone Breastplate (34.7) is crushed by DM North Dawn Armor (56.5).' },
-  { name: 'SKIP Maraudon', reason: 'Outgeared! Blackstone Ring (12.3 Bear / 14.2 Cat) loses to Ouroboros Ring + Magni\'s Will; Mark of the Chosen (20.3 Bear) loses to LBRS Heart of Wyrmthalak (23.3) + UBRS Mark of Tyranny (26.4).' },
-  { name: 'SKIP Sunken Temple (Feral)', reason: 'Zero Feral upgrades (Grizzled Pelt is +0.5 Cat over Warbear Harness vs +26.6 Dawn Armor). Only run Sunken Temple once for Resto BiS Forest\'s Embrace.' },
-  { name: "SKIP Alcaz Prison & Shaper's Terrace", reason: 'Already outgeared! You already wear Alcaz drops (Wrex\'s Pinky Ring, Fingerbreaker Stamp), UBRS Blademaster Leggings beat Defias Legguards, and Crusader Ice Barbed Spear beats Shaper\'s Terrace weapons.' },
+  { name: 'SKIP Dire Maul East (Feral)', hrs: '~2.0h saved', reason: 'Zero Bear or Cat upgrades. Only run DM East when farming Resto gear (Whipvine Cord, Gloves of Restoration, Lorespinner).' },
+  { name: 'SKIP Scholomance', hrs: '~2.5h saved', reason: 'Zero #1 Feral upgrades. Gargoyle Slashers (23.1 Cat) are matched by free DM North Gordok\'s Gloves (23.0) and beaten by Azshara Panic Hands (24.3); Tombstone Breastplate (34.7) is crushed by DM North Dawn Armor (56.5).' },
+  { name: 'SKIP Maraudon', hrs: '~1.5h saved', reason: 'Outgeared! Blackstone Ring (12.3 Bear / 14.2 Cat) loses to Ouroboros Ring + Magni\'s Will; Mark of the Chosen (20.3 Bear) loses to LBRS Heart of Wyrmthalak (23.3) + UBRS Mark of Tyranny (26.4).' },
+  { name: 'SKIP Sunken Temple (Feral)', hrs: '~1.8h saved', reason: 'Zero Feral upgrades (Grizzled Pelt is +0.5 Cat over Warbear Harness vs +26.6 Dawn Armor). Only run Sunken Temple once for Resto BiS Forest\'s Embrace.' },
+  { name: "SKIP Alcaz Prison & Shaper's Terrace", hrs: '~1.5h saved', reason: 'Already outgeared! You already wear Alcaz drops (Wrex\'s Pinky Ring, Fingerbreaker Stamp), UBRS Blademaster Leggings beat Defias Legguards, and Crusader Ice Barbed Spear beats Shaper\'s Terrace weapons.' },
+];
+
+const FERAL_FAST_WINS = [
+  { stateId: 'b_trink1', itemId: 13966, tag: 'UBRS Quest (0 RNG)', specs: ['bear'], note: "Drakkisath's Demise -> Mark of Tyranny (#1 Bear Trinket)" },
+  { stateId: 'b_ring2', itemId: 15855, tag: 'EPL Quest (0 RNG)', specs: ['bear'], note: 'Hidden Treasures -> Ring of Protection (100% Bear BiS)' },
+  { stateId: 'b_waist', itemId: 272395, tag: 'Pix Xizzix (Reals)', specs: ['bear', 'cat'], note: "Assassin's Waistguard (Shared Bear+Cat BiS)" },
+  { stateId: 'b_back', itemId: 272415, tag: 'Pix Xizzix (Reals)', specs: ['bear'], note: 'Stalwart Cloak (0 RNG Bear Back)' },
+  { stateId: 'c_ring1', itemId: 272408, tag: 'Pix Xizzix (Reals)', specs: ['cat'], note: "Cutthroat's Signet (0 RNG Cat Ring)" },
+  { stateId: 'b_idol', itemId: 272428, tag: 'Pix Xizzix (Reals)', specs: ['bear', 'cat'], note: 'Enraged Idol (Shared Bear+Cat Idol)' },
+];
+
+const RESTO_FAST_WINS = [
+  { stateId: 'r_ring1', itemId: 16058, tag: 'EPL Quest (In Dreams)', specs: ['resto'], note: "Fordring's Seal (#1 Pre-BiS Resto Ring, 44.3)" },
+  { stateId: 'q_deadliest', itemId: 260212, tag: 'Azshara Quest (Bad Hat)', specs: ['resto'], note: 'Deadliest Catch -> Bad Hat (55.9 interim Head)' },
+  { stateId: 'r_weapon', itemId: 13249, tag: 'Strat Live Quest', specs: ['resto'], note: 'The Argent Hold -> Argent Crusader (169.5, skips Scholo!)' },
+  { stateId: 'q_dme_wep', itemId: 18491, tag: 'DM East Quest', specs: ['resto'], note: "Lethtendris's Web -> Lorespinner (148.6 MH)" },
+  { stateId: 'q_dmw_book', itemId: 18470, tag: 'DM West Book Quest', specs: ['resto'], note: "The Emerald Dream... -> Royal Seal of Eldre'Thalas (24.6)" },
+  { stateId: 'q_st_chest', itemId: 22272, tag: 'ST Quest (Optional)', specs: ['resto'], note: "Forest's Embrace (70.5 True BiS Chest, or skip ST w/ Stormcloth)" },
+  { stateId: 'r_back', itemId: 272413, tag: 'Pix Xizzix (Reals)', specs: ['resto'], note: 'Drape of Recovery (43.6, 0 RNG)' },
+  { stateId: 'r_ring2', itemId: 272407, tag: 'Pix Xizzix (Reals)', specs: ['resto'], note: 'Blessed Band of Light (38.0, 0 RNG)' },
+  { stateId: 'r_trink1', itemId: 272439, tag: 'Pix Xizzix (Reals)', specs: ['resto'], note: 'Serenity Field (#1 Resto Trinket, 53.4)' },
+  { stateId: 'r_trink2', itemId: 272438, tag: 'Pix Xizzix (Reals)', specs: ['resto'], note: 'Weakness Analyzer (28.6, Second Wind slides)' },
+  { stateId: 'r_idol', itemId: 272429, tag: 'Pix Xizzix (Reals)', specs: ['resto'], note: 'Idol of Synthesis (#1 Resto Idol, 0 RNG)' },
+];
+
+const RESTO_DUNGEONS = [
+  {
+    rank: '#1', source: 'Stratholme Undead', title: 'Stratholme Undead (Ramstein + Baron + Barthilas)', status: 'Core Resto Wing',
+    time: '~50m · +Reals',
+    bosses: 'Ramstein the Gorger, Baron Rivendare, Magistrate Barthilas',
+    quests: 'Zero prereq quests required. Also drops Feral Cape of the Black Baron & Idol of Brutality!',
+    why: 'Drops #1 Pre-BiS Resto Neck (Animated Chain Necklace, 39.7), Robes of the Exalted (57.5), and Crimson Felt Hat (48.4).',
+    items: [18723, 13346, 18727],
+  },
+  {
+    rank: '#2', source: 'Dire Maul East', title: 'Dire Maul East (Alzzin + Lethtendris)', status: 'Core Resto Wing',
+    time: '~30m · +Reals',
+    bosses: 'Alzzin the Wildshaper, Lethtendris',
+    quests: "Grab Lethtendris's Web inside DM East for guaranteed Lorespinner (148.6 MH).",
+    why: "Drops Whipvine Cord (49.3), Quel'dorai Channeling Rod (167.6), and Lorespinner.",
+    items: [18327, 18311, 18491],
+  },
+  {
+    rank: '#3', source: 'Dire Maul West', title: 'Dire Maul West (Illyanna + Immol\'thar + Book)', status: 'Core Resto Wing',
+    time: '~35m · +Reals',
+    bosses: "Illyanna Ravenoak, Immol'thar",
+    quests: "Bring Druid Class Book (The Emerald Dream...) for Royal Seal of Eldre'Thalas (24.6).",
+    why: 'Drops #1 Pre-BiS Resto Legs (Padre\'s Trousers, 66.0) and Cloak of the Cosmos (30.5).',
+    items: [18386, 18389, 18470],
+  },
+  {
+    rank: '#4', source: 'Dire Maul North', title: 'Dire Maul North (Kromcrush + Tribute)', status: 'Core Resto Wing',
+    time: '~30m · +Reals',
+    bosses: 'Captain Kromcrush, King Gordok Tribute',
+    quests: 'Optional Unfinished Gordok Business -> Gordok\'s Handwraps (31.4).',
+    why: 'Drops Boots of the Full Moon (40.1, #1 Dungeon Resto Boots) while farming Dawn Armor for Feral.',
+    items: [18507, 18369],
+  },
+  {
+    rank: '#5', source: 'Stratholme Live', title: 'Stratholme Live (Argent Hold + Dathrohan)', status: 'Core Resto Wing',
+    time: '~50m · +Reals',
+    bosses: 'Archivist Galford, Grand Crusader Dathrohan',
+    quests: 'The Argent Hold -> Argent Crusader (169.5 2H, skips Scholomance!). Also completes In Dreams painting.',
+    why: 'Guaranteed 169.5 2H weapon + #1 Resto Ring drop (Band of Mending, 40.8).',
+    items: [13249, 22334],
+  },
+  {
+    rank: '#6', source: 'Blackrock Depths', title: 'Blackrock Depths (Roccor + Darkvire)', status: 'Resto Alt Wing',
+    time: '~45m · +Reals',
+    bosses: 'Lord Roccor, Fineous Darkvire',
+    quests: 'Skip Princess\'s Surprise for Resto (Songstone 27.2 < owned Jereman\'s Bauble 28.4).',
+    why: 'Drops Mantle of Lost Hope (43.3) and Senior Designer\'s Pantaloons (51.5) while farming Bear Warstrife Leggings.',
+    items: [22234, 11841],
+  },
+  {
+    rank: 'OPT', source: 'Sunken Temple', title: 'Sunken Temple (Forest\'s Embrace Quest)', status: 'Optional BiS Chest',
+    time: '~45m · Optional',
+    bosses: 'Jammal\'an the Prophet / Class Quest',
+    quests: 'Druid class quest for Forest\'s Embrace (70.5 True BiS Chest).',
+    why: 'True BiS Resto Chest (70.5), but zero Reals. Skip if using AH Stormcloth Vest (63.8) or Strat UD Robes of the Exalted (57.5).',
+    items: [22272],
+  },
+];
+
+const RESTO_SKIP_DUNGEONS = [
+  { name: 'SKIP Scholomance', hrs: '~2.5h saved', reason: 'Hammer of Grace (136.3) + Penelope\'s Rose (34.1) = 170.5 vs Strat Live guaranteed 2H Argent Crusader = 169.5 (only 1.0 pt / 0.11% kit diff).' },
+  { name: 'SKIP Sunken Temple (Optional)', hrs: '~1.8h saved', reason: 'Forest\'s Embrace (70.5, 1.83h, zero Reals) vs AH Stormcloth Vest (63.8 = -0.7% kit) or Strat UD Robes of the Exalted (57.5).' },
+  { name: 'SKIP BRD Princess Ring', hrs: '~0.5h saved', reason: 'Songstone of Ironforge (27.2) is worse than Jereman\'s Bauble (28.4) and Fordring\'s Seal (44.3) / Blessed Band of Light (38.0).' },
 ];
 
 // 7-LEG OPTIMIZED ZERO-GOLD QUEST ROUTE (KALIMDOR -> EASTERN KINGDOMS)
@@ -1479,6 +1650,7 @@ const QUEST_LEGS = [
 ];
 
 const SCRIPTS = [
+  { name: 'Character Export (DGE2)', code: `/run local e,s="",{1,2,3,15,5,9,10,6,7,8,11,12,13,14,16,17,18}for _,v in ipairs(s)do local i=GetInventoryItemID("player",v)if i then e=e..v..":"..i..","end end print("DGE2;n="..UnitName("player")..";l="..UnitLevel("player")..";eq="..e)` },
   { name: 'Quests 1 (Azshara + EPL)', code: `/run local f=C_QuestLog.IsQuestFlaggedCompleted for k,v in pairs({[89001]='HomeRange',[89228]='Fishery',[89015]='Deadliest',[88807]='Spitelash',[92065]='Blackmaw',[5944]='InDreams',[5942]='HiddenTr'})do print((f(k)and'DONE 'or'NEED ')..v)end` },
   { name: 'Quests 2 (Dungeons + AV)', code: `/run local f=C_QuestLog.IsQuestFlaggedCompleted for k,v in pairs({[5251]='Archivist',[5265]='ArgentHold',[5102]='DrakkDemise',[7141]='BattleAV',[8271]='HeroAV',[7506]='DM_Book'})do print((f(k)and'DONE 'or'NEED ')..v)end` },
   { name: 'Quests 3 (Kalimdor AH-Skippers)', code: `/run local f=C_QuestLog.IsQuestFlaggedCompleted for k,v in pairs({[8464]='WinFall',[4261]='AncSprt',[89053]='FinRew',[7488]='LethWeb',[7703]='Gordok',[7462]='ShenDr',[9053]='BetIngr'})do print((f(k)and'DONE 'or'NEED ')..v)end` },
@@ -1652,47 +1824,271 @@ const MASTER_ITEMS = [];
   }
 })();
 
-// STATE MANAGEMENT (migrates v4/v3 manual checks cleanly into v5 while preserving defs for newly preDone items)
-function defaultState() {
+// IMMUTABLE BASELINE SNAPSHOTS FOR MULTI-CHARACTER SWITCHING
+const BASE_SLOTS = {
+  resto: RESTO_SLOTS.map(r => ({ curName: r.curName, curId: r.curId, curScore: r.curScore, preDone: !!r.preDone })),
+  bear: BEAR_SLOTS.map(r => ({ curName: r.curName, curId: r.curId, curScore: r.curScore, preDone: !!r.preDone })),
+  cat: CAT_SLOTS.map(r => ({ curName: r.curName, curId: r.curId, curScore: r.curScore, preDone: !!r.preDone })),
+};
+
+const QUEST_ID_TO_STATE = {
+  89015: ['q_deadliest', 'q_panic_hands'],
+  89053: ['q_az_tablet'],
+  5944: ['r_ring1'],
+  5942: ['b_ring2'],
+  5265: ['r_weapon'],
+  5102: ['b_trink1'],
+  8271: ['q_av'],
+  7506: ['q_dmw_book'],
+  8464: ['q_ws_hands'],
+  4261: ['q_fw_shldr'],
+  7488: ['q_dme_wep'],
+  7703: ['alt_18368', 'q_dmn_wraps'],
+  7462: ['q_dmw_mace'],
+  9053: ['q_st_chest'],
+  4363: ['q_brd_ring'],
+  4765: ['q_lbrs_feet'],
+  2994: ['q_hl_legs'],
+  5243: ['q_str_ring'],
+  95798: ['q_dal_shldr'],
+};
+
+function defaultState(blank) {
   const s = {};
-  for (const r of [...RESTO_SLOTS, ...BEAR_SLOTS, ...CAT_SLOTS]) if (!(r.id in s)) s[r.id] = !!r.preDone;
-  for (const leg of QUEST_LEGS) for (const q of leg.quests) if (!(q.id in s)) s[q.id] = !!q.preDone;
-  for (const it of MASTER_ITEMS) if (!(it.stateId in s)) s[it.stateId] = !!it.preDone;
+  for (const r of [...RESTO_SLOTS, ...BEAR_SLOTS, ...CAT_SLOTS]) if (!(r.id in s)) s[r.id] = blank ? false : !!r.preDone;
+  for (const leg of QUEST_LEGS) for (const q of leg.quests) if (!(q.id in s)) s[q.id] = blank ? false : !!q.preDone;
+  for (const it of MASTER_ITEMS) if (!(it.stateId in s)) s[it.stateId] = blank ? false : (it.type === 'Owned' ? false : !!it.preDone);
   return s;
 }
-function loadState() {
-  const defs = defaultState();
+
+function parseImportString(str) {
+  if (!str || typeof str !== 'string') return { ok: false, error: 'Paste a valid DGE1 or DGE2 export string.' };
+  const raw = str.trim();
+  const parts = raw.split(';').map(p => p.trim()).filter(Boolean);
+  if (!parts.length || (parts[0] !== 'DGE1' && parts[0] !== 'DGE2')) {
+    return { ok: false, error: 'Invalid header. Expected DGE1;... or DGE2;...' };
+  }
+  const out = { ok: true, name: 'Imported Druid', realm: 'WoW Forever', faction: 'Alliance', level: 60, reals: 0, eq: {}, bag: [], q: [] };
+  for (let i = 1; i < parts.length; i++) {
+    const tok = parts[i];
+    const eqIdx = tok.indexOf('=');
+    if (eqIdx === -1) {
+      const colonIdx = tok.indexOf(':');
+      if (colonIdx > 0) {
+        const sl = Number(tok.slice(0, colonIdx));
+        const id = Number(tok.slice(colonIdx + 1));
+        if (sl > 0 && id > 0) out.eq[sl] = id;
+      }
+      continue;
+    }
+    const k = tok.slice(0, eqIdx).toLowerCase();
+    const v = tok.slice(eqIdx + 1);
+    if (k === 'n' || k === 'name') out.name = v || out.name;
+    else if (k === 'r' || k === 'realm') out.realm = v || out.realm;
+    else if (k === 'f' || k === 'faction') out.faction = v || out.faction;
+    else if (k === 'l' || k === 'level') out.level = Number(v) || 60;
+    else if (k === 'reals') out.reals = Number(v) || 0;
+    else if (k === 'eq') {
+      for (const pair of v.split(',')) {
+        if (!pair) continue;
+        const [sl, id] = pair.split(':').map(Number);
+        if (sl > 0 && id > 0) out.eq[sl] = id;
+      }
+    } else if (k === 'bag') {
+      out.bag = v.split(',').map(Number).filter(n => n > 0);
+    } else if (k === 'q') {
+      out.q = v.split(',').map(Number).filter(n => n > 0);
+    }
+  }
+  return out;
+}
+
+function catalogSlotGroup(catSlot) {
+  if (!catSlot) return '';
+  if (catSlot === 'Two-Hand' || catSlot === 'Weapon 2H') return 'Weapon2H';
+  if (catSlot === 'Main Hand' || catSlot === 'One-Hand') return 'MainHand';
+  if (catSlot === 'Held In Off-hand' || catSlot === 'Off Hand') return 'OffHand';
+  if (catSlot === 'Relic') return 'Idol';
+  return catSlot;
+}
+
+function scoreProfileFromCatalog(profile) {
+  const cat = (typeof window !== 'undefined' && window.DRUID_CATALOG) || {};
+  const allIds = [...Object.values(profile.eq || {}), ...(profile.bag || [])].filter(id => id > 0);
+  const ownedSet = new Set(allIds);
+  const scoreIdx = { bear: 3, cat: 4, resto: 5 };
+
+  const applySpec = (rows, spec) => {
+    const idx = scoreIdx[spec];
+    const byGroup = {};
+    for (const id of ownedSet) {
+      const rec = cat[String(id)];
+      if (!rec) continue;
+      const grp = catalogSlotGroup(rec[1]);
+      if (!byGroup[grp]) byGroup[grp] = [];
+      byGroup[grp].push({ id, name: rec[0], score: Number(rec[idx]) || 0 });
+    }
+    for (const grp of Object.keys(byGroup)) {
+      byGroup[grp].sort((a, b) => b.score - a.score);
+    }
+    for (let i = 0; i < rows.length; i++) {
+      const r = rows[i];
+      let best = null;
+      if (r.slot === 'Finger 1') best = (byGroup.Finger || [])[0] || null;
+      else if (r.slot === 'Finger 2') best = (byGroup.Finger || [])[1] || null;
+      else if (r.slot === 'Trinket 1') best = (byGroup.Trinket || [])[0] || null;
+      else if (r.slot === 'Trinket 2') best = (byGroup.Trinket || [])[1] || null;
+      else if (r.slot === 'Weapon 2H') {
+        const w2h = (byGroup.Weapon2H || [])[0];
+        const mh = (byGroup.MainHand || [])[0];
+        const oh = (byGroup.OffHand || [])[0];
+        const mhOhScore = (mh ? mh.score : 0) + (oh ? oh.score : 0);
+        if (w2h && w2h.score >= mhOhScore) best = w2h;
+        else if (mh) best = { id: mh.id, name: oh ? `${mh.name} + ${oh.name}` : mh.name, score: mhOhScore };
+      } else {
+        best = (byGroup[r.slot] || [])[0] || null;
+      }
+
+      if (best) {
+        r.curId = best.id;
+        r.curName = best.name;
+        r.curScore = best.score;
+      } else {
+        r.curId = 0;
+        r.curName = 'None';
+        r.curScore = 0;
+      }
+      r.preDone = ownedSet.has(r.tgtId) || (r.curScore >= r.tgtScore - 0.05 && r.tgtScore > 0);
+      if (r.preDone) profile.checks[r.id] = true;
+    }
+  };
+
+  applySpec(RESTO_SLOTS, 'resto');
+  applySpec(BEAR_SLOTS, 'bear');
+  applySpec(CAT_SLOTS, 'cat');
+
+  for (const it of MASTER_ITEMS) {
+    if (ownedSet.has(it.itemId)) profile.checks[it.stateId] = true;
+  }
+  for (const qid of (profile.q || [])) {
+    const mapped = QUEST_ID_TO_STATE[qid];
+    if (mapped) for (const sid of mapped) profile.checks[sid] = true;
+  }
+}
+
+function restoreBaselineSlots(isFresh) {
+  const applyBase = (rows, base) => {
+    for (let i = 0; i < rows.length; i++) {
+      if (isFresh) {
+        rows[i].curName = 'Fresh 60 / None';
+        rows[i].curId = 0;
+        rows[i].curScore = 0;
+        rows[i].preDone = false;
+      } else {
+        rows[i].curName = base[i].curName;
+        rows[i].curId = base[i].curId;
+        rows[i].curScore = base[i].curScore;
+        rows[i].preDone = base[i].preDone;
+      }
+    }
+  };
+  applyBase(RESTO_SLOTS, BASE_SLOTS.resto);
+  applyBase(BEAR_SLOTS, BASE_SLOTS.bear);
+  applyBase(CAT_SLOTS, BASE_SLOTS.cat);
+}
+
+function makeBuiltinProfiles() {
+  return {
+    'aoe-ceo': { id: 'aoe-ceo', name: 'Aoe-Ceo', realm: 'WoW Forever', faction: 'Alliance', level: 60, reals: 0, builtin: 'aoe', checks: defaultState(false) },
+    'fresh-60': { id: 'fresh-60', name: 'Fresh 60 Druid', realm: 'WoW Forever', faction: 'Alliance', level: 60, reals: 0, builtin: 'fresh', checks: defaultState(true) },
+  };
+}
+
+function loadStore() {
+  const baseProfiles = makeBuiltinProfiles();
   try {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
-    if (saved && typeof saved === 'object') return { ...defs, ...saved };
-    for (const oldKey of ['aoe_ceo_prebis_v4', 'aoe_ceo_prebis_v3']) {
+    if (saved && typeof saved === 'object' && saved.profiles) {
+      const merged = { ...baseProfiles };
+      for (const [id, p] of Object.entries(saved.profiles)) {
+        if (p && typeof p === 'object') {
+          const defChecks = p.builtin === 'fresh' ? defaultState(true) : defaultState(false);
+          merged[id] = { ...p, checks: { ...defChecks, ...(p.checks || {}) } };
+        }
+      }
+      const activeId = merged[saved.activeId] ? saved.activeId : 'aoe-ceo';
+      return { activeId, profiles: merged };
+    }
+    for (const oldKey of ['aoe_ceo_prebis_v5', 'aoe_ceo_prebis_v4', 'aoe_ceo_prebis_v3']) {
       const prev = JSON.parse(localStorage.getItem(oldKey) || 'null');
       if (prev && typeof prev === 'object') {
-        const merged = { ...defs };
-        for (const [k, v] of Object.entries(prev)) if (v === true) merged[k] = true;
-        return merged;
+        const mergedChecks = defaultState(false);
+        for (const [k, v] of Object.entries(prev)) if (v === true) mergedChecks[k] = true;
+        baseProfiles['aoe-ceo'].checks = mergedChecks;
+        return { activeId: 'aoe-ceo', profiles: baseProfiles };
       }
     }
   } catch {}
-  return defs;
+  return { activeId: 'aoe-ceo', profiles: baseProfiles };
 }
 
-let state = loadState();
+let store = loadStore();
+let state = store.profiles[store.activeId].checks;
+
+function activateProfile(profileId) {
+  if (!store.profiles[profileId]) return;
+  store.activeId = profileId;
+  const p = store.profiles[profileId];
+  state = p.checks;
+  if (p.builtin === 'aoe') restoreBaselineSlots(false);
+  else if (p.builtin === 'fresh') restoreBaselineSlots(true);
+  else scoreProfileFromCatalog(p);
+  scheduleSave();
+}
+
 let saveScheduled = false;
 function scheduleSave() {
   if (saveScheduled) return;
   saveScheduled = true;
   queueMicrotask(() => {
     saveScheduled = false;
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(store)); } catch {}
   });
+}
+
+function encodeShareHash(profile) {
+  const payload = {
+    n: profile.name, r: profile.realm, f: profile.faction, l: profile.level,
+    reals: profile.reals || 0, eq: profile.eq || {}, bag: profile.bag || [], q: profile.q || [],
+  };
+  const b64 = btoa(unescape(encodeURIComponent(JSON.stringify(payload)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  return '#char=' + b64;
+}
+
+function tryLoadFromHash() {
+  try {
+    const h = window.location.hash || '';
+    if (!h.startsWith('#char=')) return false;
+    let b64 = h.slice(6).replace(/-/g, '+').replace(/_/g, '/');
+    while (b64.length % 4) b64 += '=';
+    const data = JSON.parse(decodeURIComponent(escape(atob(b64))));
+    if (!data || !data.n) return false;
+    const id = 'shared-' + data.n.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+    store.profiles[id] = {
+      id, name: data.n, realm: data.r || 'WoW Forever', faction: data.f || 'Alliance',
+      level: data.l || 60, reals: data.reals || 0, eq: data.eq || {}, bag: data.bag || [], q: data.q || [],
+      checks: defaultState(true),
+    };
+    activateProfile(id);
+    return true;
+  } catch { return false; }
 }
 
 // APP UI STATE
 let activeTab = 'dungeons';
 let activeSpec = 'bear'; // Character sheet spec
 let remOnlyOtherTabs = false;
-const dirtyTabs = { table: true, dungeons: false, sheet: true, route: true };
+const dirtyTabs = { table: true, dungeons: false, resto: true, sheet: true };
 
 // Table Filters & Sort State
 const flt = {
@@ -1706,8 +2102,6 @@ const flt = {
   status: 'all',        // 'all' | 'remaining' | 'done'
   search: '',
 };
-let routeSpecFilter = 'all';
-let routeAhOnly = false;
 let dngSpecFilter = 'all'; // 'all' | 'bear' | 'cat'
 const masterSort = { col: 'gain', dir: -1 }; // -1 = desc, 1 = asc
 const sourceSort = { col: 'left', dir: -1 };
@@ -1755,11 +2149,14 @@ function computeItemMetrics(item, specFilter) {
 }
 
 // PRE-BUILT PERSISTENT DOM NODE POOLS (ZERO innerHTML ON SORT / FILTER / CHECK!)
-const masterTbody = document.getElementById('masterTbody');
-const sourceTbody = document.getElementById('sourceTbody');
-const emptyRowTr = document.createElement('tr');
-emptyRowTr.className = 'empty-row';
-emptyRowTr.innerHTML = `<td colspan="12">No items match your active filters. <button class="btn-ghost" type="button" data-action="clear-filters" style="margin-left:8px">Clear Filters</button></td>`;
+const HAS_DOM = typeof document !== 'undefined' && typeof document.createElement === 'function';
+const masterTbody = HAS_DOM ? document.getElementById('masterTbody') : null;
+const sourceTbody = HAS_DOM ? document.getElementById('sourceTbody') : null;
+const emptyRowTr = HAS_DOM ? document.createElement('tr') : null;
+if (emptyRowTr) {
+  emptyRowTr.className = 'empty-row';
+  emptyRowTr.innerHTML = `<td colspan="12">No items match your active filters. <button class="btn-ghost" type="button" data-action="clear-filters" style="margin-left:8px">Clear Filters</button></td>`;
+}
 
 function buildMasterRowPool() {
   const frag = document.createDocumentFragment();
@@ -1817,7 +2214,7 @@ function buildMasterRowPool() {
   sourceTbody.appendChild(sFrag);
 }
 
-const SOURCE_ROWS = SOURCES_DEF.map(s => {
+const SOURCE_ROWS = !HAS_DOM ? [] : SOURCES_DEF.map(s => {
   const tr = document.createElement('tr');
   tr.dataset.sourceId = String(s.id);
   tr.dataset.sourceName = s.name;
@@ -1852,7 +2249,9 @@ const SOURCE_ROWS = SOURCES_DEF.map(s => {
 
 // POPULATE FILTER DROPDOWNS ONCE
 (function initDropdowns() {
+  if (!HAS_DOM) return;
   const srcSel = document.getElementById('fSourceSelect');
+  if (!srcSel) return;
   const srcFrag = document.createDocumentFragment();
   for (let i = 0; i < SOURCES_DEF.length; i++) {
     const opt = document.createElement('option');
@@ -1973,7 +2372,7 @@ function recordPerf(t0, visibleCount) {
   perfMsEl.textContent = `${dt.toFixed(2)} ms`;
 }
 
-const HAS_MOVE_BEFORE = typeof Element.prototype.moveBefore === 'function';
+const HAS_MOVE_BEFORE = typeof Element !== 'undefined' && typeof Element.prototype.moveBefore === 'function';
 
 function reorderTbody(tbody, orderedRows, trailingNode) {
   if (HAS_MOVE_BEFORE) {
@@ -2282,11 +2681,12 @@ function renderPaperDoll() {
       ? { cls: '', bar: 'bar-resto', emoji: '🌿', label: 'Restoration Healer', save: 'Saves 29.6h (71%)' }
       : { cls: 'cat-theme', bar: 'bar-cat', emoji: '🐆', label: 'Feral Cat (Leather DPS)', save: 'Shared w/ Bear & Resto runs' };
 
+  const activeP = store.profiles[store.activeId] || { name: 'Aoe-Ceo', level: 60, faction: 'Alliance', realm: 'WoW Forever' };
   center.className = 'pd-center ' + meta.cls;
   center.innerHTML = `
     <div class="crest-circle"><span style="font-size:32px" aria-hidden="true">${meta.emoji}</span></div>
-    <h2 class="pd-char-name">Aoe-Ceo</h2>
-    <div class="pd-char-sub">L60 Night Elf Druid · ${meta.label}</div>
+    <h2 class="pd-char-name">${activeP.name}</h2>
+    <div class="pd-char-sub">L${activeP.level || 60} ${activeP.faction || 'Druid'} (${activeP.realm || 'WoW Forever'}) · ${meta.label}</div>
     <div class="pd-big-pct" id="pdBigPct">${livePct.toFixed(1)}%</div>
     <div class="pd-bar-dark"><div class="pd-bar-fill ${meta.bar}" style="transform:scaleX(${Math.min(1, livePct / 100).toFixed(4)})"></div></div>
     <div class="pd-stat-box">
@@ -2417,33 +2817,99 @@ function renderScripts() {
 // FERAL DUNGEON PLAN TAB (LIVE SYNCED WITH MASTER_ITEMS & ALL TABS)
 const MASTER_BY_ID = Object.fromEntries(MASTER_ITEMS.map(it => [it.itemId, it]));
 
-function renderFeralDungeons() {
-  const container = document.getElementById('dungeonsContainer');
-  const frag = document.createDocumentFragment();
+function renderHeroBanner(elId, raw, eff, saved) {
+  const el = document.getElementById(elId);
+  if (!el) return;
+  el.innerHTML = `
+    <div class="hero-block">
+      <div class="hero-label">Raw True Pre-BiS</div>
+      <div class="hero-val">${raw.hrs.toFixed(1)}h</div>
+      <div class="hero-sub">${raw.wings} · ${raw.gold} · 100.0% target</div>
+    </div>
+    <div class="hero-block">
+      <div class="hero-label">Your Efficiency Path</div>
+      <div class="hero-val">${eff.hrs.toFixed(1)}h left</div>
+      <div class="hero-sub">${eff.wingsLeft} wings left · 0g (or smart AH) · ${eff.targetPct.toFixed(1)}% target</div>
+    </div>
+    <div class="hero-block hero-highlight">
+      <div class="hero-label">Time &amp; Gold Saved</div>
+      <div class="hero-val">Saves ${saved.hrs.toFixed(1)}h (${saved.pct}% faster)</div>
+      <div class="hero-sub">${saved.gold}</div>
+    </div>
+  `;
+}
 
-  for (let d = 0; d < FERAL_DUNGEONS.length; d++) {
-    const dng = FERAL_DUNGEONS[d];
+function renderFastWinsCard(containerId, stepLabel, title, sub, items) {
+  const container = document.getElementById(containerId);
+  if (!container) return;
+  let left = 0;
+  for (const w of items) if (!state[w.stateId]) left++;
+  const card = document.createElement('div');
+  card.className = 'leg-card';
+  card.innerHTML = `
+    <div class="stop-header">
+      <div class="stop-title-wrap">
+        <span class="step-badge">${stepLabel}</span>
+        <h3>${title}</h3>
+      </div>
+      <div class="stop-meta">
+        <span class="badge b-done">${left} left</span>
+        <span class="badge b-quest">0 RNG</span>
+      </div>
+    </div>
+    <div class="sub-note" style="margin-bottom:10px">${sub}</div>
+    <div class="dng-grid"></div>
+  `;
+  const grid = card.querySelector('.dng-grid');
+  for (const w of items) {
+    const done = !!state[w.stateId];
+    if (remOnlyOtherTabs && done) continue;
+    const it = MASTER_BY_ID[w.itemId];
+    const name = it ? it.name : `Item #${w.itemId}`;
+    const q = itemQuality(w.itemId);
+    const badges = w.specs.map(sp => `<span class="badge b-${sp}">${sp === 'bear' ? '🐻 Bear' : sp === 'resto' ? '🌿 Resto' : '🐆 Cat'}</span>`).join('');
+    const row = document.createElement('div');
+    row.className = 'dng-item' + (done ? ' is-done' : '');
+    row.innerHTML = `
+      <input type="checkbox" data-id="${w.stateId}" ${done ? 'checked' : ''} aria-label="Mark ${name} done">
+      <div class="wow-icon-wrap task-icon-sm q${q} ${done ? 'done-ring' : ''}">
+        <img class="wow-icon" width="28" height="28" decoding="async" src="${iconUrl(w.itemId)}" alt="" onerror="this.onerror=null;this.src='${FALLBACK_SVG}'">
+      </div>
+      <div class="dng-body">
+        <div class="dng-top">${badges}<span class="badge b-vendor">${w.tag}</span></div>
+        <div class="dng-name">${whItem(w.itemId, name)}</div>
+        <div class="dng-meta">${w.note}</div>
+      </div>
+    `;
+    grid.appendChild(row);
+  }
+  container.replaceChildren(card);
+}
+
+function renderDungeonCards(container, wings, specMode) {
+  const frag = document.createDocumentFragment();
+  for (let d = 0; d < wings.length; d++) {
+    const dng = wings[d];
     const recs = dng.items.map(id => MASTER_BY_ID[id]).filter(Boolean);
 
-    // Filter by Bear/Cat pill & Remaining Only
     const visibleRecs = recs.filter(it => {
       const done = !!state[it.stateId];
       if (remOnlyOtherTabs && done) return false;
+      if (specMode === 'resto') return !!(it.specMask & SPEC_BIT.resto);
       if (dngSpecFilter === 'bear') return !!(it.specMask & SPEC_BIT.bear);
       if (dngSpecFilter === 'cat') return !!(it.specMask & SPEC_BIT.cat);
       return !!(it.specMask & (SPEC_BIT.bear | SPEC_BIT.cat));
     });
     if (!visibleRecs.length) continue;
 
-    let leftCount = 0;
-    let bearLeft = 0;
-    let catLeft = 0;
+    let leftCount = 0, bearLeft = 0, catLeft = 0, restoLeft = 0;
     for (let i = 0; i < recs.length; i++) {
       const it = recs[i];
       if (!state[it.stateId]) {
         leftCount++;
         if (it.specMask & SPEC_BIT.bear) bearLeft++;
         if (it.specMask & SPEC_BIT.cat) catLeft++;
+        if (it.specMask & SPEC_BIT.resto) restoLeft++;
       }
     }
 
@@ -2451,6 +2917,10 @@ function renderFeralDungeons() {
     card.className = 'leg-card';
     const numCls = dng.optional ? 'stop-num dng-opt-tag' : 'stop-num';
     const statusCls = dng.optional ? 'b-boe' : (d === 0 ? 'b-done' : 'b-pts');
+    const specCounts = specMode === 'resto'
+      ? `<span class="badge b-resto">🌿 ${restoLeft}</span>`
+      : `<span class="badge b-bear">🐻 ${bearLeft}</span><span class="badge b-cat">🐆 ${catLeft}</span>`;
+
     card.innerHTML = `
       <div class="stop-header">
         <div class="stop-title-wrap">
@@ -2460,8 +2930,7 @@ function renderFeralDungeons() {
         <div class="stop-meta">
           <span class="badge ${statusCls}">${dng.status}</span>
           <span class="badge b-done">${leftCount} left</span>
-          <span class="badge b-bear">🐻 ${bearLeft}</span>
-          <span class="badge b-cat">🐆 ${catLeft}</span>
+          ${specCounts}
           <span class="badge b-time">${dng.time}</span>
         </div>
       </div>
@@ -2477,22 +2946,22 @@ function renderFeralDungeons() {
     for (let i = 0; i < visibleRecs.length; i++) {
       const it = visibleRecs[i];
       const done = !!state[it.stateId];
-      const feralSpecs = it.specs.filter(sp => sp === 'bear' || sp === 'cat');
-      const specBadges = feralSpecs.map(sp =>
-        `<span class="badge b-${sp}">${sp === 'bear' ? '🐻 Bear' : '🐆 Cat'}</span>`
+      const showSpecs = specMode === 'resto' ? ['resto'] : it.specs.filter(sp => sp === 'bear' || sp === 'cat');
+      const specBadges = showSpecs.map(sp =>
+        `<span class="badge b-${sp}">${sp === 'bear' ? '🐻 Bear' : sp === 'resto' ? '🌿 Resto' : '🐆 Cat'}</span>`
       ).join('');
 
-      // Live gain strings per Feral spec
       const gainParts = [];
-      for (let s = 0; s < feralSpecs.length; s++) {
-        const sp = feralSpecs[s];
-        if (dngSpecFilter !== 'all' && dngSpecFilter !== sp) continue;
+      for (let s = 0; s < showSpecs.length; s++) {
+        const sp = showSpecs[s];
+        if (specMode !== 'resto' && dngSpecFilter !== 'all' && dngSpecFilter !== sp) continue;
         const u = it.uses[sp];
         if (!u) continue;
         const g = u.score - slotBaseScore(u.slotRef);
         const sign = g >= 0 ? '+' : '';
         const isBis = u.score >= u.slotRef.bisScore - 0.05;
-        gainParts.push(`${sign}${g.toFixed(1)} ${sp === 'bear' ? 'Bear' : 'Cat'}${isBis ? ' (#1 BiS!)' : ''}`);
+        const spLbl = sp === 'bear' ? 'Bear' : sp === 'resto' ? 'Resto' : 'Cat';
+        gainParts.push(`${sign}${g.toFixed(1)} ${spLbl}${isBis ? ' (#1 BiS!)' : ''}`);
       }
 
       const itemEl = document.createElement('div');
@@ -2516,47 +2985,165 @@ function renderFeralDungeons() {
     }
     frag.appendChild(card);
   }
-
-  // Append 5 Skip Dungeons card
-  const skipCard = document.createElement('div');
-  skipCard.className = 'card';
-  skipCard.innerHTML = `
-    <div class="stop-header">
-      <div>
-        <h3>🚫 5 Dungeons You Can Completely SKIP for Feral</h3>
-        <div class="sub-note">Verified against your live equipped gear in GearQuestForever_DRUID (zero #1 Bear or Cat upgrades left).</div>
-      </div>
-      <span class="badge b-done">Saves 4+ Hours</span>
-    </div>
-    <div class="cut-list">
-      ${FERAL_SKIP_DUNGEONS.map(s => `<div class="cut-item"><strong>${s.name}:</strong> ${s.reason}</div>`).join('')}
-    </div>
-  `;
-  frag.appendChild(skipCard);
-
   container.replaceChildren(frag);
+}
+
+function renderFeralDungeons() {
+  // Compute dynamic remaining hours & wings for Feral
+  let wingsLeft = 0, minsLeft = 0;
+  for (const dng of FERAL_DUNGEONS) {
+    if (dng.optional) continue;
+    const hasLeft = dng.items.some(id => { const it = MASTER_BY_ID[id]; return it && !state[it.stateId]; });
+    if (hasLeft) {
+      wingsLeft++;
+      minsLeft += (SOURCE_BY_NAME[dng.source]?.mins || 40);
+    }
+  }
+  const effHrs = minsLeft / 60;
+  const rawHrs = 28.8;
+  const savedHrs = Math.max(0, rawHrs - effHrs);
+  const savedPct = Math.round((savedHrs / rawHrs) * 100);
+  const bearSum = calcSpecSummary(BEAR_SLOTS);
+  renderHeroBanner('feralHeroBanner',
+    { hrs: rawHrs, wings: '12 wings', gold: '~600g AH BoE' },
+    { hrs: effHrs, wingsLeft, targetPct: bearSum.maxPct },
+    { hrs: savedHrs, pct: savedPct, gold: '~400g+ saved (0-RNG quests + Reals)' }
+  );
+
+  renderFastWinsCard('feralStep1Container', 'Step 1', 'Fast 0-RNG Wins (Quests + Reals)',
+    'Guaranteed Feral upgrades from quests and Pix Xizzix Reals with zero dungeon drop RNG.', FERAL_FAST_WINS);
+
+  renderDungeonCards(document.getElementById('dungeonsContainer'), FERAL_DUNGEONS, 'feral');
+
+  const step3El = document.getElementById('feralStep3Container');
+  if (step3El) {
+    step3El.innerHTML = `
+      <div class="card">
+        <div class="stop-header">
+          <div class="stop-title-wrap">
+            <span class="step-badge b-skip">Step 3</span>
+            <h3>Feral Skips (Hours Saved) &amp; Smart AH Calls</h3>
+          </div>
+          <span class="badge b-done">Saves 9.3h+</span>
+        </div>
+        <div class="cut-list">
+          ${FERAL_SKIP_DUNGEONS.map(s => `<div class="cut-item"><strong>${s.name}</strong> <span class="badge b-time">${s.hrs}</span><br>${s.reason}</div>`).join('')}
+        </div>
+        <div class="sub-note" style="margin-top:10px">
+          <strong>Smart AH Buy-or-Skip:</strong> Buy <em>Stormshroud Shoulders</em>, <em>Plaguehound Leggings</em>, <em>Devilsaur Gauntlets</em> (or skip via Winterspring quest). Skip <em>Warden's Leather Shoes</em> (Coal Miner Boots win).
+        </div>
+      </div>
+    `;
+  }
   dirtyTabs.dungeons = false;
+}
+
+function renderRestoTrack() {
+  let wingsLeft = 0, minsLeft = 0;
+  for (const dng of RESTO_DUNGEONS) {
+    if (dng.rank === 'OPT') continue;
+    const hasLeft = dng.items.some(id => { const it = MASTER_BY_ID[id]; return it && !state[it.stateId]; });
+    if (hasLeft) {
+      wingsLeft++;
+      minsLeft += (SOURCE_BY_NAME[dng.source]?.mins || 40);
+    }
+  }
+  const effHrs = minsLeft / 60;
+  const rawHrs = 41.5;
+  const savedHrs = Math.max(0, rawHrs - effHrs);
+  const savedPct = Math.round((savedHrs / rawHrs) * 100);
+  const restoSum = calcSpecSummary(RESTO_SLOTS);
+  renderHeroBanner('restoHeroBanner',
+    { hrs: rawHrs, wings: '10 wings', gold: '~800g AH BoE' },
+    { hrs: effHrs, wingsLeft, targetPct: restoSum.maxPct },
+    { hrs: savedHrs, pct: savedPct, gold: '~600g+ saved (In Dreams + Argent Crusader + Reals)' }
+  );
+
+  renderFastWinsCard('restoStep1Container', 'Step 1', 'Fast 0-RNG Resto Wins (Quests + Reals)',
+    'Guaranteed Resto upgrades: EPL In Dreams, Azshara Bad Hat, Strat Live Argent Crusader, DM East Lorespinner, DM West Book, ST Forest\'s Embrace + Pix Xizzix Reals.', RESTO_FAST_WINS);
+
+  const step2El = document.getElementById('restoStep2Container');
+  if (step2El) {
+    step2El.innerHTML = `
+      <div class="route-hero">
+        <div>
+          <h3><span class="step-badge">Step 2</span> Priority Resto Dungeon Wings</h3>
+          <div class="sub-note">Strat UD, DM East, DM West, DM North, Strat Live, BRD, and optional Sunken Temple. Checkboxes sync live with Character Sheet &amp; All Items.</div>
+        </div>
+      </div>
+      <div id="restoWingsList"></div>
+    `;
+    renderDungeonCards(document.getElementById('restoWingsList'), RESTO_DUNGEONS, 'resto');
+  }
+
+  const step3El = document.getElementById('restoStep3Container');
+  if (step3El) {
+    step3El.innerHTML = `
+      <div class="card">
+        <div class="stop-header">
+          <div class="stop-title-wrap">
+            <span class="step-badge b-skip">Step 3</span>
+            <h3>Resto Skips (Hours Saved) &amp; Smart AH Calls</h3>
+          </div>
+          <span class="badge b-done">Saves 4.8h+</span>
+        </div>
+        <div class="cut-list">
+          ${RESTO_SKIP_DUNGEONS.map(s => `<div class="cut-item"><strong>${s.name}</strong> <span class="badge b-time">${s.hrs}</span><br>${s.reason}</div>`).join('')}
+        </div>
+        <div class="sub-note" style="margin-top:10px">
+          <strong>Smart AH Calls:</strong> <em>Living Crown</em> (96.6 BiS) or cheaper <em>Mooncloth Circlet</em> (62.2), <em>Mooncloth Shoulders</em> (45.4), <em>Hide of the Wild</em> (52.5), <em>Sash of Mercy</em> (64.7), <em>Stormcloth Vest</em> (63.8, skips ST).
+        </div>
+      </div>
+    `;
+  }
+  dirtyTabs.resto = false;
+}
+
+function renderProfileSelector() {
+  const sel = document.getElementById('profileSelect');
+  const titleEl = document.getElementById('brandCharTitle');
+  if (!sel) return;
+  const frag = document.createDocumentFragment();
+  for (const [id, p] of Object.entries(store.profiles)) {
+    const opt = document.createElement('option');
+    opt.value = id;
+    opt.textContent = p.name;
+    if (id === store.activeId) opt.selected = true;
+    frag.appendChild(opt);
+  }
+  sel.replaceChildren(frag);
+  const activeP = store.profiles[store.activeId];
+  if (titleEl && activeP) titleEl.textContent = `${activeP.name} Pre-BiS`;
 }
 
 function renderActiveTab(opts) {
   if (activeTab === 'table' && dirtyTabs.table) renderTables(opts || { metrics: true, sources: true, sortMaster: true, sortSources: true });
   else if (activeTab === 'dungeons' && dirtyTabs.dungeons) renderFeralDungeons();
+  else if (activeTab === 'resto' && dirtyTabs.resto) renderRestoTrack();
   else if (activeTab === 'sheet' && dirtyTabs.sheet) renderPaperDoll();
-  else if (activeTab === 'route' && dirtyTabs.route) renderStops();
+}
+
+function renderAll() {
+  renderProfileSelector();
+  updateMeters();
+  dirtyTabs.table = true; dirtyTabs.dungeons = true; dirtyTabs.resto = true; dirtyTabs.sheet = true;
+  renderActiveTab({ metrics: true, sources: true, sortMaster: true, sortSources: true });
 }
 
 function switchTab(tab) {
   activeTab = tab;
-  const tabs = ['table', 'dungeons', 'sheet', 'route', 'scripts'];
+  const tabs = ['dungeons', 'resto', 'sheet', 'table', 'import'];
   for (let i = 0; i < tabs.length; i++) {
-    document.getElementById('panel-' + tabs[i]).classList.toggle('hidden', activeTab !== tabs[i]);
+    const el = document.getElementById('panel-' + tabs[i]);
+    if (el) el.classList.toggle('hidden', activeTab !== tabs[i]);
   }
   document.querySelectorAll('.tab-btn').forEach(btn => {
     const isAct = btn.getAttribute('data-tab') === activeTab;
     btn.classList.toggle('active', isAct);
     btn.setAttribute('aria-selected', isAct ? 'true' : 'false');
   });
-  document.getElementById('remToggleBtn').classList.toggle('hidden', activeTab === 'table' || activeTab === 'scripts');
+  const remBtn = document.getElementById('remToggleBtn');
+  if (remBtn) remBtn.classList.toggle('hidden', activeTab === 'table' || activeTab === 'import');
   renderActiveTab();
 }
 
@@ -2595,202 +3182,237 @@ function clearAllFilters() {
   }
 }
 
-// SINGLE DELEGATED EVENT LISTENERS (ZERO PER-ROW LISTENERS!)
-document.addEventListener('change', (e) => {
-  const t = e.target;
-  if (t.matches('input[type="checkbox"][data-id]')) {
-    const id = t.dataset.id;
-    state[id] = t.checked;
-    scheduleSave();
-    dirtyTabs.table = true; dirtyTabs.dungeons = true; dirtyTabs.sheet = true; dirtyTabs.route = true;
-    updateMeters();
-    const needSort = masterSort.col === 'gain' || masterSort.col === 'done';
-    const needSrcSort = sourceSort.col === 'left' || sourceSort.col === 'gain' || sourceSort.col === 'bear' || sourceSort.col === 'resto' || sourceSort.col === 'catSpec';
-    renderActiveTab({ metrics: true, sources: true, sortMaster: needSort, sortSources: needSrcSort });
-    return;
-  }
-  if (t.id === 'fSourceSelect') {
-    flt.sourceId = t.value === 'all' ? -1 : (SOURCE_BY_NAME[t.value]?.id ?? -1);
-    updateSourceHighlightOnly();
-    filterMasterOnly();
-    return;
-  }
-  if (t.id === 'fRoleSelect') {
-    flt.role = t.value;
-    renderTables({ metrics: false, sources: true, sortMaster: false, sortSources: true });
-    return;
-  }
-  if (t.id === 'fSlotSelect') {
-    flt.slotId = t.value === 'all' ? -1 : (SLOT_IDX[t.value] ?? -1);
-    filterMasterOnly();
-    return;
-  }
-  if (t.id === 'fStatusSelect') {
-    flt.status = t.value;
-    filterMasterOnly();
-  }
-});
-
-document.getElementById('fSearchInput').addEventListener('input', (e) => {
-  flt.search = e.target.value.trim().toLowerCase();
-  filterMasterOnly();
-});
-
-document.addEventListener('click', (e) => {
-  if (e.target.closest('a')) return;
-
-  const copyBtn = e.target.closest('button[data-copy]');
-  if (copyBtn) { copyText(copyBtn.dataset.copy, copyBtn); return; }
-
-  const tabBtn = e.target.closest('.tab-btn[data-tab]');
-  if (tabBtn) { switchTab(tabBtn.dataset.tab); return; }
-
-  const specBtn = e.target.closest('.spec-btn[data-spec]');
-  if (specBtn) { activeSpec = specBtn.dataset.spec; renderPaperDoll(); return; }
-
-  const fSpecBtn = e.target.closest('#fSpecGroup button[data-fspec]');
-  if (fSpecBtn) {
-    const sp = fSpecBtn.dataset.fspec;
-    if (flt.spec === sp) return;
-    flt.spec = sp;
-    flt.specMask = sp === 'all' ? 7 : (sp === 'feral' ? 5 : SPEC_BIT[sp]);
-    document.querySelectorAll('#fSpecGroup button').forEach(b => {
-      b.className = 'pill';
-      if (b.dataset.fspec === sp) b.classList.add(sp === 'all' || sp === 'feral' ? 'active' : 'active-' + sp);
-    });
-    const needSort = masterSort.col === 'gain' || masterSort.col === 'score' || masterSort.col === 'diff';
-    renderTables({ metrics: true, sources: true, sortMaster: needSort, sortSources: true });
-    return;
-  }
-
-  const fTypeBtn = e.target.closest('#fTypeGroup button[data-ftype]');
-  if (fTypeBtn) {
-    const tp = fTypeBtn.dataset.ftype;
-    flt.freeQuestsOnly = false;
-    document.getElementById('fFreeQuestsBtn').classList.remove('active');
-    flt.typeId = tp === 'all' ? -1 : (TYPE_IDX[tp] ?? -1);
-    document.querySelectorAll('#fTypeGroup button[data-ftype]').forEach(b => {
-      b.classList.toggle('active', b.dataset.ftype === tp);
-    });
-    filterMasterOnly();
-    return;
-  }
-
-  if (e.target.closest('#fFreeQuestsBtn')) {
-    flt.freeQuestsOnly = !flt.freeQuestsOnly;
-    flt.typeId = -1;
-    document.getElementById('fFreeQuestsBtn').classList.toggle('active', flt.freeQuestsOnly);
-    document.querySelectorAll('#fTypeGroup button[data-ftype]').forEach(b => {
-      b.classList.toggle('active', !flt.freeQuestsOnly && b.dataset.ftype === 'all');
-    });
-    filterMasterOnly();
-    return;
-  }
-
-  const dSpecBtn = e.target.closest('#dngFilterBar button[data-dspec]');
-  if (dSpecBtn) {
-    dngSpecFilter = dSpecBtn.dataset.dspec;
-    document.querySelectorAll('#dngFilterBar button[data-dspec]').forEach(b => {
-      b.className = 'pill';
-      if (b.dataset.dspec === dngSpecFilter) b.classList.add(dngSpecFilter === 'all' ? 'active' : 'active-' + dngSpecFilter);
-    });
-    renderFeralDungeons();
-    return;
-  }
-
-  const rSpecBtn = e.target.closest('#routeFilterBar button[data-rspec]');
-  if (rSpecBtn) {
-    routeSpecFilter = rSpecBtn.dataset.rspec;
-    document.querySelectorAll('#routeFilterBar button[data-rspec]').forEach(b => {
-      b.className = 'pill';
-      if (b.dataset.rspec === routeSpecFilter) b.classList.add(routeSpecFilter === 'all' ? 'active' : 'active-' + routeSpecFilter);
-    });
-    renderStops();
-    return;
-  }
-
-  if (e.target.closest('#routeAhOnlyBtn')) {
-    routeAhOnly = !routeAhOnly;
-    document.getElementById('routeAhOnlyBtn').classList.toggle('active', routeAhOnly);
-    renderStops();
-    return;
-  }
-
-  // Click sortable column header on Master Table
-  const mTh = e.target.closest('#masterTable thead th[data-sort]');
-  if (mTh) {
-    const col = mTh.dataset.sort;
-    if (masterSort.col === col) masterSort.dir = -masterSort.dir;
-    else {
-      masterSort.col = col;
-      masterSort.dir = (col === 'gain' || col === 'score' || col === 'diff') ? -1 : 1;
+// INITIALIZE
+function initApp() {
+  document.addEventListener('change', (e) => {
+    const t = e.target;
+    if (t.id === 'profileSelect') {
+      activateProfile(t.value);
+      renderAll();
+      return;
     }
-    updateSortHeaders('masterTable', masterSort);
-    sortMasterOnly();
-    return;
-  }
-
-  // Click sortable column header on Source Breakdown Summary Table
-  const sTh = e.target.closest('#sourceTable thead th[data-sort]');
-  if (sTh) {
-    const col = sTh.dataset.sort;
-    if (sourceSort.col === col) sourceSort.dir = -sourceSort.dir;
-    else {
-      sourceSort.col = col;
-      sourceSort.dir = (col === 'name' || col === 'cat' || col === 'time' || col === 'rng') ? 1 : -1;
+    if (t.matches('input[type="checkbox"][data-id]')) {
+      const id = t.dataset.id;
+      state[id] = t.checked;
+      scheduleSave();
+      dirtyTabs.table = true; dirtyTabs.dungeons = true; dirtyTabs.resto = true; dirtyTabs.sheet = true;
+      updateMeters();
+      const needSort = masterSort.col === 'gain' || masterSort.col === 'done';
+      const needSrcSort = sourceSort.col === 'left' || sourceSort.col === 'gain' || sourceSort.col === 'bear' || sourceSort.col === 'resto' || sourceSort.col === 'catSpec';
+      renderActiveTab({ metrics: true, sources: true, sortMaster: needSort, sortSources: needSrcSort });
+      return;
     }
-    updateSortHeaders('sourceTable', sourceSort);
-    sortSourceOnly();
-    return;
-  }
+    if (t.id === 'fSourceSelect') {
+      flt.sourceId = t.value === 'all' ? -1 : (SOURCE_BY_NAME[t.value]?.id ?? -1);
+      updateSourceHighlightOnly();
+      filterMasterOnly();
+      return;
+    }
+    if (t.id === 'fRoleSelect') {
+      flt.role = t.value;
+      renderTables({ metrics: false, sources: true, sortMaster: false, sortSources: true });
+      return;
+    }
+    if (t.id === 'fSlotSelect') {
+      flt.slotId = t.value === 'all' ? -1 : (SLOT_IDX[t.value] ?? -1);
+      filterMasterOnly();
+      return;
+    }
+    if (t.id === 'fStatusSelect') {
+      flt.status = t.value;
+      filterMasterOnly();
+    }
+  });
 
-  // Click row in Source Breakdown Summary Table to filter Master Table
-  const srcTr = e.target.closest('#sourceTbody tr[data-source-id]');
-  if (srcTr) {
-    const sid = Number(srcTr.dataset.sourceId);
-    flt.sourceId = (flt.sourceId === sid) ? -1 : sid;
-    document.getElementById('fSourceSelect').value = flt.sourceId === -1 ? 'all' : SOURCES_DEF[flt.sourceId].name;
-    updateSourceHighlightOnly();
+  document.getElementById('fSearchInput').addEventListener('input', (e) => {
+    flt.search = e.target.value.trim().toLowerCase();
     filterMasterOnly();
-    return;
-  }
+  });
 
-  if (e.target.closest('#clearFiltersBtn') || e.target.closest('[data-action="clear-filters"]')) {
-    clearAllFilters();
-    return;
-  }
+  document.addEventListener('click', (e) => {
+    if (e.target.closest('a')) return;
 
-  if (e.target.closest('#toggleSummaryBtn')) {
-    summaryVisible = !summaryVisible;
-    document.getElementById('sourceTableWrap').classList.toggle('hidden', !summaryVisible);
-    document.getElementById('toggleSummaryBtn').textContent = summaryVisible ? 'Hide Summary' : 'Show Summary';
-    return;
-  }
+    const copyBtn = e.target.closest('button[data-copy]');
+    if (copyBtn) { copyText(copyBtn.dataset.copy, copyBtn); return; }
 
-  if (e.target.closest('#remToggleBtn')) {
-    remOnlyOtherTabs = !remOnlyOtherTabs;
-    const b = document.getElementById('remToggleBtn');
-    b.classList.toggle('active', remOnlyOtherTabs);
-    dirtyTabs.dungeons = true; dirtyTabs.sheet = true; dirtyTabs.route = true;
-    renderActiveTab();
-    return;
-  }
+    if (e.target.closest('#addCharBtn')) { switchTab('import'); return; }
 
-  if (e.target.closest('#resetBtn')) {
-    state = defaultState();
-    scheduleSave();
-    dirtyTabs.table = true; dirtyTabs.dungeons = true; dirtyTabs.sheet = true; dirtyTabs.route = true;
-    updateMeters();
-    renderActiveTab({ metrics: true, sources: true, sortMaster: true, sortSources: true });
-  }
-});
+    if (e.target.closest('#shareCharBtn')) {
+      const p = store.profiles[store.activeId];
+      const hash = encodeShareHash(p);
+      const url = window.location.href.split('#')[0] + hash;
+      copyText(url, e.target.closest('#shareCharBtn'));
+      return;
+    }
 
-// INIT ONCE
-buildMasterRowPool();
-renderScripts();
-initMathCards();
-updateMeters();
-renderFeralDungeons();
+    if (e.target.closest('#copyQuickExportBtn')) {
+      copyText(SCRIPTS[0].code, e.target.closest('#copyQuickExportBtn'));
+      return;
+    }
+
+    if (e.target.closest('#analyzeBtn')) {
+      const txt = document.getElementById('importInput').value;
+      const statusEl = document.getElementById('importStatus');
+      const parsed = parseImportString(txt);
+      if (!parsed.ok) {
+        statusEl.className = 'import-status is-err';
+        statusEl.textContent = parsed.error;
+        statusEl.classList.remove('hidden');
+        return;
+      }
+      const id = 'char-' + parsed.name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+      store.profiles[id] = {
+        id, name: parsed.name, realm: parsed.realm, faction: parsed.faction,
+        level: parsed.level, reals: parsed.reals, eq: parsed.eq, bag: parsed.bag, q: parsed.q,
+        checks: defaultState(true),
+      };
+      activateProfile(id);
+      renderAll();
+      statusEl.className = 'import-status is-ok';
+      statusEl.textContent = `Imported ${parsed.name} (L${parsed.level} ${parsed.realm}) with ${Object.keys(parsed.eq).length} equipped items, ${parsed.bag.length} bag items, ${parsed.reals} Reals, ${parsed.q.length} quests.`;
+      statusEl.classList.remove('hidden');
+      return;
+    }
+
+    if (e.target.closest('#loadFreshBtn')) {
+      activateProfile('fresh-60');
+      renderAll();
+      const statusEl = document.getElementById('importStatus');
+      statusEl.className = 'import-status is-ok';
+      statusEl.textContent = 'Switched to Fresh 60 Druid preset (0 gear, all Pre-BiS targets open).';
+      statusEl.classList.remove('hidden');
+      return;
+    }
+
+    const tabBtn = e.target.closest('.tab-btn[data-tab]');
+    if (tabBtn) { switchTab(tabBtn.dataset.tab); return; }
+
+    const specBtn = e.target.closest('.spec-btn[data-spec]');
+    if (specBtn) { activeSpec = specBtn.dataset.spec; renderPaperDoll(); return; }
+
+    const fSpecBtn = e.target.closest('#fSpecGroup button[data-fspec]');
+    if (fSpecBtn) {
+      const sp = fSpecBtn.dataset.fspec;
+      if (flt.spec === sp) return;
+      flt.spec = sp;
+      flt.specMask = sp === 'all' ? 7 : (sp === 'feral' ? 5 : SPEC_BIT[sp]);
+      document.querySelectorAll('#fSpecGroup button').forEach(b => {
+        b.className = 'pill';
+        if (b.dataset.fspec === sp) b.classList.add(sp === 'all' || sp === 'feral' ? 'active' : 'active-' + sp);
+      });
+      const needSort = masterSort.col === 'gain' || masterSort.col === 'score' || masterSort.col === 'diff';
+      renderTables({ metrics: true, sources: true, sortMaster: needSort, sortSources: true });
+      return;
+    }
+
+    const fTypeBtn = e.target.closest('#fTypeGroup button[data-ftype]');
+    if (fTypeBtn) {
+      const tp = fTypeBtn.dataset.ftype;
+      flt.freeQuestsOnly = false;
+      document.getElementById('fFreeQuestsBtn').classList.remove('active');
+      flt.typeId = tp === 'all' ? -1 : (TYPE_IDX[tp] ?? -1);
+      document.querySelectorAll('#fTypeGroup button[data-ftype]').forEach(b => {
+        b.classList.toggle('active', b.dataset.ftype === tp);
+      });
+      filterMasterOnly();
+      return;
+    }
+
+    if (e.target.closest('#fFreeQuestsBtn')) {
+      flt.freeQuestsOnly = !flt.freeQuestsOnly;
+      flt.typeId = -1;
+      document.getElementById('fFreeQuestsBtn').classList.toggle('active', flt.freeQuestsOnly);
+      document.querySelectorAll('#fTypeGroup button[data-ftype]').forEach(b => {
+        b.classList.toggle('active', !flt.freeQuestsOnly && b.dataset.ftype === 'all');
+      });
+      filterMasterOnly();
+      return;
+    }
+
+    const dSpecBtn = e.target.closest('#dngFilterBar button[data-dspec]');
+    if (dSpecBtn) {
+      dngSpecFilter = dSpecBtn.dataset.dspec;
+      document.querySelectorAll('#dngFilterBar button[data-dspec]').forEach(b => {
+        b.className = 'pill';
+        if (b.dataset.dspec === dngSpecFilter) b.classList.add(dngSpecFilter === 'all' ? 'active' : 'active-' + dngSpecFilter);
+      });
+      renderFeralDungeons();
+      return;
+    }
+
+    const mTh = e.target.closest('#masterTable thead th[data-sort]');
+    if (mTh) {
+      const col = mTh.dataset.sort;
+      if (masterSort.col === col) masterSort.dir = -masterSort.dir;
+      else {
+        masterSort.col = col;
+        masterSort.dir = (col === 'gain' || col === 'score' || col === 'diff') ? -1 : 1;
+      }
+      updateSortHeaders('masterTable', masterSort);
+      sortMasterOnly();
+      return;
+    }
+
+    const sTh = e.target.closest('#sourceTable thead th[data-sort]');
+    if (sTh) {
+      const col = sTh.dataset.sort;
+      if (sourceSort.col === col) sourceSort.dir = -sourceSort.dir;
+      else {
+        sourceSort.col = col;
+        sourceSort.dir = (col === 'name' || col === 'cat' || col === 'time' || col === 'rng') ? 1 : -1;
+      }
+      updateSortHeaders('sourceTable', sourceSort);
+      sortSourceOnly();
+      return;
+    }
+
+    const srcTr = e.target.closest('#sourceTbody tr[data-source-id]');
+    if (srcTr) {
+      const sid = Number(srcTr.dataset.sourceId);
+      flt.sourceId = (flt.sourceId === sid) ? -1 : sid;
+      document.getElementById('fSourceSelect').value = flt.sourceId === -1 ? 'all' : SOURCES_DEF[flt.sourceId].name;
+      updateSourceHighlightOnly();
+      filterMasterOnly();
+      return;
+    }
+
+    if (e.target.closest('#clearFiltersBtn') || e.target.closest('[data-action="clear-filters"]')) {
+      clearAllFilters();
+      return;
+    }
+
+    if (e.target.closest('#toggleSummaryBtn')) {
+      summaryVisible = !summaryVisible;
+      document.getElementById('sourceTableWrap').classList.toggle('hidden', !summaryVisible);
+      document.getElementById('toggleSummaryBtn').textContent = summaryVisible ? 'Hide Summary' : 'Show Summary';
+      return;
+    }
+
+    if (e.target.closest('#remToggleBtn')) {
+      remOnlyOtherTabs = !remOnlyOtherTabs;
+      const b = document.getElementById('remToggleBtn');
+      b.classList.toggle('active', remOnlyOtherTabs);
+      dirtyTabs.dungeons = true; dirtyTabs.resto = true; dirtyTabs.sheet = true;
+      renderActiveTab();
+      return;
+    }
+
+    if (e.target.closest('#resetBtn')) {
+      const p = store.profiles[store.activeId];
+      p.checks = defaultState(p.builtin === 'fresh');
+      activateProfile(store.activeId);
+      renderAll();
+    }
+  });
+
+  if (!tryLoadFromHash()) activateProfile(store.activeId);
+  buildMasterRowPool();
+  renderScripts();
+  initMathCards();
+  renderAll();
+}
+
+initApp();
 </script>
 </body>
 </html>

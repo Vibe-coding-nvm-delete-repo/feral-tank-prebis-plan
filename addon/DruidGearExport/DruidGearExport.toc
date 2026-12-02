@@ -1,0 +1,6 @@
+## Interface: 11505
+## Title: DruidGearExport
+## Notes: /dge exports equipped gear, bags, Reals, and completed Pre-BiS quests (DGE2) for the Pre-BiS Tracker.
+## Version: 2.0.0
+
+DruidGearExport.lua
