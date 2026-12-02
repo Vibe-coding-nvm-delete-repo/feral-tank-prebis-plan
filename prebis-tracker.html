@@ -550,22 +550,22 @@
 <div class="wrap">
   <div class="toolbar">
     <div class="tabs" role="tablist">
-      <button class="tab-btn active" data-tab="table" role="tab" aria-selected="true">📊 All Sources Table</button>
-      <button class="tab-btn" data-tab="dungeons" role="tab" aria-selected="false">⚔️ Feral Dungeons (7 Wings)</button>
+      <button class="tab-btn active" data-tab="dungeons" role="tab" aria-selected="true">⚔️ Feral Raid Prep (MT + Cat)</button>
+      <button class="tab-btn" data-tab="table" role="tab" aria-selected="false">📊 All Sources Table</button>
       <button class="tab-btn" data-tab="sheet" role="tab" aria-selected="false">🛡️ Character Sheet [C]</button>
       <button class="tab-btn" data-tab="route" role="tab" aria-selected="false">🗺️ Quest Route (7 Legs)</button>
       <button class="tab-btn" data-tab="scripts" role="tab" aria-selected="false">⚡ /run Scripts &amp; Math</button>
     </div>
 
     <div class="toolbar-right">
-      <button class="pill hidden" id="remToggleBtn" type="button">Remaining Only</button>
+      <button class="pill" id="remToggleBtn" type="button">Remaining Only</button>
       <button class="btn-reset" id="resetBtn" type="button">Reset Baseline</button>
     </div>
   </div>
 
   <main>
-    <!-- TAB 1 (DEFAULT): BROKEN-DOWN ALL-SOURCES SORTABLE MASTER TABLE -->
-    <section id="panel-table">
+    <!-- TAB 2: BROKEN-DOWN ALL-SOURCES SORTABLE MASTER TABLE -->
+    <section id="panel-table" class="hidden">
       <!-- Source Breakdown Summary Table (20 Separate Wings & Non-Dungeon Sources) -->
       <div class="card" id="sourceSummaryCard">
         <div class="stop-header">
@@ -607,6 +607,7 @@
           <span class="filter-lbl">Spec:</span>
           <div class="filter-line" id="fSpecGroup" role="group" aria-label="Filter by spec">
             <button class="pill active" data-fspec="all" type="button">All Specs</button>
+            <button class="pill" data-fspec="feral" type="button">🐻+🐆 Feral (Bear+Cat)</button>
             <button class="pill" data-fspec="bear" type="button">🐻 Bear</button>
             <button class="pill" data-fspec="resto" type="button">🌿 Resto</button>
             <button class="pill" data-fspec="cat" type="button">🐆 Cat</button>
@@ -688,11 +689,11 @@
       </div>
     </section>
 
-    <!-- TAB 2: FERAL DUNGEON PLAN (7 CORE WINGS + BLACKMAW OPTIONAL + 5 SKIPS) -->
-    <section id="panel-dungeons" class="hidden">
+    <!-- TAB 1 (DEFAULT): FERAL RAID PREP (MT + CAT) -->
+    <section id="panel-dungeons">
       <div class="route-hero">
         <div>
-          <h3>⚔️ Feral Dungeon Checklist (Bear Tank + Feral Cat · Synced to Your Live Gear)</h3>
+          <h3>⚔️ Feral Raid Prep (Bear Main-Tank + Feral Cat DPS · Synced to Your Live Gear)</h3>
           <div class="sub-note">Every dungeon wing you still need for Feral, ranked in exact priority order around your current LBRS UBRS-Key grind and equipped Crusader Ice Barbed Spear + Spaulders of the Unseen. Checkboxes sync live across all tabs.</div>
         </div>
         <div class="filter-line" id="dngFilterBar">
@@ -701,6 +702,54 @@
           <button class="pill" data-dspec="cat" type="button">🐆 Cat Only</button>
         </div>
       </div>
+
+      <!-- Main Tank Raid-Readiness & Dual-Spec Cap Panel -->
+      <div class="card" style="padding:14px 16px;margin-bottom:14px">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px">
+          <h3 style="margin:0;font-size:15px">🛡️ Main Tank Raid-Readiness &amp; Dual-Spec Caps</h3>
+          <span class="badge b-pts">Bear MT + Cat DPS</span>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin-bottom:12px">
+          <div style="background:var(--panel);padding:10px 12px;border-radius:10px">
+            <div style="font-weight:700;font-size:13px;margin-bottom:4px">🐻 Bear Main-Tank Caps</div>
+            <div class="sub-note" style="margin:0;line-height:1.5">
+              <strong>Defense:</strong> <code>440</code> Defense (<code>+140</code> Defense Rating from gear for raid boss crit-immunity)<br>
+              <strong>Melee Hit:</strong> <code>8%</code> (<code>80</code> Hit Rating) for reliable Maul / Growl<br>
+              <strong>Loadout:</strong> Mitigation (<em>Unyielding Maul</em> + <em>Mark of Tyranny</em>) vs Threat (<em>Blackhand Doomsaw</em> + <em>Heart of Wyrmthalak</em>)
+            </div>
+          </div>
+          <div style="background:var(--panel);padding:10px 12px;border-radius:10px">
+            <div style="font-weight:700;font-size:13px;margin-bottom:4px">🐆 Cat DPS Caps</div>
+            <div class="sub-note" style="margin:0;line-height:1.5">
+              <strong>Melee Hit:</strong> <code>8%</code> (<code>80</code> Hit Rating) to cap yellow &amp; white swings<br>
+              <strong>Expertise:</strong> <code>6.5%</code> (<code>65</code> Expertise Rating) to eliminate boss dodges from behind
+            </div>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px">
+          <div style="background:var(--panel);padding:10px 12px;border-radius:10px">
+            <div style="font-weight:700;font-size:12.5px;margin-bottom:4px">1. Fastest 0-RNG Upgrades</div>
+            <div class="sub-note" style="margin:0;line-height:1.45">
+              <strong>Quests:</strong> <em>Mark of Tyranny</em> (UBRS), <em>Ring of Protection</em> (EPL).<br>
+              <strong>Pix Xizzix Reals:</strong> <em>Assassin's Waistguard</em>, <em>Stalwart Cloak</em>, <em>Cutthroat's Signet</em>, <em>Enraged Idol</em>.
+            </div>
+          </div>
+          <div style="background:var(--panel);padding:10px 12px;border-radius:10px">
+            <div style="font-weight:700;font-size:12.5px;margin-bottom:4px">2. Top Shared Bear + Cat Drops</div>
+            <div class="sub-note" style="margin:0;line-height:1.45">
+              <em>Blackhand Doomsaw</em> (UBRS), <em>Heart of Wyrmthalak</em> (LBRS), <em>Assassin's Waistguard</em> (Reals), <em>Dawn Armor</em> (DM North), <em>Bracers of the Eclipse</em> (DM West), <em>Enraged Idol</em> / <em>Idol of Brutality</em> (Strat UD).
+            </div>
+          </div>
+          <div style="background:var(--panel);padding:10px 12px;border-radius:10px">
+            <div style="font-weight:700;font-size:12.5px;margin-bottom:4px">3. Smart AH Buy-or-Skip (Feral)</div>
+            <div class="sub-note" style="margin:0;line-height:1.45">
+              <strong>Buy:</strong> <em>Stormshroud Shoulders</em>, <em>Plaguehound Leggings</em>, <em>Devilsaur Gauntlets</em>.<br>
+              <strong>Skip:</strong> <em>Warden's Leather Shoes</em> (keep Coal Miner), <em>Warbear</em> chest/helm (already owned).
+            </div>
+          </div>
+        </div>
+      </div>
+
       <div id="dungeonsContainer"></div>
     </section>
 
@@ -792,8 +841,8 @@
 <script>
 'use strict';
 
-const STORAGE_KEY = 'aoe_ceo_prebis_v4';
-const ICONS = {"812":{"icon":"inv_staff_29","q":4},"943":{"icon":"inv_staff_29","q":4},"1443":{"icon":"inv_jewelry_amulet_01","q":4},"2246":{"icon":"inv_jewelry_ring_05","q":4},"10020":{"icon":"inv_chest_cloth_08","q":2},"10153":{"icon":"inv_shoulder_24","q":2},"11819":{"icon":"inv_jewelry_talisman_06","q":3},"11821":{"icon":"inv_pants_09","q":3},"12551":{"icon":"inv_misc_cape_21","q":3},"12554":{"icon":"inv_gauntlets_32","q":3},"13060":{"icon":"inv_spear_08","q":3},"13091":{"icon":"inv_jewelry_talisman_08","q":3},"13102":{"icon":"inv_jewelry_ring_03","q":3},"13249":{"icon":"inv_staff_13","q":3},"13346":{"icon":"inv_chest_cloth_08","q":3},"13358":{"icon":"inv_shoulder_24","q":3},"13966":{"icon":"inv_jewelry_talisman_09","q":3},"14139":{"icon":"inv_shoulder_02","q":3},"14140":{"icon":"inv_misc_bandana_01","q":3},"14553":{"icon":"inv_belt_09","q":4},"15058":{"icon":"inv_shoulder_05","q":3},"15064":{"icon":"inv_chest_leather_04","q":3},"15065":{"icon":"inv_pants_wolf","q":3},"15786":{"icon":"inv_chest_leather_06","q":2},"15802":{"icon":"inv_boots_05","q":3},"15855":{"icon":"inv_jewelry_ring_26","q":3},"16058":{"icon":"inv_jewelry_ring_19","q":3},"18043":{"icon":"inv_boots_08","q":3},"18298":{"icon":"inv_pants_11","q":3},"18327":{"icon":"inv_belt_17","q":3},"18386":{"icon":"inv_pants_06","q":3},"18409":{"icon":"inv_gauntlets_17","q":3},"18507":{"icon":"inv_boots_05","q":3},"18510":{"icon":"inv_misc_cape_01","q":4},"18511":{"icon":"inv_misc_cape_20","q":4},"18531":{"icon":"inv_hammer_22","q":3},"18700":{"icon":"inv_bracer_07","q":3},"18716":{"icon":"inv_boots_08","q":3},"18723":{"icon":"inv_jewelry_necklace_01","q":3},"18736":{"icon":"inv_pants_12","q":3},"18744":{"icon":"inv_gauntlets_18","q":3},"19106":{"icon":"inv_spear_04","q":3},"22234":{"icon":"inv_shoulder_09","q":3},"22321":{"icon":"inv_misc_gem_bloodstone_01","q":3},"22334":{"icon":"inv_jewelry_ring_05","q":3},"23198":{"icon":"inv_relics_idolofferocity","q":3},"252466":{"icon":"inv_boots_cloth_20","q":3},"252485":{"icon":"inv_helmet_31","q":4},"252549":{"icon":"inv_gauntlets_21","q":3},"252551":{"icon":"inv_gauntlets_29","q":3},"252561":{"icon":"inv_helmet_32","q":4},"254125":{"icon":"inv_pants_06","q":2},"254131":{"icon":"inv_bracer_13","q":2},"260212":{"icon":"inv_helmet_50","q":3},"260216":{"icon":"inv_jewelry_ring_40","q":3},"263411":{"icon":"inv_relics_idolofrejuvenation","q":3},"272395":{"icon":"inv_belt_26","q":4},"272407":{"icon":"inv_jewelry_ring_60","q":3},"272413":{"icon":"inv_misc_cape_06","q":3},"272415":{"icon":"inv_misc_cape_16","q":3},"272428":{"icon":"talentspec_druid_feral_bear","q":3},"272429":{"icon":"inv_elemental_primal_life","q":3},"272438":{"icon":"inv_misc_blizzcon09_graphicscard","q":3},"272439":{"icon":"inv_misc_enggizmos_36","q":3},"275736":{"icon":"inv_misc_horn_03","q":3},"275738":{"icon":"inv_jewelry_ring_16","q":3},"275983":{"icon":"inv_jewelry_ring_11","q":4},"275984":{"icon":"inv_jewelry_ring_10","q":4},"276337":{"icon":"inv_jewelry_talisman_09","q":2},"276734":{"icon":"inv_jewelry_ring_64","q":3},"276743":{"icon":"inv_misc_armorkit_02","q":3},"276884":{"icon":"inv_bracer_07","q":3},"280070":{"icon":"inv_belt_26","q":3},"280074":{"icon":"inv_misc_foot_centaur","q":3},"286428":{"icon":"inv_jewelry_ring_33","q":3},"287040":{"icon":"inv_belt_09","q":3},"8300":{"icon":"inv_pants_06","q":2},"11626":{"icon":"inv_misc_cape_18","q":3},"11735":{"icon":"inv_helmet_46","q":3},"12553":{"icon":"inv_boots_02","q":3},"12583":{"icon":"inv_weapon_halberd_04","q":3},"12587":{"icon":"inv_helmet_46","q":3},"12963":{"icon":"inv_pants_06","q":3},"13089":{"icon":"inv_jewelry_amulet_07","q":3},"13116":{"icon":"inv_shoulder_18","q":3},"13120":{"icon":"inv_bracer_07","q":3},"13252":{"icon":"inv_belt_10","q":3},"13340":{"icon":"inv_misc_cape_20","q":3},"13944":{"icon":"inv_chest_chain_17","q":3},"13957":{"icon":"inv_gauntlets_09","q":3},"13965":{"icon":"inv_misc_armorkit_09","q":3},"15062":{"icon":"inv_pants_wolf","q":3},"15063":{"icon":"inv_gauntlets_26","q":3},"15411":{"icon":"inv_jewelry_talisman_07","q":3},"15418":{"icon":"inv_hammer_07","q":3},"15789":{"icon":"inv_misc_cape_16","q":2},"18368":{"icon":"inv_gauntlets_01","q":3},"18375":{"icon":"inv_bracer_07","q":3},"18381":{"icon":"inv_misc_eye_01","q":3},"18506":{"icon":"inv_boots_08","q":3},"19052":{"icon":"inv_boots_cloth_08","q":3},"19058":{"icon":"inv_shoulder_26","q":3},"19323":{"icon":"inv_hammer_13","q":4},"19325":{"icon":"inv_jewelry_ring_35","q":4},"22204":{"icon":"inv_bracer_10","q":3},"22241":{"icon":"inv_shoulder_07","q":3},"250619":{"icon":"inv_spear_05","q":3},"252474":{"icon":"inv_belt_43","q":3},"252483":{"icon":"inv_chest_leather_08","q":4},"252484":{"icon":"inv_chest_fur","q":4},"260205":{"icon":"inv_misc_stonetablet_10","q":2},"260211":{"icon":"inv_gauntlets_19","q":3},"270080":{"icon":"inv_bracer_09","q":2},"270124":{"icon":"inv_bracer_16","q":3},"272396":{"icon":"inv_belt_16","q":4},"272408":{"icon":"inv_jewelry_ring_01","q":3},"272414":{"icon":"inv_misc_cape_10","q":3},"272430":{"icon":"trade_archaeology_insect-in-amber","q":3},"274759":{"icon":"inv_misc_enggizmos_16","q":3},"275976":{"icon":"inv_jewelry_ring_25","q":4},"275981":{"icon":"inv_jewelry_ring_25","q":4},"277202":{"icon":"trade_archaeology_pendant-of-the-aqir","q":3},"279251":{"icon":"inv_misc_idol_04","q":4},"279253":{"icon":"inv_misc_bandana_03","q":4},"280078":{"icon":"inv_boots_08","q":3},"287020":{"icon":"inv_chest_leather_08","q":3},"18309":{"icon":"inv_gauntlets_20","q":3},"18525":{"icon":"inv_bracer_12","q":3},"11841":{"icon":"inv_pants_09","q":3},"18311":{"icon":"inv_staff_14","q":3},"11755":{"icon":"inv_misc_bandage_14","q":3},"18377":{"icon":"inv_gauntlets_21","q":3},"21836":{"icon":"inv_jewelry_ring_34","q":4},"18727":{"icon":"inv_helmet_51","q":3},"18389":{"icon":"inv_misc_cape_01","q":3},"22272":{"icon":"inv_chest_leather_08","q":3},"12548":{"icon":"inv_jewelry_ring_05","q":3},"18369":{"icon":"inv_gauntlets_06","q":3},"18420":{"icon":"inv_mace_02","q":3},"18491":{"icon":"inv_weapon_shortblade_21","q":3},"18470":{"icon":"inv_jewelry_talisman_10","q":3},"15861":{"icon":"inv_boots_07","q":2},"21319":{"icon":"inv_gauntlets_21","q":2},"11874":{"icon":"inv_shoulder_30","q":2},"9652":{"icon":"inv_pants_13","q":2},"13217":{"icon":"inv_jewelry_ring_30","q":2},"279879":{"icon":"inv_shoulder_25","q":3},"13098":{"icon":"inv_jewelry_ring_18","q":3},"13373":{"icon":"inv_misc_bone_04","q":3},"13397":{"icon":"inv_misc_cape_19","q":3},"13177":{"icon":"inv_jewelry_amulet_04","q":3},"22269":{"icon":"inv_misc_cape_20","q":3},"280065":{"icon":"inv_misc_bone_01","q":3},"22397":{"icon":"inv_relics_idolofferocity","q":3},"18726":{"icon":"inv_bracer_11","q":3}};
+const STORAGE_KEY = 'aoe_ceo_prebis_v5';
+const ICONS = {"812":{"icon":"inv_staff_29","q":4},"943":{"icon":"inv_staff_29","q":4},"1443":{"icon":"inv_jewelry_amulet_01","q":4},"2246":{"icon":"inv_jewelry_ring_05","q":4},"10020":{"icon":"inv_chest_cloth_08","q":2},"10153":{"icon":"inv_shoulder_24","q":2},"11819":{"icon":"inv_jewelry_talisman_06","q":3},"11821":{"icon":"inv_pants_09","q":3},"12551":{"icon":"inv_misc_cape_21","q":3},"12554":{"icon":"inv_gauntlets_32","q":3},"13060":{"icon":"inv_spear_08","q":3},"13091":{"icon":"inv_jewelry_talisman_08","q":3},"13102":{"icon":"inv_jewelry_ring_03","q":3},"13249":{"icon":"inv_staff_13","q":3},"13346":{"icon":"inv_chest_cloth_08","q":3},"13358":{"icon":"inv_shoulder_24","q":3},"13966":{"icon":"inv_jewelry_talisman_09","q":3},"14139":{"icon":"inv_shoulder_02","q":3},"14140":{"icon":"inv_misc_bandana_01","q":3},"14553":{"icon":"inv_belt_09","q":4},"15058":{"icon":"inv_shoulder_05","q":3},"15064":{"icon":"inv_chest_leather_04","q":3},"15065":{"icon":"inv_pants_wolf","q":3},"15786":{"icon":"inv_chest_leather_06","q":2},"15802":{"icon":"inv_boots_05","q":3},"15855":{"icon":"inv_jewelry_ring_26","q":3},"16058":{"icon":"inv_jewelry_ring_19","q":3},"16706":{"icon":"inv_chest_plate06","q":3},"16714":{"icon":"inv_bracer_09","q":3},"18043":{"icon":"inv_boots_08","q":3},"18298":{"icon":"inv_pants_11","q":3},"18327":{"icon":"inv_belt_17","q":3},"18386":{"icon":"inv_pants_06","q":3},"18409":{"icon":"inv_gauntlets_17","q":3},"18507":{"icon":"inv_boots_05","q":3},"18510":{"icon":"inv_misc_cape_01","q":4},"18511":{"icon":"inv_misc_cape_20","q":4},"18531":{"icon":"inv_hammer_22","q":3},"18700":{"icon":"inv_bracer_07","q":3},"18716":{"icon":"inv_boots_08","q":3},"18723":{"icon":"inv_jewelry_necklace_01","q":3},"18736":{"icon":"inv_pants_12","q":3},"18744":{"icon":"inv_gauntlets_18","q":3},"19106":{"icon":"inv_spear_04","q":3},"20717":{"icon":"inv_gauntlets_17","q":3},"22234":{"icon":"inv_shoulder_09","q":3},"22321":{"icon":"inv_misc_gem_bloodstone_01","q":3},"22327":{"icon":"inv_jewelry_necklace_08","q":3},"22334":{"icon":"inv_jewelry_ring_05","q":3},"23198":{"icon":"inv_relics_idolofferocity","q":3},"252466":{"icon":"inv_boots_cloth_20","q":3},"252485":{"icon":"inv_helmet_31","q":4},"252549":{"icon":"inv_gauntlets_21","q":3},"252551":{"icon":"inv_gauntlets_29","q":3},"252561":{"icon":"inv_helmet_32","q":4},"254125":{"icon":"inv_pants_06","q":2},"254131":{"icon":"inv_bracer_13","q":2},"260212":{"icon":"inv_helmet_50","q":3},"260216":{"icon":"inv_jewelry_ring_40","q":3},"263411":{"icon":"inv_relics_idolofrejuvenation","q":3},"272395":{"icon":"inv_belt_26","q":4},"272407":{"icon":"inv_jewelry_ring_60","q":3},"272413":{"icon":"inv_misc_cape_06","q":3},"272415":{"icon":"inv_misc_cape_16","q":3},"272428":{"icon":"talentspec_druid_feral_bear","q":3},"272429":{"icon":"inv_elemental_primal_life","q":3},"272438":{"icon":"inv_misc_blizzcon09_graphicscard","q":3},"272439":{"icon":"inv_misc_enggizmos_36","q":3},"275736":{"icon":"inv_misc_horn_03","q":3},"275738":{"icon":"inv_jewelry_ring_16","q":3},"275983":{"icon":"inv_jewelry_ring_11","q":4},"275984":{"icon":"inv_jewelry_ring_10","q":4},"276337":{"icon":"inv_jewelry_talisman_09","q":2},"276734":{"icon":"inv_jewelry_ring_64","q":3},"276743":{"icon":"inv_misc_armorkit_02","q":3},"276884":{"icon":"inv_bracer_07","q":3},"280070":{"icon":"inv_belt_26","q":3},"280074":{"icon":"inv_misc_foot_centaur","q":3},"286428":{"icon":"inv_jewelry_ring_33","q":3},"287040":{"icon":"inv_belt_09","q":3},"8300":{"icon":"inv_pants_06","q":2},"11626":{"icon":"inv_misc_cape_18","q":3},"11735":{"icon":"inv_helmet_46","q":3},"12553":{"icon":"inv_boots_02","q":3},"12583":{"icon":"inv_weapon_halberd_04","q":3},"12587":{"icon":"inv_helmet_46","q":3},"12963":{"icon":"inv_pants_06","q":3},"13089":{"icon":"inv_jewelry_amulet_07","q":3},"13116":{"icon":"inv_shoulder_18","q":3},"13120":{"icon":"inv_bracer_07","q":3},"13252":{"icon":"inv_belt_10","q":3},"13340":{"icon":"inv_misc_cape_20","q":3},"13944":{"icon":"inv_chest_chain_17","q":3},"13957":{"icon":"inv_gauntlets_09","q":3},"13965":{"icon":"inv_misc_armorkit_09","q":3},"15062":{"icon":"inv_pants_wolf","q":3},"15063":{"icon":"inv_gauntlets_26","q":3},"15411":{"icon":"inv_jewelry_talisman_07","q":3},"15418":{"icon":"inv_hammer_07","q":3},"15789":{"icon":"inv_misc_cape_16","q":2},"18368":{"icon":"inv_gauntlets_01","q":3},"18375":{"icon":"inv_bracer_07","q":3},"18381":{"icon":"inv_misc_eye_01","q":3},"18506":{"icon":"inv_boots_08","q":3},"19052":{"icon":"inv_boots_cloth_08","q":3},"19058":{"icon":"inv_shoulder_26","q":3},"19323":{"icon":"inv_hammer_13","q":4},"19325":{"icon":"inv_jewelry_ring_35","q":4},"22204":{"icon":"inv_bracer_10","q":3},"22241":{"icon":"inv_shoulder_07","q":3},"250619":{"icon":"inv_spear_05","q":3},"252474":{"icon":"inv_belt_43","q":3},"252483":{"icon":"inv_chest_leather_08","q":4},"252484":{"icon":"inv_chest_fur","q":4},"260205":{"icon":"inv_misc_stonetablet_10","q":2},"260211":{"icon":"inv_gauntlets_19","q":3},"270080":{"icon":"inv_bracer_09","q":2},"270124":{"icon":"inv_bracer_16","q":3},"272396":{"icon":"inv_belt_16","q":4},"272408":{"icon":"inv_jewelry_ring_01","q":3},"272414":{"icon":"inv_misc_cape_10","q":3},"272430":{"icon":"trade_archaeology_insect-in-amber","q":3},"274759":{"icon":"inv_misc_enggizmos_16","q":3},"275976":{"icon":"inv_jewelry_ring_25","q":4},"275981":{"icon":"inv_jewelry_ring_25","q":4},"277202":{"icon":"trade_archaeology_pendant-of-the-aqir","q":3},"279251":{"icon":"inv_misc_idol_04","q":4},"279253":{"icon":"inv_misc_bandana_03","q":4},"280078":{"icon":"inv_boots_08","q":3},"287020":{"icon":"inv_chest_leather_08","q":3},"18309":{"icon":"inv_gauntlets_20","q":3},"18525":{"icon":"inv_bracer_12","q":3},"11841":{"icon":"inv_pants_09","q":3},"18311":{"icon":"inv_staff_14","q":3},"11755":{"icon":"inv_misc_bandage_14","q":3},"18377":{"icon":"inv_gauntlets_21","q":3},"21836":{"icon":"inv_jewelry_ring_34","q":4},"18727":{"icon":"inv_helmet_51","q":3},"18389":{"icon":"inv_misc_cape_01","q":3},"22272":{"icon":"inv_chest_leather_08","q":3},"12548":{"icon":"inv_jewelry_ring_05","q":3},"18369":{"icon":"inv_gauntlets_06","q":3},"18420":{"icon":"inv_mace_02","q":3},"18491":{"icon":"inv_weapon_shortblade_21","q":3},"18470":{"icon":"inv_jewelry_talisman_10","q":3},"15861":{"icon":"inv_boots_07","q":2},"21319":{"icon":"inv_gauntlets_21","q":2},"11874":{"icon":"inv_shoulder_30","q":2},"9652":{"icon":"inv_pants_13","q":2},"13217":{"icon":"inv_jewelry_ring_30","q":2},"279879":{"icon":"inv_shoulder_25","q":3},"13098":{"icon":"inv_jewelry_ring_18","q":3},"13373":{"icon":"inv_misc_bone_04","q":3},"13397":{"icon":"inv_misc_cape_19","q":3},"13177":{"icon":"inv_jewelry_amulet_04","q":3},"22269":{"icon":"inv_misc_cape_20","q":3},"280065":{"icon":"inv_misc_bone_01","q":3},"22397":{"icon":"inv_relics_idolofferocity","q":3},"18726":{"icon":"inv_bracer_11","q":3}};
 
 const FALLBACK_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(
   '<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36"><rect width="36" height="36" rx="6" fill="#243530"/><text x="18" y="23" text-anchor="middle" fill="#a7f3d0" font-family="Georgia,serif" font-size="16" font-weight="bold">✦</text></svg>'
@@ -829,12 +878,12 @@ function fmtDiffLong(val) {
 // 16 RESTO SLOTS
 const RESTO_SLOTS = [
   { id: 'r_head', slot: 'Head', curName: 'None', curId: 0, curScore: 0.0, midId: 'q_deadliest', midName: 'Bad Hat', midItemId: 260212, midScore: 55.9, tgtName: 'Living Crown', tgtId: 252561, tgtScore: 96.6, bisScore: 96.6, where: 'AH BoE (LW 300)', boe: { id: 14140, name: 'Mooncloth Circlet', score: 62.2, note: 'Cheaper BoE' }, dropAlt: { id: 18727, name: 'Crimson Felt Hat', score: 48.4, where: 'Strat UD Barthilas' }, preDone: false },
-  { id: 'r_neck', slot: 'Neck', curName: 'None', curId: 0, curScore: 0.0, tgtName: 'Animated Chain Necklace', tgtId: 18723, tgtScore: 39.7, bisScore: 39.7, where: 'Strat UD (Ramstein drop)', boe: { id: 1443, name: 'Jeweled Amulet of Cainwyn', score: 33.7 }, preDone: false },
+  { id: 'r_neck', slot: 'Neck', curName: 'Amulet of the Redeemed', curId: 22327, curScore: 27.3, tgtName: 'Animated Chain Necklace', tgtId: 18723, tgtScore: 39.7, bisScore: 39.7, where: 'Strat UD (Ramstein drop)', boe: { id: 1443, name: 'Jeweled Amulet of Cainwyn', score: 33.7 }, preDone: false },
   { id: 'r_shoulder', slot: 'Shoulder', curName: 'Mighty Spaulders', curId: 10153, curScore: 0.0, tgtName: 'Mooncloth Shoulders', tgtId: 14139, tgtScore: 45.4, bisScore: 45.4, where: 'AH BoE (Zero RNG)', dropAlt: { id: 22234, name: 'Mantle of Lost Hope', score: 43.3, where: 'BRD Lord Roccor' }, preDone: false },
   { id: 'r_back', slot: 'Back', curName: 'None', curId: 0, curScore: 0.0, tgtName: 'Drape of Recovery', tgtId: 272413, tgtScore: 43.6, bisScore: 52.5, where: 'Pix Xizzix (Reals)', boe: { id: 18510, name: 'Hide of the Wild', score: 52.5, note: 'True BiS BoE' }, dropAlt: { id: 18389, name: 'Cloak of the Cosmos', score: 30.5, where: "DM West Immol'thar" }, preDone: false },
-  { id: 'r_chest', slot: 'Chest', curName: 'Fernpulse Jerkin', curId: 15786, curScore: 39.2, tgtName: 'Stormcloth Vest', tgtId: 10020, tgtScore: 63.8, bisScore: 70.5, where: 'AH BoE (Skips ST)', dropAlt: { id: 13346, name: 'Robes of the Exalted', score: 57.5, where: 'Strat UD Baron' }, preDone: false },
-  { id: 'r_wrist', slot: 'Wrist', curName: "Verek's Loyal Wraps", curId: 276884, curScore: 27.3, tgtName: "Verek's Loyal Wraps", tgtId: 276884, tgtScore: 27.3, bisScore: 32.5, where: 'Owned (84% BiS)', dropAlt: { id: 18525, name: 'Bracers of Prosperity', score: 32.5, where: 'DM North King Gordok' }, preDone: true },
-  { id: 'r_hands', slot: 'Hands', curName: 'None', curId: 0, curScore: 0.0, tgtName: 'Hands of the Exalted Herald', tgtId: 12554, tgtScore: 45.2, bisScore: 45.2, where: 'BRD Princess (drop)', boe: { id: 18409, name: 'Mooncloth Gloves', score: 45.1 }, dropAlt: { id: 18309, name: 'Gloves of Restoration', score: 42.1, where: 'DM East Alzzin' }, preDone: false },
+  { id: 'r_chest', slot: 'Chest', curName: 'Fernpulse Jerkin', curId: 15786, curScore: 39.2, tgtName: 'Stormcloth Vest', tgtId: 10020, tgtScore: 63.8, bisScore: 70.5, where: 'AH BoE (Skips ST; Wildheart Vest 38.0 + Bracers 2/8 in bags)', dropAlt: { id: 13346, name: 'Robes of the Exalted', score: 57.5, where: 'Strat UD Baron' }, preDone: false },
+  { id: 'r_wrist', slot: 'Wrist', curName: 'Bracers of Prosperity', curId: 18525, curScore: 32.5, tgtName: 'Bracers of Prosperity', tgtId: 18525, tgtScore: 32.5, bisScore: 32.5, where: 'Owned (100% True Resto BiS; Wildheart 2/8 in bags)', preDone: true },
+  { id: 'r_hands', slot: 'Hands', curName: 'Desert Bloom Gloves', curId: 20717, curScore: 57.8, tgtName: 'Desert Bloom Gloves', tgtId: 20717, tgtScore: 57.8, bisScore: 57.8, where: 'Owned (#1 Pre-BiS Resto Hands! Beats Exalted Herald 45.2)', preDone: true },
   { id: 'r_waist', slot: 'Waist', curName: 'None', curId: 0, curScore: 0.0, tgtName: 'Whipvine Cord', tgtId: 18327, tgtScore: 49.3, bisScore: 64.7, where: 'DM East Alzzin (drop)', boe: { id: 14553, name: 'Sash of Mercy', score: 64.7, note: 'True BiS BoE!' }, preDone: false },
   { id: 'r_legs', slot: 'Legs', curName: 'None', curId: 0, curScore: 0.0, tgtName: "Padre's Trousers", tgtId: 18386, tgtScore: 66.0, bisScore: 66.0, where: 'DM West Illyanna (drop)', boe: { id: 254125, name: 'Earthenweave Leggings', score: 46.6 }, dropAlt: { id: 11841, name: "Senior Designer's Pantaloons", score: 51.5, where: 'BRD Fineous Darkvire' }, preDone: false },
   { id: 'r_feet', slot: 'Feet', curName: 'None', curId: 0, curScore: 0.0, tgtName: 'Boots of the Full Moon', tgtId: 18507, tgtScore: 40.1, bisScore: 53.1, where: 'DM North Kromcrush (drop)', boe: { id: 15802, name: 'Mooncloth Boots', score: 38.7 }, preDone: false },
@@ -919,7 +968,6 @@ const ITEM_SOURCE_MAP = {
   252483: { source: 'Dire Maul North', type: 'Dungeon Drop', boss: 'Gordok Ogre-Mage' },
   18368: { source: 'Dire Maul North', type: 'Dungeon Quest', boss: 'Quest: Unfinished Gordok Business (DM North -> DM West)' },
   18369: { source: 'Dire Maul North', type: 'Dungeon Quest', boss: 'Quest: Unfinished Gordok Business (DM North -> DM West)' },
-  18525: { source: 'Dire Maul North', type: 'Dungeon Drop', boss: 'King Gordok' },
   // Dire Maul East (4)
   18327: { source: 'Dire Maul East', type: 'Dungeon Drop', boss: 'Alzzin the Wildshaper' },
   18309: { source: 'Dire Maul East', type: 'Dungeon Drop', boss: 'Alzzin the Wildshaper' },
@@ -1036,6 +1084,26 @@ const ITEM_SOURCE_MAP = {
   18744: { source: 'Owned / Equipped', type: 'Owned', boss: 'Already Equipped (88% Bear BiS)' },
   260216: { source: 'Owned / Equipped', type: 'Owned', boss: 'Already Equipped (Azshara Quest Done)' },
   276884: { source: 'Owned / Equipped', type: 'Owned', boss: 'Already Equipped (84% Resto BiS)' },
+  20717: { source: 'Owned / Equipped', type: 'Owned', boss: 'Already Equipped (#1 Pre-BiS Resto Hands!)' },
+  18525: { source: 'Owned / Equipped', type: 'Owned', boss: 'Already Equipped (100% True Resto BiS Wrist!)' },
+  16714: { source: 'Owned / Equipped', type: 'Owned', boss: 'Owned in Bags (Wildheart 2/8 +8 All Res)' },
+  16706: { source: 'Owned / Equipped', type: 'Owned', boss: 'Owned in Bags (Wildheart 2/8; 38.0 vs Fernpulse 39.2)' },
+  22327: { source: 'Owned / Equipped', type: 'Owned', boss: 'Already Equipped (Resto Neck 27.3; Strat UD 39.7)' },
+  10153: { source: 'Owned / Equipped', type: 'Owned', boss: 'Currently Equipped Resto Placeholder' },
+  15786: { source: 'Owned / Equipped', type: 'Owned', boss: 'Currently Equipped (Resto Chest 39.2)' },
+  275738: { source: 'Owned / Equipped', type: 'Owned', boss: 'Currently Equipped (Resto Ring 1)' },
+  286428: { source: 'Owned / Equipped', type: 'Owned', boss: 'Currently Equipped (Resto Ring 2)' },
+  11819: { source: 'Owned / Equipped', type: 'Owned', boss: 'Currently Equipped (Resto Trinket 1)' },
+  280074: { source: 'Owned / Equipped', type: 'Owned', boss: 'Currently Equipped (Trinket Placeholder)' },
+  263411: { source: 'Owned / Equipped', type: 'Owned', boss: 'Currently Equipped (Idol Placeholder)' },
+  12551: { source: 'Owned / Equipped', type: 'Owned', boss: 'Currently Equipped (Bear Cloak)' },
+  280070: { source: 'Owned / Equipped', type: 'Owned', boss: 'Currently Equipped (Feral Waist)' },
+  18298: { source: 'Owned / Equipped', type: 'Owned', boss: 'Currently Equipped (Feral Legs)' },
+  18043: { source: 'Owned / Equipped', type: 'Owned', boss: 'Currently Equipped (Feral Feet)' },
+  276734: { source: 'Owned / Equipped', type: 'Owned', boss: 'Currently Equipped (Feral Ring)' },
+  276743: { source: 'Owned / Equipped', type: 'Owned', boss: 'Currently Equipped (Feral Trinket)' },
+  15789: { source: 'Owned / Equipped', type: 'Owned', boss: 'Currently Equipped (Cat Cloak)' },
+  270080: { source: 'Owned / Equipped', type: 'Owned', boss: 'Currently Equipped (Cat Wrist)' },
 };
 
 // 15 ADDITIONAL VERIFIED BALLPARK / AH-SKIPPING QUEST REWARDS (WIRED INTO MASTER TABLE)
@@ -1415,10 +1483,11 @@ const SCRIPTS = [
   { name: 'Quests 2 (Dungeons + AV)', code: `/run local f=C_QuestLog.IsQuestFlaggedCompleted for k,v in pairs({[5251]='Archivist',[5265]='ArgentHold',[5102]='DrakkDemise',[7141]='BattleAV',[8271]='HeroAV',[7506]='DM_Book'})do print((f(k)and'DONE 'or'NEED ')..v)end` },
   { name: 'Quests 3 (Kalimdor AH-Skippers)', code: `/run local f=C_QuestLog.IsQuestFlaggedCompleted for k,v in pairs({[8464]='WinFall',[4261]='AncSprt',[89053]='FinRew',[7488]='LethWeb',[7703]='Gordok',[7462]='ShenDr',[9053]='BetIngr'})do print((f(k)and'DONE 'or'NEED ')..v)end` },
   { name: 'Quests 4 (EK AH-Skippers)', code: `/run local f=C_QuestLog.IsQuestFlaggedCompleted for k,v in pairs({[4363]='PrincSur',[4765]='Ridgew',[2994]='Sharpbk',[5243]='Houses',[95798]='WebMag'})do print((f(k)and'DONE 'or'NEED ')..v)end` },
-  { name: 'Resto Gear (Part 1)', code: `/run local g=C_Item.GetItemCount for k,v in pairs({[260212]='BadHat',[252561]='LivingCrn',[18723]='AnimNeck',[14139]='MoonShldr',[272413]='DrapeRec',[10020]='StormVest',[22272]='ForEmb',[12554]='HandsEx'})do print((g(k,true)>0 and'HAVE 'or'NEED ')..v)end` },
+  { name: 'Resto Gear (Part 1)', code: `/run local g=C_Item.GetItemCount for k,v in pairs({[20717]='DesBloom',[18525]='BracProsp',[22327]='AmulRed',[260212]='BadHat',[18723]='AnimNeck',[14139]='MoonShld',[272413]='DrapeRec',[10020]='StormVst'})do print((g(k,true)>0 and'HAVE 'or'NEED ')..v)end` },
   { name: 'Resto Gear (Part 2)', code: `/run local g=C_Item.GetItemCount for k,v in pairs({[18327]='Whipvine',[18386]='Padres',[18507]='FullMoon',[16058]='Fordring',[272407]='BlessBand',[272439]='Serenity',[13249]='ArgentCr',[272429]='IdolSyn'})do print((g(k,true)>0 and'HAVE 'or'NEED ')..v)end` },
   { name: 'Bear Gear (Part 1)', code: `/run local g=C_Item.GetItemCount for k,v in pairs({[15058]='StormShldr',[13358]='WyrmShldr',[272415]='Stalwart',[272395]='AssnWaist',[11821]='Warstrife',[18716]='AshBoots'})do print((g(k,true)>0 and'HAVE 'or'NEED ')..v)end` },
   { name: 'Bear Gear (Part 2)', code: `/run local g=C_Item.GetItemCount for k,v in pairs({[260216]='OuroRing',[15855]='RingProt',[13966]='MarkTyr',[22321]='HeartWyrm',[18531]='UnyieldMaul',[19106]='IceSpear',[272428]='EnrIdol'})do print((g(k,true)>0 and'HAVE 'or'NEED ')..v)end` },
+  { name: 'Feral Cat DPS Gear', code: `/run local g=C_Item.GetItemCount for k,v in pairs({[12587]='EyeRend',[252483]='DawnArm',[18375]='BracEcl',[15063]='Devilsaur',[272395]='AssnWaist',[18736]='PlagueLeg',[12553]='SwiftBoot',[12583]='Doomsaw'})do print((g(k,true)>0 and'HAVE 'or'NEED ')..v)end` },
 ];
 
 // INTEGER-INDEXED ENUMS FOR ZERO-ALLOCATION O(1) FILTERING & SORTING
@@ -1583,7 +1652,7 @@ const MASTER_ITEMS = [];
   }
 })();
 
-// STATE MANAGEMENT (migrates v3 manual checks cleanly into v4 while auto-applying newly equipped gear!)
+// STATE MANAGEMENT (migrates v4/v3 manual checks cleanly into v5 while preserving defs for newly preDone items)
 function defaultState() {
   const s = {};
   for (const r of [...RESTO_SLOTS, ...BEAR_SLOTS, ...CAT_SLOTS]) if (!(r.id in s)) s[r.id] = !!r.preDone;
@@ -1596,11 +1665,13 @@ function loadState() {
   try {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
     if (saved && typeof saved === 'object') return { ...defs, ...saved };
-    const prev = JSON.parse(localStorage.getItem('aoe_ceo_prebis_v3') || 'null');
-    if (prev && typeof prev === 'object') {
-      const merged = { ...defs };
-      for (const [k, v] of Object.entries(prev)) if (v === true) merged[k] = true;
-      return merged;
+    for (const oldKey of ['aoe_ceo_prebis_v4', 'aoe_ceo_prebis_v3']) {
+      const prev = JSON.parse(localStorage.getItem(oldKey) || 'null');
+      if (prev && typeof prev === 'object') {
+        const merged = { ...defs };
+        for (const [k, v] of Object.entries(prev)) if (v === true) merged[k] = true;
+        return merged;
+      }
     }
   } catch {}
   return defs;
@@ -1618,10 +1689,10 @@ function scheduleSave() {
 }
 
 // APP UI STATE
-let activeTab = 'table';
+let activeTab = 'dungeons';
 let activeSpec = 'bear'; // Character sheet spec
 let remOnlyOtherTabs = false;
-const dirtyTabs = { table: false, dungeons: true, sheet: true, route: true };
+const dirtyTabs = { table: true, dungeons: false, sheet: true, route: true };
 
 // Table Filters & Sort State
 const flt = {
@@ -1657,7 +1728,11 @@ function slotLiveScore(r) {
 // Compute live score, net upgrade gain, and vs-BiS diff for one Master Item under current spec filter
 function computeItemMetrics(item, specFilter) {
   item._done = !!state[item.stateId];
-  const specKeys = specFilter === 'all' ? item.specs : (item.uses[specFilter] ? [specFilter] : item.specs);
+  const specKeys = specFilter === 'all'
+    ? item.specs
+    : specFilter === 'feral'
+      ? item.specs.filter(sp => sp === 'bear' || sp === 'cat')
+      : (item.uses[specFilter] ? [specFilter] : item.specs);
   let bestScore = 0;
   let totalGain = 0;
   let bestDiff = -9999;
@@ -2578,10 +2653,10 @@ document.addEventListener('click', (e) => {
     const sp = fSpecBtn.dataset.fspec;
     if (flt.spec === sp) return;
     flt.spec = sp;
-    flt.specMask = sp === 'all' ? 7 : SPEC_BIT[sp];
+    flt.specMask = sp === 'all' ? 7 : (sp === 'feral' ? 5 : SPEC_BIT[sp]);
     document.querySelectorAll('#fSpecGroup button').forEach(b => {
       b.className = 'pill';
-      if (b.dataset.fspec === sp) b.classList.add(sp === 'all' ? 'active' : 'active-' + sp);
+      if (b.dataset.fspec === sp) b.classList.add(sp === 'all' || sp === 'feral' ? 'active' : 'active-' + sp);
     });
     const needSort = masterSort.col === 'gain' || masterSort.col === 'score' || masterSort.col === 'diff';
     renderTables({ metrics: true, sources: true, sortMaster: needSort, sortSources: true });
@@ -2715,7 +2790,7 @@ buildMasterRowPool();
 renderScripts();
 initMathCards();
 updateMeters();
-renderTables({ metrics: true, sources: true, sortMaster: true, sortSources: true });
+renderFeralDungeons();
 </script>
 </body>
 </html>
