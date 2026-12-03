@@ -125,7 +125,7 @@ const sandbox = {
 sandbox.window = sandbox;
 vm.createContext(sandbox);
 vm.runInContext(catalogJs, sandbox);
-vm.runInContext(mainScript + '\nthis.__exports = { SCRIPTS, KQ_SCRIPTS, KEYS_DATA, PREBIS_QUESTS_DATA, MASTER_ITEMS, BEAR_SLOTS, defaultState, parseImportString, parseLiveCheckOutput, applyLiveSync, computeNextStops, encodeShareHash, tryLoadFromHash, scoreProfileFromCatalog, reconcileKeysAndQuests, isKeyEntryDone, isQuestEntryDone, toggleCardCheckbox, getMiniStepsCounts, store, activateProfile, renderPaperDoll, renderKeyOrQuestCard, escHtml, copyText };', sandbox);
+vm.runInContext(mainScript + '\nthis.__exports = { SCRIPTS, KQ_SCRIPTS, KEYS_DATA, PREBIS_QUESTS_DATA, PREBIS_DONE_AND_SKIPS, OPTIMAL_ROUTE_DATA, MASTER_ITEMS, BEAR_SLOTS, defaultState, parseImportString, parseLiveCheckOutput, applyLiveSync, computeNextStops, encodeShareHash, tryLoadFromHash, scoreProfileFromCatalog, reconcileKeysAndQuests, isKeyEntryDone, isQuestEntryDone, toggleCardCheckbox, getMiniStepsCounts, store, activateProfile, renderPaperDoll, renderKeyOrQuestCard, renderKeysAndQuests, itemLink, questLink, escHtml, copyText };', sandbox);
 const app = sandbox.__exports;
 
 // 2. Verify EVERY script in SCRIPTS and KQ_SCRIPTS is <= 255 chars and valid Lua delimiters
@@ -824,6 +824,82 @@ check('28. Intermediate step uncheck clears card done, parseImportString rejects
     mockDoc.execCommand = origExec;
     sandbox.setTimeout = origSetTimeout;
     sandbox.clearTimeout = origClearTimeout;
+  }
+});
+
+// 29. Zero AI-slop colored border-left rules in #panel-keys / .kq-* CSS
+check('29. Zero AI-slop colored border-left rules in prebis-tracker.html CSS', () => {
+  const styleBlock = (html.match(/<style>([\s\S]*?)<\/style>/i) || [])[1] || '';
+  assert(!/border-left\s*:/i.test(styleBlock), 'Found border-left rule in <style>; Universal 10 forbids colored left borders');
+});
+
+// 30. Every key card with items, Pre-BiS quest card, Done/Skip card, and DM Tribute note renders clickable Wowhead Forever item links
+check('30. All key cards, key-quest items, Pre-BiS quest cards, Done/Skips, and DM Tribute note link Wowhead Forever items', () => {
+  const keysWithItems = [
+    ...app.KEYS_DATA.tier1.filter(k => k.itemId != null),
+    ...app.KEYS_DATA.tier2Must,
+    ...app.KEYS_DATA.tier2Shared,
+    ...app.KEYS_DATA.tier4Future.filter(k => k.id !== 'naxx'),
+  ];
+  for (const k of keysWithItems) {
+    const cardHtml = app.renderKeyOrQuestCard(k);
+    assert(cardHtml.includes('wowhead.com/forever/item='), `Key card ${k.id} missing Wowhead Forever item link`);
+  }
+  for (const q of app.PREBIS_QUESTS_DATA) {
+    const cardHtml = app.renderKeyOrQuestCard(q);
+    assert(cardHtml.includes(`wowhead.com/forever/item=${q.rewardId}`), `Quest card ${q.id} missing reward item link ${q.rewardId}`);
+    if (q.altRewardId) {
+      assert(cardHtml.includes(`wowhead.com/forever/item=${q.altRewardId}`), `Quest card ${q.id} missing alt/choice item link ${q.altRewardId}`);
+    }
+  }
+  app.renderKeysAndQuests();
+  const rootHtml = mockDoc.getElementById('kqContentRoot').innerHTML;
+  const requiredKeyAndNoteIds = [16309, 11446, 11000, 10999, 12382, 18249, 12344, 12219, 12336, 12335, 12337, 13704, 14610, 12359, 18412, 18987, 17333, 22754, 18266, 18268, 18258, 3829, 15994, 14048, 8170, 14341];
+  for (const id of requiredKeyAndNoteIds) {
+    assert(rootHtml.includes(`wowhead.com/forever/item=${id}`), `Missing Wowhead Forever item link for ${id} in #kqContentRoot`);
+  }
+  vm.runInContext('kqShowSkips = true; renderKeysAndQuests();', sandbox);
+  const rootWithSkipsHtml = mockDoc.getElementById('kqContentRoot').innerHTML;
+  const doneSkipIds = [260216, 275736, 19106, 21319, 276337, 11874, 13116, 18420, 18470, 279879];
+  for (const id of doneSkipIds) {
+    assert(rootWithSkipsHtml.includes(`wowhead.com/forever/item=${id}`), `Missing Wowhead Forever item link for ${id} in Done/Skips`);
+  }
+  vm.runInContext('kqShowSkips = false; renderKeysAndQuests();', sandbox);
+});
+
+// 31. OPTIMAL_ROUTE_DATA has 5 geographic stops covering all active keys & objective Pre-BiS quests with NPCs, zones, coords, and item links
+check('31. OPTIMAL_ROUTE_DATA has 5 geographic stops with verified NPCs, zones, /way coords, and item links', () => {
+  assert.equal(app.OPTIMAL_ROUTE_DATA.length, 5, 'Expected 5 geographic stops in OPTIMAL_ROUTE_DATA');
+  assert.equal(app.OPTIMAL_ROUTE_DATA.filter(s => s.continent === 'Eastern Kingdoms').length, 3, 'Expected 3 Eastern Kingdoms stops');
+  assert.equal(app.OPTIMAL_ROUTE_DATA.filter(s => s.continent === 'Kalimdor').length, 2, 'Expected 2 Kalimdor stops');
+
+  app.renderKeysAndQuests();
+  const routeHtml = mockDoc.getElementById('kqOptimalRoute').innerHTML;
+  assert(routeHtml.includes('Optimal Quest &amp; Key Route'), 'Optimal Route heading missing');
+  assert(routeHtml.includes('Copy /way'), 'Optimal Route missing Copy /way buttons');
+
+  const allRows = app.OPTIMAL_ROUTE_DATA.flatMap(s => s.rows);
+  for (const r of allRows) {
+    assert(r.npc && r.zone && r.subarea, `Route row ${r.questName} missing npc/zone/subarea`);
+    assert(r.itemId && r.itemName, `Route row ${r.questName} missing itemId/itemName`);
+    assert(routeHtml.includes(`wowhead.com/forever/item=${r.itemId}`), `Route HTML missing item link ${r.itemId}`);
+    if (r.qid) assert(routeHtml.includes(`wowhead.com/forever/quest=${r.qid}`), `Route HTML missing quest link ${r.qid}`);
+  }
+});
+
+// 32. Every active key & quest card renders an explicit Pickup: label (kq-pickup-row) with clear NPC + Zone
+check('32. Every key & quest card renders explicit Pickup: label (kq-pickup-row) with NPC + Zone', () => {
+  const allCards = [
+    ...app.KEYS_DATA.tier1,
+    ...app.KEYS_DATA.tier2Must,
+    ...app.KEYS_DATA.tier2Shared,
+    ...app.KEYS_DATA.tier4Future,
+    ...app.PREBIS_QUESTS_DATA,
+  ];
+  for (const c of allCards) {
+    const cardHtml = app.renderKeyOrQuestCard(c);
+    assert(cardHtml.includes('kq-pickup-row'), `Card ${c.id} missing kq-pickup-row`);
+    assert(cardHtml.includes('Pickup:'), `Card ${c.id} missing explicit Pickup: label`);
   }
 });
 

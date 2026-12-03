@@ -51,9 +51,12 @@
 
     a { color: var(--link); text-decoration: none; font-weight: 600; }
     a:hover { text-decoration: underline; }
-    a.q4 { color: var(--q4); }
-    a.q3 { color: var(--q3); }
-    a.q2 { color: var(--q2); }
+    a.q4, a.wh-link.q4 { color: var(--q4) !important; }
+    a.q3, a.wh-link.q3 { color: var(--q3) !important; }
+    a.q2, a.wh-link.q2 { color: var(--q2) !important; }
+    a.q1, a.wh-link.q1 { color: #2c3a35 !important; }
+    a.wh-link, a.q4, a.q3, a.q2, a.q1 { text-decoration: none; font-weight: 700; }
+    a.wh-link:hover, a.q4:hover, a.q3:hover, a.q2:hover, a.q1:hover { text-decoration: underline; }
 
     /* Sticky Top Progress Bar (Zero backdrop-filter paint tax) */
     .sticky-bar {
@@ -603,13 +606,14 @@
       box-shadow: var(--shadow-sm);
       display: flex; flex-direction: column; gap: 6px;
     }
-    .kq-next-card.prio-raid { border-left: 4px solid var(--warn); }
-    .kq-next-card.prio-bear { border-left: 4px solid var(--bear); }
-    .kq-next-card.prio-key { border-left: 4px solid var(--amber); }
-    .kq-next-card.prio-cat { border-left: 4px solid var(--cat); }
-    .kq-next-card.prio-resto { border-left: 4px solid var(--resto); }
+    .kq-next-card.prio-raid { background: linear-gradient(180deg, #fff9f7 0%, #ffffff 48%); }
+    .kq-next-card.prio-bear { background: linear-gradient(180deg, #fffaf3 0%, #ffffff 48%); }
+    .kq-next-card.prio-key { background: linear-gradient(180deg, #fffdf4 0%, #ffffff 48%); }
+    .kq-next-card.prio-cat { background: linear-gradient(180deg, #f6f9ff 0%, #ffffff 48%); }
+    .kq-next-card.prio-resto { background: linear-gradient(180deg, #f4fbf8 0%, #ffffff 48%); }
     .kq-next-title { font-weight: 800; font-size: 13.5px; color: var(--ink); line-height: 1.3; }
     .kq-next-where { font-size: 12px; color: var(--muted); line-height: 1.4; }
+    .kq-next-meta { font-size: 12px; color: var(--ink); line-height: 1.4; }
     .kq-next-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: auto; padding-top: 4px; }
     .btn-way {
       border: 0; background: var(--wash); color: var(--success);
@@ -674,10 +678,63 @@
     .kq-badge-must { background: var(--bear-bg); color: var(--bear); }
     .kq-why { font-size: 12.5px; color: var(--ink); font-weight: 600; }
     .kq-go-box {
-      background: var(--panel); border-radius: 10px; padding: 9px 11px;
-      border-left: 3px solid var(--success); display: flex; flex-direction: column; gap: 5px;
+      background: var(--panel); border-radius: 10px; padding: 10px 12px;
+      box-shadow: inset 0 1px 2px rgba(20, 31, 27, 0.05);
+      display: flex; flex-direction: column; gap: 6px;
     }
     .kq-go-label { font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--success); }
+    .kq-items-row {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+      background: var(--panel); border-radius: 9px; padding: 7px 10px;
+      font-size: 12px;
+    }
+    .kq-row-lbl {
+      font-size: 10.5px; font-weight: 800; text-transform: uppercase;
+      letter-spacing: 0.04em; color: var(--muted); margin-right: 2px;
+    }
+    .kq-item-chip {
+      display: inline-flex; align-items: center; gap: 4px;
+      background: #fff; padding: 2px 8px; border-radius: 999px;
+      box-shadow: 0 1px 2px rgba(20, 31, 27, 0.08);
+      font-size: 12px; font-weight: 700;
+    }
+    .kq-pickup-row {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 6px; background: #f5f9f7; border-radius: 9px; padding: 7px 10px;
+      font-size: 12px; color: var(--ink); line-height: 1.4;
+    }
+    .kq-do-row {
+      font-size: 12px; color: var(--muted); line-height: 1.45;
+      padding: 2px 2px 0;
+    }
+    .kq-route-wrap {
+      background: var(--card); border-radius: var(--radius); padding: 16px 18px;
+      box-shadow: var(--shadow-md); margin-bottom: 14px;
+    }
+    .kq-route-stops {
+      display: flex; flex-direction: column; gap: 12px; margin-top: 10px;
+    }
+    .kq-route-stop {
+      background: var(--panel); border-radius: 12px; padding: 12px 14px;
+      box-shadow: var(--shadow-sm); display: flex; flex-direction: column; gap: 8px;
+    }
+    .kq-route-stop-head {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .kq-route-stop-title { font-weight: 800; font-size: 14px; color: var(--ink); }
+    .kq-route-rows { display: flex; flex-direction: column; gap: 6px; }
+    .kq-route-row {
+      background: #fff; border-radius: 10px; padding: 8px 11px;
+      box-shadow: 0 1px 3px rgba(20, 31, 27, 0.06);
+      display: flex; flex-direction: column; gap: 4px; font-size: 12px;
+    }
+    .kq-route-row.is-done { background: var(--success-bg); opacity: 0.78; }
+    .kq-route-row-top {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px;
+    }
+    .kq-route-row-meta {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px; line-height: 1.4;
+    }
     .kq-choice-warn {
       background: var(--amber-bg); color: var(--amber); border-radius: 9px;
       padding: 7px 10px; font-size: 12px; font-weight: 700;
@@ -1062,6 +1119,8 @@
 
       <div class="kq-stat-strip" id="kqStatStrip"></div>
 
+      <div class="kq-route-wrap" id="kqOptimalRoute"></div>
+
       <div class="card" id="keyQuestScriptsCard">
         <div class="stop-header">
           <div>
@@ -1123,6 +1182,13 @@ function iconUrl(id) {
 function itemQuality(id) {
   const rec = ICONS[String(id)];
   return (rec && rec.q) ? rec.q : 3;
+}
+function itemLink(id, name, quality) {
+  const q = quality != null ? quality : itemQuality(id);
+  return `<a class="wh-link q${q}" href="https://www.wowhead.com/forever/item=${id}" data-wowhead="item=${id}&domain=forever" target="_blank" rel="noopener">${escHtml(name)}</a>`;
+}
+function questLink(qid, name) {
+  return `<a class="wh-link" href="https://www.wowhead.com/forever/quest=${qid}" data-wowhead="quest=${qid}&domain=forever" target="_blank" rel="noopener">${escHtml(name)}</a>`;
 }
 function whItem(id, name) {
   return `<a class="q${itemQuality(id)}" href="https://www.wowhead.com/forever/item=${id}" data-wowhead="item=${id}&domain=forever" target="_blank" rel="noopener">${name}</a>`;
@@ -2039,6 +2105,10 @@ const KEYS_DATA = {
       id: 'onyxia',
       name: "Onyxia's Lair: Drakefire Amulet",
       itemId: 16309,
+      keyItems: [
+        { id: 16309, name: 'Drakefire Amulet', quality: 4 },
+        { id: 11446, name: 'A Crumpled Up Note', quality: 1 }
+      ],
       badge: 'MANDATORY PERSONAL KEY',
       badgeCls: 'kq-badge-mandatory',
       why: 'Required in your bags to enter Onyxia (Dec 9 Raid Launch). 16-step Alliance chain.',
@@ -2065,6 +2135,7 @@ const KEYS_DATA = {
       id: 'barrow-deeps',
       name: 'Barrow Deeps (10-Man Raid)',
       itemId: null,
+      pickup: { npc: 'Raid Entrance (No Pickup)', zone: 'Mount Hyjal / Barrow Deeps', x: null, y: null, note: 'Walk right in at 60. First 5 bosses drop fragments + The Watchers rep for Brooch of the Wardens.' },
       badge: 'NO ENTRY KEY',
       badgeCls: 'b-done',
       why: 'Walk right in at 60! Inside the raid, first 5 bosses drop fragments + The Watchers rep for Brooch of the Wardens (unlocks inner 3 prison bosses).',
@@ -2074,6 +2145,7 @@ const KEYS_DATA = {
       id: 'hyjal-summit',
       name: 'Hyjal Summit (20-Man Raid)',
       itemId: null,
+      pickup: { npc: 'Raid Entrance (No Pickup)', zone: 'Mount Hyjal', x: null, y: null, note: 'Walk right in at 60. No attunement quest or key needed to zone in.' },
       badge: 'NO ENTRY KEY',
       badgeCls: 'b-done',
       why: 'Walk right in at 60! No attunement quest or key needed to zone in.',
@@ -2085,6 +2157,10 @@ const KEYS_DATA = {
       id: 'shadowforge-key',
       name: 'Shadowforge Key (BRD)',
       itemId: 11000,
+      keyItems: [
+        { id: 11000, name: 'Shadowforge Key', quality: 1 },
+        { id: 10999, name: 'Ironfel', quality: 1 }
+      ],
       badge: 'MUST-HAVE KEY',
       badgeCls: 'kq-badge-must',
       why: 'Opens BRD shortcuts, Windsor Prison, and fast Arena/Angerforge/Emperor runs.',
@@ -2097,6 +2173,10 @@ const KEYS_DATA = {
       id: 'key-to-city',
       name: 'Key to the City (Strat UD)',
       itemId: 12382,
+      keyItems: [
+        { id: 12382, name: 'Key to the City', quality: 1 }
+      ],
+      pickup: { npc: 'Magistrate Barthilas (100% Drop)', zone: 'Eastern Plaguelands (Stratholme Live)', x: 27.7, y: 10.4, note: 'Enter Stratholme Live Main Gate -> clear to Magistrate Barthilas (100% drop).' },
       badge: 'MUST-HAVE KEY',
       badgeCls: 'kq-badge-must',
       why: 'Opens Stratholme Service Gate (back door straight to Baron Rivendare). 100% drop off Magistrate Barthilas in Stratholme.',
@@ -2111,6 +2191,10 @@ const KEYS_DATA = {
       id: 'crescent-key',
       name: 'Crescent Key (DM North & West)',
       itemId: 18249,
+      keyItems: [
+        { id: 18249, name: 'Crescent Key', quality: 1 }
+      ],
+      pickup: { npc: 'Pusillin (Imp Chase, 100% Drop)', zone: 'Feralas (Dire Maul East)', x: 59.0, y: 45.0, note: 'Enter Dire Maul East -> talk to & chase imp Pusillin -> kill him (5 min, 100% drop).' },
       badge: 'MUST-HAVE KEY',
       badgeCls: 'kq-badge-must',
       why: 'Opens Dire Maul North (Tribute) and Dire Maul West. 5-minute Pusillin chase inside DM East.',
@@ -2127,6 +2211,13 @@ const KEYS_DATA = {
       id: 'seal-of-ascension',
       name: 'Seal of Ascension (UBRS 10-Man)',
       itemId: 12344,
+      keyItems: [
+        { id: 12344, name: 'Seal of Ascension', quality: 3 },
+        { id: 12219, name: 'Unadorned Seal of Ascension', quality: 1 },
+        { id: 12336, name: 'Gemstone of Spirestone', quality: 1 },
+        { id: 12335, name: 'Gemstone of Smolderthorn', quality: 1 },
+        { id: 12337, name: 'Gemstone of Bloodaxe', quality: 1 }
+      ],
       badge: 'SHARED (1 PER GROUP)',
       badgeCls: 'b-boe',
       why: 'Opens UBRS door. You need UBRS for Mark of Tyranny, Onyxia finale, and BWL.',
@@ -2145,6 +2236,11 @@ const KEYS_DATA = {
       id: 'skeleton-key',
       name: 'Skeleton Key (Scholomance)',
       itemId: 13704,
+      keyItems: [
+        { id: 13704, name: 'Skeleton Key', quality: 1 },
+        { id: 14610, name: "Araj's Scarab", quality: 1 },
+        { id: 12359, name: 'Thorium Bar (x2)', quality: 1 }
+      ],
       badge: 'SHARED (SKIP IF TEAMMATE OPENS)',
       badgeCls: 'b-boe',
       why: 'Opens Scholomance front door. Costs 15g + 2x Thorium Bar (skip if a teammate has it).',
@@ -2171,6 +2267,9 @@ const KEYS_DATA = {
       id: 'mc',
       name: 'Molten Core: Attunement to the Core',
       itemId: null,
+      keyItems: [
+        { id: 18412, name: 'Core Fragment', quality: 1 }
+      ],
       badge: 'GRAB FREE IN BRD',
       badgeCls: 'b-quest',
       why: 'Pick up right outside BRD and touch the Core Fragment near the MC portal inside BRD.',
@@ -2182,6 +2281,9 @@ const KEYS_DATA = {
       id: 'bwl',
       name: "Blackwing Lair: Blackhand's Command",
       itemId: null,
+      keyItems: [
+        { id: 18987, name: "Blackhand's Command", quality: 1 }
+      ],
       badge: 'GRAB FREE IN UBRS',
       badgeCls: 'b-quest',
       why: 'Kill Scarshield Quartermaster outside UBRS, touch Orb of Command behind General Drakkisath.',
@@ -2194,6 +2296,10 @@ const KEYS_DATA = {
       name: 'MC Douse: Aqual / Eternal Quintessence',
       itemId: 17333,
       altItemId: 22754,
+      keyItems: [
+        { id: 17333, name: 'Aqual Quintessence', quality: 1 },
+        { id: 22754, name: 'Eternal Quintessence', quality: 2 }
+      ],
       badge: 'HYDRAXIAN REP CHAIN',
       badgeCls: 'b-quest',
       why: 'Needed later to douse MC runes. 17333 after 6824, Eternal Quintessence (22754) at Revered.',
@@ -2254,6 +2360,9 @@ const PREBIS_QUESTS_DATA = [
     finalQid: 5102,
     rewardId: 13966,
     rewardName: 'Mark of Tyranny',
+    altRewardId: 13965,
+    altRewardName: "Blackhand's Breadth",
+    altRewardLabel: 'over',
     gainBadge: '+19.6 Bear BiS Trinket',
     choiceWarn: "Choice Warning: Pick Mark of Tyranny (+19.6 Bear BiS) over Blackhand's Breadth!",
     why: 'Irreplaceable #1 Bear Mitigation Trinket. Zero BoE equivalent exists.',
@@ -2269,8 +2378,11 @@ const PREBIS_QUESTS_DATA = [
     finalQid: 93617,
     rewardId: 276339,
     rewardName: 'Cured Staghide Leggings',
+    altRewardId: 11821,
+    altRewardName: 'Warstrife Leggings',
+    altRewardLabel: 'beats',
     gainBadge: '59.1 Bear Legs (+19.9 vs Unbridled)',
-    why: 'Quest 93617 is already completed in Aoe-Ceo baseline! Run K1 to confirm 276339 is in bags/bank (beats Warstrife Leggings 51.2!).',
+    why: 'Quest 93617 is already completed in Aoe-Ceo baseline! Run K1 to confirm Cured Staghide Leggings are in bags/bank (beats Warstrife Leggings 51.2!).',
     checkItemId: 276339,
     hideCheckbox: true,
     steps: [
@@ -2349,6 +2461,11 @@ const PREBIS_QUESTS_DATA = [
     finalQid: 7703,
     rewardId: 18368,
     rewardName: "Gordok's Gloves",
+    altRewardId: 18369,
+    altRewardName: "Gordok's Handwraps",
+    altRewardLabel: 'over',
+    ownedCompareId: 20717,
+    ownedCompareName: 'Desert Bloom Gloves',
     gainBadge: '+7.3 Cat Hands',
     why: "Pick Gordok's Gloves (Cat). Note: Resto Gordok's Handwraps is obsolete since you own Desert Bloom Gloves!",
     steps: [
@@ -2411,6 +2528,9 @@ const PREBIS_QUESTS_DATA = [
     finalQid: 89015,
     rewardId: 260212,
     rewardName: 'Bad Hat',
+    altRewardId: 260211,
+    altRewardName: 'Panic Hands',
+    altRewardLabel: 'over',
     gainBadge: '+55.9 Resto Head',
     choiceWarn: 'Choice Warning: Pick Bad Hat (+55.9 Resto Head) over Panic Hands!',
     why: 'Huge free Resto Head upgrade in Azshara. 89001 is already DONE!',
@@ -2474,15 +2594,195 @@ const PREBIS_QUESTS_DATA = [
 ];
 
 const PREBIS_DONE_AND_SKIPS = [
-  { kind: 'done', qid: 92065, name: 'Blackmaw Reclamation', reward: 'Ouroboros Ring', why: 'Already completed and owned.' },
-  { kind: 'done', qid: 7141, name: 'Work Well Done / AV', reward: "Horn of Ve'han", why: 'Already completed and owned.' },
-  { kind: 'done', qid: 8271, name: 'Hero of the Stormpike', reward: 'Ice Barbed Spear', why: 'Already completed and equipped.' },
-  { kind: 'done', qid: 8464, name: 'Winterfall Activity', reward: 'Gloves of the Pathfinder', why: 'Already completed and owned.' },
-  { kind: 'done', qid: 97010, name: 'Blind Vengeance', reward: "Thaelemaches' Talisman", why: 'Already completed in Mount Hyjal.' },
-  { kind: 'skip', qid: 4261, name: 'Ancient Spirit', reward: 'Clouddrift Mantle', why: 'SKIP: Worse than your owned Spaulders of the Unseen (-3.7 Bear / -2.6 Cat).' },
-  { kind: 'skip', qid: 7462, name: "The Treasure of the Shen'dralar", reward: 'Blade of the New Moon / Mace', why: 'SKIP: Ties your owned Ice Barbed Spear (not worth re-enchanting).' },
-  { kind: 'skip', qid: 7506, name: 'The Emerald Dream...', reward: 'Royal Seal of Eldre-Thalas', why: 'SKIP: Expensive AH book and beaten by Reals trinkets.' },
-  { kind: 'skip', qid: 95798, name: 'The Web of Magic', reward: 'Dalaran Shoulders', why: 'SKIP: Worse than your owned Spaulders of the Unseen (27.4 vs 30.2 Bear).' }
+  { kind: 'done', qid: 92065, name: 'Blackmaw Reclamation', rewardId: 260216, reward: 'Ouroboros Ring', why: 'Already completed and owned.' },
+  { kind: 'done', qid: 7141, name: 'Work Well Done / AV', rewardId: 275736, reward: "Horn of Ve'han", why: 'Already completed and owned.' },
+  { kind: 'done', qid: 8271, name: 'Hero of the Stormpike', rewardId: 19106, reward: 'Ice Barbed Spear', why: 'Already completed and equipped.' },
+  { kind: 'done', qid: 8464, name: 'Winterfall Activity', rewardId: 21319, reward: 'Gloves of the Pathfinder', why: 'Already completed and owned.' },
+  { kind: 'done', qid: 97010, name: 'Blind Vengeance', rewardId: 276337, reward: "Thaelemaches' Talisman", why: 'Already completed in Mount Hyjal.' },
+  { kind: 'skip', qid: 4261, name: 'Ancient Spirit', rewardId: 11874, reward: 'Clouddrift Mantle', compareId: 13116, compareName: 'Spaulders of the Unseen', why: 'SKIP: Worse than your owned Spaulders of the Unseen (-3.7 Bear / -2.6 Cat).' },
+  { kind: 'skip', qid: 7462, name: "The Treasure of the Shen'dralar", rewardId: 18420, reward: 'Bonecrusher / Blade of the New Moon', compareId: 19106, compareName: 'Ice Barbed Spear', why: 'SKIP: Ties your owned Ice Barbed Spear (not worth re-enchanting).' },
+  { kind: 'skip', qid: 7506, name: 'The Emerald Dream...', rewardId: 18470, reward: "Royal Seal of Eldre'Thalas", why: 'SKIP: Expensive AH book and beaten by Reals trinkets.' },
+  { kind: 'skip', qid: 95798, name: 'The Web of Magic', rewardId: 279879, reward: 'Rune-Etched Epaulets', compareId: 13116, compareName: 'Spaulders of the Unseen', why: 'SKIP: Worse than your owned Spaulders of the Unseen (27.4 vs 30.2 Bear).' }
+];
+
+const OPTIMAL_ROUTE_DATA = [
+  {
+    stopNum: 1,
+    continent: 'Eastern Kingdoms',
+    title: 'Stop 1: Eastern Kingdoms: Ironforge -> Burning Steppes -> Blackrock Mountain (BRD / LBRS / UBRS)',
+    summary: 'Grab all 6 BRM / Burning Steppes / Ironforge pickups before entering BRD, LBRS, or UBRS.',
+    rows: [
+      {
+        qid: 3701, questName: 'The Smoldering Ruins of Thaurissan', finalQid: 4363,
+        npc: 'Royal Historian Archesonus', subarea: 'Ironforge Throne Room', zone: 'Ironforge', x: 38.4, y: 55.3,
+        itemId: 12548, itemName: "Magni's Will", itemQuality: 3, specTag: 'Cat / Bear Ring (BRD)',
+        note: 'Pickup in Ironforge before flying south to Burning Steppes.'
+      },
+      {
+        qid: 4182, questName: 'Dragonkin Menace', finalQid: 6502, checkItemId: 16309,
+        npc: 'Helendis Riverhorn', subarea: "Morgan's Vigil", zone: 'Burning Steppes', x: 85.82, y: 68.95,
+        itemId: 16309, itemName: 'Drakefire Amulet', itemQuality: 4, specTag: 'Onyxia Key (Dec 9 Raid!)',
+        note: '16-step Onyxia attunement chain starts here.'
+      },
+      {
+        qid: 4764, questName: "Doomrigger's Clasp", finalQid: 4765,
+        npc: 'Mayara Brightwing', subarea: "Morgan's Vigil", zone: 'Burning Steppes', x: 84.84, y: 69.12,
+        itemId: 15861, itemName: 'Swiftfoot Treads', itemQuality: 2, specTag: 'Cat Boots (LBRS)',
+        note: 'Grab right next to Helendis at Morgan\'s Vigil.'
+      },
+      {
+        qid: 3801, questName: 'Dark Iron Legacy', finalQid: 3802, checkItemId: 11000,
+        npc: 'Franclorn Forgewright', subarea: 'Central Lava Pillar (die first -> ghost!)', zone: 'Burning Steppes', x: 28.96, y: 28.93,
+        itemId: 11000, itemName: 'Shadowforge Key', itemQuality: 1, extraItems: [{ id: 10999, name: 'Ironfel', quality: 1 }],
+        specTag: 'BRD Key',
+        note: 'Die in Blackrock Mountain lava, talk as ghost for Shadowforge Key.'
+      },
+      {
+        qid: 7848, questName: 'Attunement to the Core', finalQid: 7848,
+        npc: 'Lothos Riftwaker', subarea: 'Lower BRM Chamber (near BRD)', zone: 'Searing Gorge', x: 32.13, y: 94.7,
+        itemId: 18412, itemName: 'Core Fragment', itemQuality: 1, specTag: 'MC Attunement (BRD)',
+        note: 'Pick up right outside BRD, touch Core Fragment inside BRD.'
+      },
+      {
+        qid: 7761, questName: "Blackhand's Command", finalQid: 7761,
+        npc: 'Scarshield Quartermaster', subarea: 'UBRS Side Hall', zone: 'Burning Steppes', x: 34.9, y: 27.9,
+        itemId: 18987, itemName: "Blackhand's Command", itemQuality: 1, specTag: 'BWL Attunement (UBRS)',
+        note: 'Kill Scarshield Quartermaster outside UBRS to loot quest starter.'
+      },
+      {
+        qid: 5089, questName: "General Drakkisath's Command", finalQid: 5102,
+        npc: 'Marshal Maxwell', subarea: "Morgan's Vigil (after LBRS drop)", zone: 'Burning Steppes', x: 84.74, y: 69.02,
+        itemId: 13966, itemName: 'Mark of Tyranny', itemQuality: 3,
+        extraItems: [{ id: 12344, name: 'Seal of Ascension', quality: 3 }, { id: 12219, name: 'Unadorned Seal of Ascension', quality: 1 }],
+        specTag: 'Bear BiS Trinket (UBRS)',
+        note: 'Loot 5089 off Overlord Wyrmthalak in LBRS + Unadorned Seal & 3 gems, turn in to Maxwell for 5102.'
+      }
+    ]
+  },
+  {
+    stopNum: 2,
+    continent: 'Eastern Kingdoms',
+    title: 'Stop 2: Eastern Kingdoms: Western & Eastern Plaguelands (Stratholme Loop)',
+    summary: 'Pick up all WPL/EPL/Strat quests in one sweep before entering Stratholme Live -> UD.',
+    rows: [
+      {
+        qid: 5533, questName: 'Scholomance', finalQid: 5505, checkItemId: 13704,
+        npc: 'Commander Ashlam Valorfist', subarea: 'Chillwind Camp (Optional)', zone: 'Western Plaguelands', x: 42.7, y: 84.03,
+        itemId: 13704, itemName: 'Skeleton Key', itemQuality: 1, extraItems: [{ id: 14610, name: "Araj's Scarab", quality: 1 }, { id: 12359, name: 'Thorium Bar (x2)', quality: 1 }],
+        specTag: 'Scholo Key (Skip if teammate opens)',
+        note: 'Optional: skip if a teammate already has Skeleton Key.'
+      },
+      {
+        qid: 5543, questName: 'Blood Tinged Skies', finalQid: 5944,
+        npc: 'Tirion Fordring', subarea: 'Thondroril River (West EPL)', zone: 'Eastern Plaguelands', x: 5.16, y: 35.57,
+        itemId: 16058, itemName: "Fordring's Seal", itemQuality: 3, specTag: 'Resto BiS Ring',
+        note: 'Starts at Tirion Fordring in west EPL (NOT WPL!).'
+      },
+      {
+        qid: 5149, questName: "Pamela's Doll", finalQid: 5942,
+        npc: 'Pamela Redpath', subarea: 'Darrowshire (South EPL)', zone: 'Eastern Plaguelands', x: 31.15, y: 77.98,
+        itemId: 15855, itemName: 'Ring of Protection', itemQuality: 3, specTag: 'Bear BiS Ring!',
+        note: '10-step Darrowshire chain for your #2 Bear Tank Ring.'
+      },
+      {
+        qid: 5251, questName: 'The Archivist', finalQid: 5265,
+        npc: 'Duke Nicholas Zverenhoff', subarea: "Light's Hope Chapel", zone: 'Eastern Plaguelands', x: 71.63, y: 50.09,
+        itemId: 13249, itemName: 'Argent Crusader', itemQuality: 3, specTag: 'Resto BiS Staff (Strat Live)',
+        note: "Pick up at Light's Hope Chapel before entering Strat Live."
+      },
+      {
+        qid: 5243, questName: 'Houses of the Holy', finalQid: 5243,
+        npc: 'Leonid Barthalomew the Revered', subarea: "Light's Hope Chapel", zone: 'Eastern Plaguelands', x: 71.89, y: 48.29,
+        itemId: 13217, itemName: 'Band of the Penitent', itemQuality: 2, specTag: 'Cat / Bear Ring (Strat Live)',
+        note: 'Same Strat Live run as The Archivist!'
+      },
+      {
+        qid: null, questName: 'Stratholme Live -> UD Key Run', finalQid: null, checkItemId: 12382,
+        npc: 'Magistrate Barthilas (100% Drop)', subarea: 'Stratholme Main Gate', zone: 'Eastern Plaguelands', x: 27.7, y: 10.4,
+        itemId: 12382, itemName: 'Key to the City', itemQuality: 1, specTag: 'Strat UD Key',
+        note: 'Clear Strat Live -> UD and loot Key to the City (100% off Barthilas).'
+      }
+    ]
+  },
+  {
+    stopNum: 3,
+    continent: 'Eastern Kingdoms',
+    title: 'Stop 3: Eastern Kingdoms: The Hinterlands (Quick Solo Stop)',
+    summary: 'Steps 1-2 (2988 & 2989) are already done. Fly to Aerie Peak for step 3.',
+    rows: [
+      {
+        qid: 2990, questName: 'Thadius Grimshade', finalQid: 2994,
+        npc: 'Gryphon Master Talonaxe', subarea: 'Aerie Peak (steps 1-2 done!)', zone: 'The Hinterlands', x: 9.75, y: 44.47,
+        itemId: 9652, itemName: "Gryphon Rider's Leggings", itemQuality: 2, specTag: 'Cat Legs',
+        note: 'Fly to Aerie Peak -> Blasted Lands -> Jintha\'Alor.'
+      }
+    ]
+  },
+  {
+    stopNum: 4,
+    continent: 'Kalimdor',
+    title: 'Stop 4: Kalimdor North: Felwood -> Azshara (Fast 10-Min Solo Loop)',
+    summary: 'Quick solo loop in Felwood and Azshara for 3 upgrades + MC Douse starter.',
+    rows: [
+      {
+        qid: 5242, questName: 'A Final Blow', finalQid: 5242,
+        npc: 'Greta Mosshoof', subarea: 'Emerald Sanctuary (5/6 done!)', zone: 'Felwood', x: 51.21, y: 82.11,
+        itemId: 15708, itemName: 'Blight Leather Gloves', itemQuality: 2, specTag: 'Cat / Bear Gloves',
+        note: '5/6 prerequisites already done; 1 quick Felwood step left.'
+      },
+      {
+        qid: 89228, questName: 'Winter Frontier Fishery', finalQid: 89015,
+        npc: 'Berdun Cliffbrew', subarea: 'Talrendis Point (step 1 done!)', zone: 'Azshara', x: 12.6, y: 77.36,
+        itemId: 260212, itemName: 'Bad Hat', itemQuality: 3, extraItems: [{ id: 260211, name: 'Panic Hands', quality: 3 }],
+        specTag: 'Resto Head (Pick Bad Hat!)',
+        note: 'Finish Deadliest Catch (89015) and pick Bad Hat over Panic Hands.'
+      },
+      {
+        qid: 88821, questName: 'Making Contact', finalQid: 89053,
+        npc: 'Commander Truesong', subarea: 'Talrendis Point -> Saria Fairmoon (50.56, 42.7)', zone: 'Azshara', x: 11.81, y: 78.36,
+        itemId: 260205, itemName: 'Highborne Research Tablet', itemQuality: 2, specTag: 'Cat Trinket',
+        note: 'Step 1 (88807) done! Talk to Truesong -> Saria Fairmoon -> Your Final Reward (89053).'
+      },
+      {
+        qid: 6804, questName: 'Poisoned Water', finalQid: 6824, checkItemId: 17333,
+        npc: 'Duke Hydraxis', subarea: 'Azshara Island (Future MC)', zone: 'Azshara', x: 79.28, y: 73.7,
+        itemId: 17333, itemName: 'Aqual Quintessence', itemQuality: 1, specTag: 'MC Douse',
+        note: 'Grab while in Azshara to start Hydraxian Waterlords rep.'
+      }
+    ]
+  },
+  {
+    stopNum: 5,
+    continent: 'Kalimdor',
+    title: "Stop 5: Kalimdor South: Feralas (Dire Maul) -> Un'Goro Crater (Sunken Temple)",
+    summary: 'Grab Dire Maul pickups in Feralas, then finish Torwa in Un\'Goro for Sunken Temple.',
+    rows: [
+      {
+        qid: 7488, questName: "Lethtendris's Web", finalQid: 7488,
+        npc: 'Latronicus Moonspear', subarea: 'Feathermoon Stronghold', zone: 'Feralas', x: 30.38, y: 46.17,
+        itemId: 18491, itemName: 'Lorespinner', itemQuality: 3, specTag: 'Resto MH (DM East)',
+        note: 'Grab at Feathermoon before entering Dire Maul East.'
+      },
+      {
+        qid: null, questName: 'Dire Maul East: Pusillin Chase', finalQid: null, checkItemId: 18249,
+        npc: 'Pusillin (Imp Chase)', subarea: 'Dire Maul East', zone: 'Feralas', x: 59.0, y: 45.0,
+        itemId: 18249, itemName: 'Crescent Key', itemQuality: 1, specTag: 'DM North & West Key',
+        note: 'Chase Pusillin (5 min) for Crescent Key + kill Lethtendris in same run!'
+      },
+      {
+        qid: 7703, questName: 'Unfinished Gordok Business', finalQid: 7703,
+        npc: 'Captain Kromcrush', subarea: 'Inside Dire Maul North Tribute', zone: 'Dire Maul', x: null, y: null,
+        itemId: 18368, itemName: "Gordok's Gloves", itemQuality: 3, specTag: 'Cat Hands (finish DM West)',
+        note: 'Talk to Captain Kromcrush inside DM North Tribute -> kill Tortheldrin in DM West.'
+      },
+      {
+        qid: 9051, questName: 'Toxic Test', finalQid: 9053,
+        npc: 'Torwa Pathfinder', subarea: "Torwa's Camp (step 1 done!)", zone: "Un'Goro Crater", x: 71.64, y: 75.96,
+        itemId: 22272, itemName: "Forest's Embrace", itemQuality: 3, specTag: 'Resto BiS Chest (Sunken Temple)',
+        note: "Pick up Toxic Test (9051) -> A Better Ingredient (9053) -> kill Atal'alarion in Sunken Temple."
+      }
+    ]
+  }
 ];
 
 const QUEST_ID_TO_STATE = {
@@ -4235,6 +4535,8 @@ function computeNextStops(st) {
         prio: 'raid',
         badge: `Dec 9 Raid Launch (Step ${nxt.index}/${nxt.total})`,
         title: `Onyxia: ${nxt.step.name}`,
+        questHtml: questLink(nxt.step.qid, nxt.step.name),
+        itemHtml: itemLink(16309, 'Drakefire Amulet', 4),
         where: `${nxt.step.npc} in ${nxt.step.zone}${nxt.step.x != null ? ` (${nxt.step.x}, ${nxt.step.y})` : ''} - ${nxt.step.note}`,
         way: formatWayCmd(nxt.step),
       });
@@ -4251,6 +4553,8 @@ function computeNextStops(st) {
         prio: 'bear',
         badge: `Bear MT BiS (+8.5 Ring, Step ${nxt.index}/${nxt.total})`,
         title: `Hidden Treasures: ${nxt.step.name}`,
+        questHtml: questLink(nxt.step.qid, nxt.step.name),
+        itemHtml: itemLink(15855, 'Ring of Protection', 3),
         where: `${nxt.step.npc} in ${nxt.step.zone}${nxt.step.x != null ? ` (${nxt.step.x}, ${nxt.step.y})` : ''} - ${nxt.step.note}`,
         way: formatWayCmd(nxt.step),
       });
@@ -4265,6 +4569,8 @@ function computeNextStops(st) {
         prio: 'bear',
         badge: 'Bear MT BiS (+19.6 Trinket)',
         title: `${nxt.step.name} (Pick Mark of Tyranny!)`,
+        questHtml: questLink(nxt.step.qid, nxt.step.name),
+        itemHtml: `${itemLink(13966, 'Mark of Tyranny', 3)} <span class="sub-note" style="display:inline;margin:0">(over ${itemLink(13965, "Blackhand's Breadth", 3)})</span>`,
         where: `${nxt.step.npc} in ${nxt.step.zone}${nxt.step.x != null ? ` (${nxt.step.x}, ${nxt.step.y})` : ''} - ${nxt.step.note}`,
         way: formatWayCmd(nxt.step),
       });
@@ -4279,7 +4585,9 @@ function computeNextStops(st) {
       prio: 'bear',
       badge: 'Bag/Bank Check (59.1 Bear Legs)',
       title: 'Verify Cured Staghide Leggings (276339)',
-      where: 'Prey and Predator (93617) is done. Run K1 to confirm 276339 is in bags/bank (beats Warstrife 51.2!).',
+      questHtml: questLink(93617, 'Prey and Predator'),
+      itemHtml: `${itemLink(276339, 'Cured Staghide Leggings', 3)} <span class="sub-note" style="display:inline;margin:0">(beats ${itemLink(11821, 'Warstrife Leggings', 3)})</span>`,
+      where: 'Prey and Predator (93617) is done. Run K1 to confirm Cured Staghide Leggings are in bags/bank (beats Warstrife 51.2!).',
       way: '',
       copyScript: 'K1',
     });
@@ -4288,6 +4596,8 @@ function computeNextStops(st) {
       prio: 'bear',
       badge: 'Bear MT BiS (59.1 Bear Legs)',
       title: 'Prey and Predator: Cured Staghide Leggings (276339)',
+      questHtml: questLink(93617, 'Prey and Predator'),
+      itemHtml: `${itemLink(276339, 'Cured Staghide Leggings', 3)} <span class="sub-note" style="display:inline;margin:0">(beats ${itemLink(11821, 'Warstrife Leggings', 3)})</span>`,
       where: "Kala'th in Mount Hyjal (28.68, 43.04) - Complete chain 96931 -> 96978 -> 93617 for 59.1 Bear Legs!",
       way: "/way Mount Hyjal 28.68 43.04 Kala'th",
     });
@@ -4309,6 +4619,8 @@ function computeNextStops(st) {
         prio: 'key',
         badge: k.badge,
         title: `${k.name}: ${nxt.step.name}`,
+        questHtml: questLink(nxt.step.qid, nxt.step.name),
+        itemHtml: k.itemId ? itemLink(k.itemId, k.name.replace(/\s*\([^)]*\)$/, '')) : '',
         where: `${nxt.step.npc} in ${nxt.step.zone}${nxt.step.x != null ? ` (${nxt.step.x}, ${nxt.step.y})` : ''} - ${nxt.step.note}`,
         way: formatWayCmd(nxt.step),
       });
@@ -4317,6 +4629,7 @@ function computeNextStops(st) {
         prio: 'key',
         badge: k.badge,
         title: k.name,
+        itemHtml: k.itemId ? itemLink(k.itemId, k.name.replace(/\s*\([^)]*\)$/, '')) : '',
         where: k.goBox.text,
         way: k.goBox.way || '',
       });
@@ -4336,6 +4649,8 @@ function computeNextStops(st) {
         prio: grp === 'resto' ? 'resto' : (grp === 'bear' ? 'bear' : 'cat'),
         badge: q.gainBadge,
         title: `${q.name}: ${nxt.step.name}`,
+        questHtml: questLink(nxt.step.qid, nxt.step.name),
+        itemHtml: q.rewardId ? itemLink(q.rewardId, q.rewardName) : '',
         where: `${nxt.step.npc} in ${nxt.step.zone}${nxt.step.x != null ? ` (${nxt.step.x}, ${nxt.step.y})` : ''} - ${nxt.step.note}`,
         way: formatWayCmd(nxt.step),
       });
@@ -4346,9 +4661,9 @@ function computeNextStops(st) {
 
 function renderKeyOrQuestCard(cardCfg) {
   const isKeyItem = cardCfg.itemId != null;
-  const isKeyCard = isKeyItem || !!cardCfg.anyOneOf;
+  const isKeyCard = isKeyItem || !!cardCfg.anyOneOf || (Array.isArray(cardCfg.keyItems) && cardCfg.keyItems.length > 0) || !!cardCfg.pickup;
   const steps = cardCfg.steps || [];
-  const isDone = isKeyCard ? isKeyEntryDone(cardCfg, state) : isQuestEntryDone(cardCfg, state);
+  const isDone = (isKeyItem || !!cardCfg.anyOneOf) ? isKeyEntryDone(cardCfg, state) : (cardCfg.finalQid ? isQuestEntryDone(cardCfg, state) : false);
   if (kqHideDone && isDone) return '';
 
   const nextStep = getNextStepForChain(steps, state);
@@ -4356,26 +4671,60 @@ function renderKeyOrQuestCard(cardCfg) {
   const doneStepsCount = reqSteps.filter(st => !!state['q_' + st.qid]).length;
   const checkId = isKeyItem ? ('key_' + cardCfg.itemId) : (cardCfg.checkItemId ? ('key_' + cardCfg.checkItemId) : ('q_' + cardCfg.finalQid));
 
+  // 1. Item(s) Row
+  let itemsRowHtml = '';
+  if (Array.isArray(cardCfg.keyItems) && cardCfg.keyItems.length) {
+    const chips = cardCfg.keyItems.map(ki => `<span class="kq-item-chip">${itemLink(ki.id, ki.name, ki.quality)}</span>`).join('');
+    itemsRowHtml = `<div class="kq-items-row"><span class="kq-row-lbl">Item(s):</span>${chips}</div>`;
+  } else if (cardCfg.rewardId) {
+    let rewardContent = `<span class="kq-item-chip">${itemLink(cardCfg.rewardId, cardCfg.rewardName)}</span>`;
+    if (cardCfg.altRewardId) {
+      rewardContent += ` <span class="sub-note" style="margin:0">${escHtml(cardCfg.altRewardLabel || 'over')}</span> <span class="kq-item-chip">${itemLink(cardCfg.altRewardId, cardCfg.altRewardName)}</span>`;
+    }
+    if (cardCfg.ownedCompareId) {
+      rewardContent += ` <span class="sub-note" style="margin:0">(own ${itemLink(cardCfg.ownedCompareId, cardCfg.ownedCompareName)})</span>`;
+    }
+    itemsRowHtml = `<div class="kq-items-row"><span class="kq-row-lbl">${cardCfg.altRewardLabel === 'over' ? 'Pick:' : 'Reward:'}</span>${rewardContent}</div>`;
+  }
+
+  // 2. Pickup Here + Do This Rows (crystal clear where to pick up & what to do)
+  const refStep = nextStep ? nextStep.step : (steps[0] || null);
+  let pickupHtml = '';
+  let doHtml = '';
+
+  if (refStep) {
+    const way = formatWayCmd(refStep);
+    const coords = refStep.x != null ? ` (${refStep.x}, ${refStep.y})` : '';
+    const stepTag = nextStep && !isDone ? `Step ${nextStep.index}/${nextStep.total}: ` : '';
+    pickupHtml = `
+      <div class="kq-pickup-row">
+        <span><span class="kq-row-lbl">Pickup:</span> <strong>${escHtml(refStep.npc)}</strong> in <strong>${escHtml(refStep.zone)}</strong>${coords}</span>
+        ${way ? `<button class="btn-way" type="button" data-copy="${way.replace(/"/g, '&quot;')}">📍 Copy /way</button>` : ''}
+      </div>
+    `;
+    doHtml = `<div class="kq-do-row"><span class="kq-row-lbl">Do:</span> ${stepTag}${questLink(refStep.qid, refStep.name)}: ${escHtml(refStep.note)}</div>`;
+  } else if (cardCfg.pickup) {
+    const p = cardCfg.pickup;
+    const coords = p.x != null ? ` (${p.x}, ${p.y})` : '';
+    const way = (cardCfg.goBox && cardCfg.goBox.way) ? cardCfg.goBox.way : (p.x != null ? `/way ${p.zone} ${p.x} ${p.y} ${p.npc}` : '');
+    pickupHtml = `
+      <div class="kq-pickup-row">
+        <span><span class="kq-row-lbl">Pickup:</span> <strong>${escHtml(p.npc)}</strong> in <strong>${escHtml(p.zone)}</strong>${coords}</span>
+        ${way ? `<button class="btn-way" type="button" data-copy="${way.replace(/"/g, '&quot;')}">📍 Copy /way</button>` : ''}
+      </div>
+    `;
+    doHtml = `<div class="kq-do-row"><span class="kq-row-lbl">Do:</span> ${escHtml(p.note)}</div>`;
+  } else if (cardCfg.goBox) {
+    pickupHtml = `
+      <div class="kq-pickup-row">
+        <span><span class="kq-row-lbl">Pickup:</span> ${escHtml(cardCfg.goBox.text)}</span>
+        ${cardCfg.goBox.way ? `<button class="btn-way" type="button" data-copy="${cardCfg.goBox.way.replace(/"/g, '&quot;')}">📍 Copy /way</button>` : ''}
+      </div>
+    `;
+  }
+
   let goNextHtml = '';
-  if (!isDone && nextStep) {
-    const way = formatWayCmd(nextStep.step);
-    goNextHtml = `
-      <div class="kq-go-box">
-        <div class="kq-go-label">Go Here Next (Step ${nextStep.index}/${nextStep.total})</div>
-        <div style="font-size:12.5px"><strong>${nextStep.step.name}</strong>: ${nextStep.step.npc} in <strong>${nextStep.step.zone}</strong>${nextStep.step.x != null ? ` (${nextStep.step.x}, ${nextStep.step.y})` : ''}</div>
-        <div class="sub-note" style="margin:0">${nextStep.step.note}</div>
-        ${way ? `<div><button class="btn-way" type="button" data-copy="${way.replace(/"/g, '&quot;')}">Copy /way</button></div>` : ''}
-      </div>
-    `;
-  } else if (!isDone && cardCfg.goBox) {
-    goNextHtml = `
-      <div class="kq-go-box">
-        <div class="kq-go-label">${cardCfg.goBox.label}</div>
-        <div style="font-size:12.5px">${cardCfg.goBox.text}</div>
-        ${cardCfg.goBox.way ? `<div><button class="btn-way" type="button" data-copy="${cardCfg.goBox.way.replace(/"/g, '&quot;')}">📍 Copy /way</button></div>` : ''}
-      </div>
-    `;
-  } else if (cardCfg.hideCheckbox && cardCfg.checkItemId) {
+  if (cardCfg.hideCheckbox && cardCfg.checkItemId) {
     goNextHtml = `
       <div class="kq-go-box">
         <div class="kq-go-label">${isDone ? 'BAG / BANK VERIFIED' : 'ACTION NEEDED'}</div>
@@ -4391,7 +4740,7 @@ function renderKeyOrQuestCard(cardCfg) {
   if (cardCfg.trackItems && cardCfg.trackItems.length) {
     trackItemsHtml = `<div class="kq-step-list" style="margin-top:2px">` + cardCfg.trackItems.map(ti => {
       const owned = !!state['key_' + ti.id];
-      return `<label class="kq-step-row ${owned ? 'is-done' : ''}"><span class="kq-step-left"><input type="checkbox" data-id="key_${ti.id}" ${owned ? 'checked' : ''}><span>${ti.name}</span></span><span class="badge ${owned ? 'b-done' : 'b-slate'}">${owned ? 'Owned' : 'Need'}</span></label>`;
+      return `<label class="kq-step-row ${owned ? 'is-done' : ''}"><span class="kq-step-left"><input type="checkbox" data-id="key_${ti.id}" ${owned ? 'checked' : ''}><span>${itemLink(ti.id, ti.name, 1)}</span></span><span class="badge ${owned ? 'b-done' : 'b-slate'}">${owned ? 'Owned' : 'Need'}</span></label>`;
     }).join('') + `</div>`;
   }
 
@@ -4412,7 +4761,7 @@ function renderKeyOrQuestCard(cardCfg) {
               <div class="kq-step-row ${sDone ? 'is-done' : ''} ${sActive ? 'is-active' : ''}">
                 <label class="kq-step-left">
                   <input type="checkbox" data-id="q_${st.qid}" ${sDone ? 'checked' : ''}>
-                  <span><strong>${idx + 1}. ${st.name}</strong> (${st.qid})<br><span class="sub-note">${st.npc} · ${st.zone}${st.x != null ? ` (${st.x}, ${st.y})` : ''}</span></span>
+                  <span><strong>${idx + 1}. ${questLink(st.qid, st.name)}</strong> (${st.qid})<br><span class="sub-note">Pickup: ${escHtml(st.npc)} (${escHtml(st.zone)}${st.x != null ? ` ${st.x}, ${st.y}` : ''})</span></span>
                 </label>
                 ${way ? `<button class="btn-way" type="button" data-copy="${way.replace(/"/g, '&quot;')}">/way</button>` : ''}
               </div>
@@ -4436,8 +4785,11 @@ function renderKeyOrQuestCard(cardCfg) {
         </label>
         ${badgeHtml}
       </div>
+      ${itemsRowHtml}
       <div class="kq-why">${cardCfg.why}</div>
       ${cardCfg.choiceWarn ? `<div class="kq-choice-warn">${cardCfg.choiceWarn}</div>` : ''}
+      ${pickupHtml}
+      ${doHtml}
       ${goNextHtml}
       ${trackItemsHtml}
       ${stepsHtml}
@@ -4463,6 +4815,7 @@ function renderKeysAndQuests() {
           <div class="kq-next-card prio-${s.prio}">
             <div><span class="badge b-slate">${s.badge}</span></div>
             <div class="kq-next-title">${s.title}</div>
+            ${(s.itemHtml || s.questHtml) ? `<div class="kq-next-meta">${s.questHtml ? `Quest: ${s.questHtml}` : ''}${s.questHtml && s.itemHtml ? ' &middot; ' : ''}${s.itemHtml ? `Reward: ${s.itemHtml}` : ''}</div>` : ''}
             <div class="kq-next-where">${s.where}</div>
             ${(s.way || s.copyScript) ? `<div class="kq-next-actions">${s.way ? `<button class="btn-way" type="button" data-copy="${s.way.replace(/"/g, '&quot;')}">📍 Copy /way</button>` : ''}${s.copyScript ? `<button class="btn-way" type="button" data-copy-script="${s.copyScript}">📋 Copy ${s.copyScript} Script</button>` : ''}</div>` : ''}
           </div>
@@ -4486,6 +4839,66 @@ function renderKeysAndQuests() {
       <div class="kq-stat-box"><span class="kq-stat-lbl">Dec 9 Raids Ready</span><span class="kq-stat-val">${raidsReady}/3</span></div>
       <div class="kq-stat-box"><span class="kq-stat-lbl">Bear / Cat Quests</span><span class="kq-stat-val">${feralDone}/${feralQuests.length}</span></div>
       <div class="kq-stat-box"><span class="kq-stat-lbl">Resto Quests</span><span class="kq-stat-val">${restoDone}/${restoQuests.length}</span></div>
+    `;
+  }
+
+  // 2b. Optimal Continent-by-Continent Route (Zero Backtracking)
+  const routeEl = document.getElementById('kqOptimalRoute');
+  if (routeEl) {
+    let totalRows = 0;
+    let doneRows = 0;
+    const stopsHtml = OPTIMAL_ROUTE_DATA.map(stop => {
+      const rowsHtml = stop.rows.map(r => {
+        totalRows++;
+        const isDone = !!(
+          (r.checkItemId && state['key_' + r.checkItemId]) ||
+          (r.finalQid && state['q_' + r.finalQid]) ||
+          (r.qid && state['q_' + r.qid] && !r.finalQid)
+        );
+        if (isDone) doneRows++;
+        const coords = r.x != null ? ` (${r.x}, ${r.y})` : '';
+        const wayCmd = r.x != null ? `/way ${r.zone} ${r.x} ${r.y} ${r.npc}` : '';
+        const questDisplay = r.qid ? questLink(r.qid, `${r.questName} (${r.qid})`) : `<strong>${escHtml(r.questName)}</strong>`;
+        const extraHtml = Array.isArray(r.extraItems) && r.extraItems.length
+          ? ' + ' + r.extraItems.map(ei => itemLink(ei.id, ei.name, ei.quality)).join(' / ')
+          : '';
+        return `
+          <div class="kq-route-row ${isDone ? 'is-done' : ''}">
+            <div class="kq-route-row-top">
+              <div class="kq-route-row-meta">
+                <span class="badge ${isDone ? 'b-done' : 'b-slate'}">${isDone ? 'Done' : 'Need'}</span>
+                <span><span class="kq-row-lbl">Pickup:</span> <strong>${escHtml(r.npc)}</strong> in <strong>${escHtml(r.zone)}</strong> - ${escHtml(r.subarea)}${coords}</span>
+              </div>
+              ${wayCmd ? `<button class="btn-way" type="button" data-copy="${wayCmd.replace(/"/g, '&quot;')}">📍 Copy /way</button>` : ''}
+            </div>
+            <div class="kq-route-row-meta">
+              <span><span class="kq-row-lbl">Quest:</span> ${questDisplay}</span>
+              <span><span class="kq-row-lbl">Reward:</span> ${itemLink(r.itemId, r.itemName, r.itemQuality)}${extraHtml} <span class="badge b-pts" style="margin-left:4px">${escHtml(r.specTag)}</span></span>
+            </div>
+            <div class="sub-note" style="margin:0">${escHtml(r.note)}</div>
+          </div>
+        `;
+      }).join('');
+      return `
+        <div class="kq-route-stop">
+          <div class="kq-route-stop-head">
+            <div class="kq-route-stop-title">${escHtml(stop.title)}</div>
+            <span class="badge b-slate">${escHtml(stop.continent)}</span>
+          </div>
+          <div class="sub-note" style="margin:0">${escHtml(stop.summary)}</div>
+          <div class="kq-route-rows">${rowsHtml}</div>
+        </div>
+      `;
+    }).join('');
+    routeEl.innerHTML = `
+      <div class="kq-hero-head">
+        <div>
+          <h3 style="margin:0">🗺️ Optimal Quest &amp; Key Route (Zero Backtracking)</h3>
+          <div class="sub-note">5 geographic stops (3 Eastern Kingdoms -> 2 Kalimdor) so you grab every nearby quest in one trip.</div>
+        </div>
+        <span class="badge b-pts">${doneRows}/${totalRows} Route Stops Done</span>
+      </div>
+      <div class="kq-route-stops">${stopsHtml}</div>
     `;
   }
 
@@ -4517,7 +4930,7 @@ function renderKeysAndQuests() {
     html += `<div class="kq-section-head"><h3>🔑 Tier 2: Active Level 60 Dungeon Keys</h3></div>`;
     html += `<div class="kq-grid" id="kqTier2Grid">${KEYS_DATA.tier2Must.map(renderKeyOrQuestCard).join('')}</div>`;
     html += `<div class="kq-grid kq-grid-2">${KEYS_DATA.tier2Shared.map(renderKeyOrQuestCard).join('')}</div>`;
-    html += `<div class="card" style="padding:11px 14px;background:var(--panel)"><strong>Special Run Note (DM North Tribute):</strong> Not a keyring item. Needs Crescent Key + Rogue 300 Lockpick / Engineer Seaforium / Blacksmith Truesilver Key + Ogre Suit mats + Frost Oil + Thorium Widget.</div>`;
+    html += `<div class="card" style="padding:11px 14px;background:var(--panel)"><strong>Special Run Note (DM North Tribute):</strong> Not a keyring item. Needs ${itemLink(18249, 'Crescent Key', 1)} + Rogue 300 Lockpick / Engineer Seaforium / Blacksmith Truesilver Key (or ${itemLink(18266, 'Gordok Courtyard Key', 1)} + ${itemLink(18268, 'Gordok Inner Door Key', 1)}) + ${itemLink(18258, 'Gordok Ogre Suit', 1)} (${itemLink(14048, 'Bolt of Runecloth', 1)} x4, ${itemLink(8170, 'Rugged Leather', 1)} x8, ${itemLink(14341, 'Rune Thread', 1)} x2) + ${itemLink(3829, 'Frost Oil', 1)} + ${itemLink(15994, 'Thorium Widget', 1)}.</div>`;
 
     html += `<div class="kq-section-head"><h3>🚪 Tier 3: Walk Right In (No Entry Key Needed)</h3></div>`;
     html += `<div class="kq-walk-grid">${KEYS_DATA.tier3WalkIn.map(w => `<div class="kq-walk-pill"><strong>${w.name}</strong><div class="sub-note" style="margin:2px 0 0">${w.note}</div></div>`).join('')}</div>`;
@@ -4549,10 +4962,11 @@ function renderKeysAndQuests() {
     html += `<div class="kq-grid">${PREBIS_DONE_AND_SKIPS.map(s => `
       <div class="kq-card ${s.kind === 'done' ? 'is-done' : ''}">
         <div class="kq-card-head">
-          <div class="kq-card-title">${s.name} (${s.qid})</div>
+          <div class="kq-card-title">${questLink(s.qid, s.name)} (${s.qid})</div>
           <span class="badge ${s.kind === 'done' ? 'b-done' : 'b-amber'}">${s.kind === 'done' ? 'DONE' : 'SKIP'}</span>
         </div>
-        <div class="kq-why">${s.reward}: ${s.why}</div>
+        <div class="kq-items-row"><span class="kq-row-lbl">Item:</span><span class="kq-item-chip">${itemLink(s.rewardId, s.reward)}</span>${s.compareId ? ` <span class="sub-note" style="margin:0">vs</span> <span class="kq-item-chip">${itemLink(s.compareId, s.compareName)}</span>` : ''}</div>
+        <div class="kq-why">${escHtml(s.why)}</div>
       </div>
     `).join('')}</div>`;
   }
